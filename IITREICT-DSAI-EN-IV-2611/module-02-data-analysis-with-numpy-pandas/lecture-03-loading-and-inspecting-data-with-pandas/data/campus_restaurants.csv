@@ -1,0 +1,121 @@
+restaurant_name,area,cuisine,rating,votes,cost_for_two,online_order
+Canteen A,Main Gate,North Indian,3.4,328,331,Yes
+Canteen B,Market Road,South Indian,4.1,93,1010,No
+Canteen C,Hostel Lane,Chinese,4.8,860,508,No
+Canteen D,Hostel Lane,Cafe,,197,1111,Yes
+Canteen E,Tech Park,South Indian,4.3,803,470,No
+Mess Point 1,Hostel Lane,Cafe,3.7,207,353,Yes
+Mess Point 2,Lake View,Chinese,3.3,72,1200,Yes
+Mess Point 3,Tech Park,Cafe,3.7,540,250,No
+Mess Point 4,Main Gate,North Indian,3.0,227,321,No
+Mess Point 5,Main Gate,Cafe,4.2,14,603,Yes
+Mess Point 6,Tech Park,North Indian,3.2,535,764,No
+Mess Point 7,Hostel Lane,Cafe,3.8,529,665,Yes
+Mess Point 8,Main Gate,Biryani,3.9,35,861,No
+Mess Point 9,Hostel Lane,South Indian,4.5,504,271,No
+Mess Point 10,Hostel Lane,North Indian,3.3,710,546,Yes
+Mess Point 11,Lake View,Biryani,2.7,642,514,No
+Mess Point 12,Tech Park,Cafe,4.6,783,593,No
+Mess Point 13,Lake View,Biryani,3.3,385,unknown,Yes
+Mess Point 14,Main Gate,Cafe,3.8,49,1098,No
+Mess Point 15,Market Road,South Indian,3.5,785,1082,Yes
+Mess Point 16,Main Gate,South Indian,3.4,254,571,No
+Mess Point 17,Tech Park,Cafe,2.6,683,1103,Yes
+Mess Point 18,Lake View,Cafe,4.5,764,564,Yes
+Mess Point 19,Tech Park,Chinese,3.1,795,902,No
+Mess Point 20,Main Gate,Biryani,3.9,312,338,Yes
+Mess Point 21,Tech Park,North Indian,2.5,278,1200,No
+Mess Point 22,Main Gate,South Indian,3.2,433,1135,No
+Mess Point 23,Lake View,Cafe,4.0,597,625,Yes
+Mess Point 24,Tech Park,Cafe,3.7,294,375,Yes
+Mess Point 25,Lake View,Biryani,4.5,69,302,Yes
+Mess Point 26,Market Road,South Indian,4.1,697,723,No
+Mess Point 27,Market Road,Chinese,2.9,669,967,No
+Mess Point 28,Market Road,North Indian,4.0,548,970,Yes
+Mess Point 29,Hostel Lane,South Indian,3.7,698,447,Yes
+Mess Point 30,Tech Park,Cafe,3.2,324,969,No
+Mess Point 31,Market Road,South Indian,3.8,843,689,Yes
+Mess Point 32,Hostel Lane,South Indian,4.4,663,250,Yes
+Mess Point 33,Hostel Lane,Biryani,3.0,766,575,Yes
+Mess Point 34,Lake View,Biryani,2.6,470,692,No
+Mess Point 35,Market Road,Cafe,3.0,694,1067,Yes
+Mess Point 36,Lake View,Chinese,2.9,584,716,Yes
+Mess Point 37,Market Road,North Indian,4.4,738,640,Yes
+Mess Point 38,Hostel Lane,Chinese,4.2,688,1117,No
+Mess Point 39,Market Road,Biryani,4.1,714,364,Yes
+Mess Point 40,Main Gate,North Indian,2.5,598,338,No
+Mess Point 41,Hostel Lane,South Indian,2.9,172,536,Yes
+Mess Point 42,Hostel Lane,Cafe,2.6,804,241,Yes
+Mess Point 43,Tech Park,South Indian,3.3,681,602,Yes
+Mess Point 44,Main Gate,Biryani,3.1,66,947,Yes
+Mess Point 45,Market Road,South Indian,2.9,609,827,Yes
+Mess Point 46,Lake View,Chinese,4.6,32,232,No
+Mess Point 47,Lake View,Cafe,4.0,660,1041,No
+Mess Point 48,Hostel Lane,Biryani,3.5,425,777,No
+Mess Point 49,Hostel Lane,Biryani,2.9,872,305,Yes
+Mess Point 50,Hostel Lane,Biryani,2.7,536,390,Yes
+Mess Point 51,Market Road,Chinese,3.0,816,1162,Yes
+Mess Point 52,Market Road,Chinese,3.9,317,1153,Yes
+Mess Point 53,Market Road,Chinese,4.6,864,696,Yes
+Mess Point 54,Market Road,South Indian,3.4,673,801,No
+Mess Point 55,Lake View,Biryani,2.6,116,446,No
+Mess Point 56,Hostel Lane,Cafe,4.7,657,448,Yes
+Mess Point 57,Tech Park,Cafe,4.3,566,152,No
+Mess Point 58,Market Road,Cafe,3.8,381,461,Yes
+Mess Point 59,Tech Park,North Indian,3.2,534,746,Yes
+Mess Point 60,Tech Park,Cafe,3.3,468,669,Yes
+Mess Point 61,Lake View,South Indian,4.4,340,593,Yes
+Mess Point 62,Hostel Lane,Chinese,2.8,367,993,Yes
+Mess Point 63,Market Road,Chinese,3.0,667,430,Yes
+Mess Point 64,Main Gate,Cafe,4.2,652,836,Yes
+Mess Point 65,Main Gate,North Indian,4.4,598,246,No
+Mess Point 66,Hostel Lane,North Indian,2.6,645,256,No
+Mess Point 67,Market Road,Cafe,2.5,810,813,Yes
+Mess Point 68,Hostel Lane,North Indian,4.2,429,1013,No
+Mess Point 69,Market Road,North Indian,2.5,576,428,Yes
+Mess Point 70,Lake View,Chinese,3.4,707,185,Yes
+Mess Point 71,Main Gate,North Indian,2.8,190,993,Yes
+Mess Point 72,Lake View,Chinese,4.2,773,1156,Yes
+Mess Point 73,Hostel Lane,Chinese,4.1,368,685,No
+Mess Point 74,Main Gate,Cafe,4.1,164,335,Yes
+Mess Point 75,Hostel Lane,South Indian,3.0,438,156,Yes
+Mess Point 76,Main Gate,South Indian,2.9,742,384,No
+Mess Point 77,Hostel Lane,South Indian,4.8,246,641,No
+Mess Point 78,Main Gate,South Indian,3.3,331,886,No
+Mess Point 79,Market Road,Biryani,3.5,579,785,Yes
+Mess Point 80,Tech Park,Chinese,4.1,678,869,No
+Mess Point 81,Hostel Lane,North Indian,2.6,858,1066,Yes
+Mess Point 82,Tech Park,Biryani,3.3,682,1092,Yes
+Mess Point 83,Main Gate,Cafe,4.1,67,507,Yes
+Mess Point 84,Lake View,North Indian,3.3,800,800,No
+Mess Point 85,Tech Park,South Indian,4.4,210,955,Yes
+Mess Point 86,Main Gate,Biryani,4.0,139,744,Yes
+Mess Point 87,Tech Park,Chinese,4.3,748,430,No
+Mess Point 88,Market Road,South Indian,2.7,756,933,No
+Mess Point 89,Main Gate,North Indian,4.8,787,1193,Yes
+Mess Point 90,Market Road,North Indian,4.4,94,1061,No
+Mess Point 91,Main Gate,South Indian,3.1,478,726,No
+Mess Point 92,Market Road,Biryani,4.2,240,324,Yes
+Mess Point 93,Main Gate,North Indian,4.4,302,1011,No
+Mess Point 94,Market Road,South Indian,2.9,260,350,Yes
+Mess Point 95,Lake View,North Indian,3.2,556,727,No
+Mess Point 96,Tech Park,Cafe,4.3,302,658,No
+Mess Point 97,Tech Park,South Indian,3.2,564,657,No
+Mess Point 98,Lake View,Biryani,3.2,519,636,Yes
+Mess Point 99,Lake View,North Indian,2.6,446,458,Yes
+Mess Point 100,Tech Park,Biryani,4.8,183,537,Yes
+Mess Point 101,Hostel Lane,Biryani,3.4,421,803,Yes
+Mess Point 102,Lake View,Cafe,2.9,539,556,No
+Mess Point 103,Lake View,Cafe,2.7,478,347,Yes
+Mess Point 104,Lake View,North Indian,3.7,442,250,No
+Mess Point 105,Tech Park,North Indian,3.7,136,1119,No
+Mess Point 106,Tech Park,Cafe,2.6,485,759,No
+Mess Point 107,Market Road,Cafe,2.7,614,761,Yes
+Mess Point 108,Lake View,Cafe,4.1,406,407,No
+Mess Point 109,Hostel Lane,Chinese,2.7,78,408,No
+Mess Point 110,Lake View,Chinese,3.2,712,1010,No
+Mess Point 111,Market Road,Biryani,3.0,193,953,No
+Mess Point 112,Lake View,Biryani,3.6,413,1027,Yes
+Mess Point 113,Main Gate,Biryani,3.1,353,239,Yes
+Mess Point 114,Lake View,Cafe,2.5,77,930,No
+Mess Point 115,Lake View,Cafe,3.1,130,1178,Yes
