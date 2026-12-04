@@ -1,0 +1,121 @@
+ticket_id,merchant_tier,issue_text,true_tool,settlement_id,amount_rupees,days_pending,ledger_status,plan_fail_flag,memory_prior_ticket
+T0001,bronze,"Settlement STM0001 delayed 14 days, amount ₹37136",settlement_lookup,STM0001,37136,14,pending,0,-
+T0002,silver,What is the UPI settlement window for weekends?,none,-,81822,0,settled,0,-
+T0003,gold,"Settlement STM0003 delayed 7 days, amount ₹12",settlement_lookup,STM0003,12,7,settled,0,T0002
+T0004,silver,Where is settlement STM0004 for ₹94371?,settlement_lookup,STM0004,94371,14,failed,0,T0003
+T0005,bronze,Where is settlement STM0005 for ₹64166?,settlement_lookup,STM0005,64166,4,pending,1,T0004
+T0006,gold,What is the UPI settlement window for weekends?,none,-,3038,12,settled,0,-
+T0007,gold,"Settlement STM0007 delayed 0 days, amount ₹99999",settlement_lookup,STM0007,99999,0,pending,0,T0006
+T0008,gold,"Settlement STM0008 delayed 11 days, amount ₹91442",settlement_lookup,STM0008,91442,11,pending,0,T0007
+T0009,bronze,Refund status for order STM0009 worth ₹26636,refund_lookup,STM0009,26636,0,settled,0,T0008
+T0010,bronze,Where is settlement STM0010 for ₹62304?,settlement_lookup,STM0010,62304,2,failed,0,-
+T0011,gold,"Settlement STM0011 delayed 11 days, amount ₹29947",settlement_lookup,STM0011,29947,11,settled,0,-
+T0012,silver,What is the UPI settlement window for weekends?,none,-,12026,12,settled,0,T0011
+T0013,silver,What is the UPI settlement window for weekends?,none,-,97263,1,pending,0,T0012
+T0014,silver,Where is settlement STM0014 for ₹74928?,settlement_lookup,STM0014,74928,9,pending,0,T0013
+T0015,gold,"Settlement STM0015 delayed 0 days, amount ₹29514",settlement_lookup,STM0015,29514,0,failed,0,T0014
+T0016,silver,Where is settlement STM0016 for ₹14695?,settlement_lookup,STM0016,14695,6,failed,0,-
+T0017,gold,"Settlement STM0017 delayed 3 days, amount ₹14442",settlement_lookup,STM0017,14442,3,settled,0,T0016
+T0018,silver,Where is settlement STM0018 for ₹51132?,settlement_lookup,STM0018,51132,0,settled,0,-
+T0019,silver,Refund status for order STM0019 worth ₹72980,refund_lookup,STM0019,72980,0,settled,0,T0018
+T0020,silver,Where is settlement STM0020 for ₹13642?,settlement_lookup,STM0020,13642,0,pending,0,T0019
+T0021,gold,What is the UPI settlement window for weekends?,none,-,72982,6,settled,0,T0020
+T0022,silver,Where is settlement STM0022 for ₹223?,settlement_lookup,STM0022,223,3,settled,0,-
+T0023,bronze,What is the UPI settlement window for weekends?,none,-,1410,6,settled,1,T0022
+T0024,silver,"Settlement STM0024 delayed 9 days, amount ₹3080",settlement_lookup,STM0024,3080,9,settled,0,T0023
+T0025,silver,What is the UPI settlement window for weekends?,none,-,47687,10,settled,0,T0024
+T0026,gold,Refund status for order STM0026 worth ₹38181,refund_lookup,STM0026,38181,3,pending,0,-
+T0027,gold,Where is settlement STM0027 for ₹89697?,settlement_lookup,STM0027,89697,6,settled,0,T0026
+T0028,silver,What is the UPI settlement window for weekends?,none,-,47968,6,settled,0,T0027
+T0029,bronze,Where is settlement STM0029 for ₹96261?,settlement_lookup,STM0029,96261,9,settled,0,T0028
+T0030,silver,What is the UPI settlement window for weekends?,none,-,77268,7,pending,0,T0029
+T0031,bronze,Refund status for order STM0031 worth ₹83919,refund_lookup,STM0031,83919,13,failed,0,-
+T0032,silver,What is the UPI settlement window for weekends?,none,-,83034,13,pending,0,T0031
+T0033,bronze,What is the UPI settlement window for weekends?,none,-,86954,5,settled,0,-
+T0034,bronze,"Settlement STM0034 delayed 11 days, amount ₹89937",settlement_lookup,STM0034,89937,11,settled,0,-
+T0035,gold,Where is settlement STM0035 for ₹35845?,settlement_lookup,STM0035,35845,8,pending,0,T0034
+T0036,bronze,What is the UPI settlement window for weekends?,none,-,51714,6,failed,0,-
+T0037,bronze,"Settlement STM0037 delayed 9 days, amount ₹64951",settlement_lookup,STM0037,64951,9,pending,0,T0036
+T0038,bronze,What is the UPI settlement window for weekends?,none,-,22638,1,failed,0,-
+T0039,gold,Where is settlement STM0039 for ₹23349?,settlement_lookup,STM0039,23349,8,settled,0,T0038
+T0040,gold,What is the UPI settlement window for weekends?,none,-,23281,12,settled,0,-
+T0041,bronze,Where is settlement STM0041 for ₹18460?,settlement_lookup,STM0041,18460,5,settled,1,-
+T0042,silver,"Settlement STM0042 delayed 14 days, amount ₹78855",settlement_lookup,STM0042,78855,14,settled,0,T0041
+T0043,gold,What is the UPI settlement window for weekends?,none,-,39208,2,settled,0,T0042
+T0044,gold,Refund status for order STM0044 worth ₹81260,refund_lookup,STM0044,81260,0,pending,0,T0043
+T0045,bronze,Where is settlement STM0045 for ₹97640?,settlement_lookup,STM0045,97640,0,pending,0,T0044
+T0046,bronze,Refund status for order STM0046 worth ₹71151,refund_lookup,STM0046,71151,6,settled,0,T0045
+T0047,silver,Refund status for order STM0047 worth ₹74332,refund_lookup,STM0047,74332,4,failed,0,T0046
+T0048,silver,"Settlement STM0048 delayed 6 days, amount ₹53379",settlement_lookup,STM0048,53379,6,settled,0,-
+T0049,bronze,What is the UPI settlement window for weekends?,none,-,64688,14,pending,0,T0048
+T0050,bronze,Refund status for order STM0050 worth ₹21740,refund_lookup,STM0050,21740,6,settled,0,-
+T0051,silver,"Settlement STM0051 delayed 10 days, amount ₹32324",settlement_lookup,STM0051,32324,10,settled,0,-
+T0052,gold,Refund status for order STM0052 worth ₹85052,refund_lookup,STM0052,85052,2,settled,0,T0051
+T0053,gold,Refund status for order STM0053 worth ₹18922,refund_lookup,STM0053,18922,4,settled,0,T0052
+T0054,silver,"Settlement STM0054 delayed 4 days, amount ₹479",settlement_lookup,STM0054,479,4,pending,0,T0053
+T0055,bronze,"Settlement STM0055 delayed 11 days, amount ₹95623",settlement_lookup,STM0055,95623,11,pending,0,T0054
+T0056,bronze,What is the UPI settlement window for weekends?,none,-,52782,0,settled,0,T0055
+T0057,gold,Where is settlement STM0057 for ₹77383?,settlement_lookup,STM0057,77383,1,settled,0,T0056
+T0058,bronze,Where is settlement STM0058 for ₹25954?,settlement_lookup,STM0058,25954,7,settled,1,-
+T0059,gold,What is the UPI settlement window for weekends?,none,-,52177,9,settled,0,T0058
+T0060,silver,Refund status for order STM0060 worth ₹12689,refund_lookup,STM0060,12689,0,pending,0,T0059
+T0061,bronze,What is the UPI settlement window for weekends?,none,-,59388,3,pending,0,T0060
+T0062,gold,Refund status for order STM0062 worth ₹24252,refund_lookup,STM0062,24252,12,settled,0,T0061
+T0063,gold,What is the UPI settlement window for weekends?,none,-,80637,2,settled,0,T0062
+T0064,bronze,Where is settlement STM0064 for ₹71345?,settlement_lookup,STM0064,71345,11,failed,0,-
+T0065,silver,Where is settlement STM0065 for ₹11967?,settlement_lookup,STM0065,11967,2,pending,0,-
+T0066,bronze,Where is settlement STM0066 for ₹67373?,settlement_lookup,STM0066,67373,8,failed,0,T0065
+T0067,silver,Refund status for order STM0067 worth ₹43011,refund_lookup,STM0067,43011,11,pending,0,T0066
+T0068,gold,"Settlement STM0068 delayed 2 days, amount ₹9755",settlement_lookup,STM0068,9755,2,settled,0,T0067
+T0069,gold,"Settlement STM0069 delayed 14 days, amount ₹94847",settlement_lookup,STM0069,94847,14,pending,0,T0068
+T0070,silver,Where is settlement STM0070 for ₹62873?,settlement_lookup,STM0070,62873,4,pending,0,T0069
+T0071,bronze,Where is settlement STM0071 for ₹92549?,settlement_lookup,STM0071,92549,1,settled,0,T0070
+T0072,gold,Refund status for order STM0072 worth ₹62133,refund_lookup,STM0072,62133,8,settled,1,T0071
+T0073,gold,Refund status for order STM0073 worth ₹62371,refund_lookup,STM0073,62371,9,pending,0,T0072
+T0074,silver,Refund status for order STM0074 worth ₹589,refund_lookup,STM0074,589,4,settled,0,-
+T0075,bronze,What is the UPI settlement window for weekends?,none,-,7399,14,settled,0,-
+T0076,bronze,"Settlement STM0076 delayed 11 days, amount ₹55948",settlement_lookup,STM0076,55948,11,settled,0,-
+T0077,gold,What is the UPI settlement window for weekends?,none,-,96721,14,settled,0,T0076
+T0078,bronze,Where is settlement STM0078 for ₹35298?,settlement_lookup,STM0078,35298,7,settled,0,-
+T0079,silver,"Settlement STM0079 delayed 6 days, amount ₹29056",settlement_lookup,STM0079,29056,6,failed,0,-
+T0080,gold,What is the UPI settlement window for weekends?,none,-,75332,4,settled,0,T0079
+T0081,silver,Where is settlement STM0081 for ₹55074?,settlement_lookup,STM0081,55074,12,settled,0,-
+T0082,gold,What is the UPI settlement window for weekends?,none,-,82756,12,failed,0,-
+T0083,bronze,Refund status for order STM0083 worth ₹4963,refund_lookup,STM0083,4963,4,settled,0,T0082
+T0084,bronze,Refund status for order STM0084 worth ₹77879,refund_lookup,STM0084,77879,9,settled,0,T0083
+T0085,gold,Where is settlement STM0085 for ₹33617?,settlement_lookup,STM0085,33617,1,pending,0,T0084
+T0086,gold,"Settlement STM0086 delayed 10 days, amount ₹23136",settlement_lookup,STM0086,23136,10,pending,0,T0085
+T0087,silver,What is the UPI settlement window for weekends?,none,-,64981,6,failed,0,T0086
+T0088,gold,Where is settlement STM0088 for ₹12?,settlement_lookup,STM0088,12,8,pending,0,-
+T0089,gold,"Settlement STM0089 delayed 4 days, amount ₹89583",settlement_lookup,STM0089,89583,4,failed,0,-
+T0090,gold,What is the UPI settlement window for weekends?,none,-,53648,12,settled,0,-
+T0091,gold,Refund status for order STM0091 worth ₹18113,refund_lookup,STM0091,18113,4,pending,1,-
+T0092,gold,"Settlement STM0092 delayed 10 days, amount ₹14194",settlement_lookup,STM0092,14194,10,settled,0,T0091
+T0093,silver,Where is settlement STM0093 for ₹54459?,settlement_lookup,STM0093,54459,1,pending,0,T0092
+T0094,bronze,What is the UPI settlement window for weekends?,none,-,37818,7,settled,0,T0093
+T0095,gold,Refund status for order STM0095 worth ₹36065,refund_lookup,STM0095,36065,9,pending,0,T0094
+T0096,silver,Refund status for order STM0096 worth ₹5218,refund_lookup,STM0096,5218,6,pending,0,T0095
+T0097,bronze,"Settlement STM0097 delayed 4 days, amount ₹84913",settlement_lookup,STM0097,84913,4,pending,0,T0096
+T0098,gold,"Settlement STM0098 delayed 0 days, amount ₹29915",settlement_lookup,STM0098,29915,0,pending,0,-
+T0099,silver,"Settlement STM0099 delayed 3 days, amount ₹99999",settlement_lookup,STM0099,99999,3,pending,0,T0098
+T0100,bronze,Where is settlement STM0100 for ₹38038?,settlement_lookup,STM0100,38038,12,pending,0,-
+T0101,bronze,Refund status for order STM0101 worth ₹8276,refund_lookup,STM0101,8276,12,failed,0,-
+T0102,silver,What is the UPI settlement window for weekends?,none,-,73511,8,settled,0,-
+T0103,gold,What is the UPI settlement window for weekends?,none,-,69639,3,pending,0,T0102
+T0104,bronze,"Settlement STM0104 delayed 12 days, amount ₹44649",settlement_lookup,STM0104,44649,12,settled,0,T0103
+T0105,bronze,Where is settlement STM0105 for ₹55499?,settlement_lookup,STM0105,55499,10,settled,0,T0104
+T0106,gold,What is the UPI settlement window for weekends?,none,-,18556,4,settled,0,T0105
+T0107,bronze,"Settlement STM0107 delayed 6 days, amount ₹36792",settlement_lookup,STM0107,36792,6,settled,0,-
+T0108,silver,What is the UPI settlement window for weekends?,none,-,56097,2,pending,0,-
+T0109,bronze,Refund status for order STM0109 worth ₹18317,refund_lookup,STM0109,18317,13,pending,0,T0108
+T0110,silver,What is the UPI settlement window for weekends?,none,-,56129,0,pending,0,T0109
+T0111,gold,Refund status for order STM0111 worth ₹41487,refund_lookup,STM0111,41487,0,pending,0,T0110
+T0112,silver,"Settlement STM0112 delayed 4 days, amount ₹12855",settlement_lookup,STM0112,12855,4,settled,0,T0111
+T0113,gold,What is the UPI settlement window for weekends?,none,-,24079,0,settled,0,-
+T0114,silver,What is the UPI settlement window for weekends?,none,-,11714,8,settled,0,T0113
+T0115,silver,"Settlement STM0115 delayed 0 days, amount ₹26721",settlement_lookup,STM0115,26721,0,settled,0,T0114
+T0116,bronze,Refund status for order STM0116 worth ₹50672,refund_lookup,STM0116,50672,8,settled,0,T0115
+T0117,silver,"Settlement STM0117 delayed 12 days, amount ₹21895",settlement_lookup,STM0117,21895,12,settled,0,T0116
+T0118,silver,Refund status for order STM0118 worth ₹4670,refund_lookup,STM0118,4670,0,settled,0,T0117
+T0119,silver,"Settlement STM0119 delayed 9 days, amount ₹59104",settlement_lookup,STM0119,59104,9,settled,0,T0118
+T0120,gold,"Settlement STM0120 delayed 12 days, amount ₹15757",settlement_lookup,STM0120,15757,12,settled,0,T0119

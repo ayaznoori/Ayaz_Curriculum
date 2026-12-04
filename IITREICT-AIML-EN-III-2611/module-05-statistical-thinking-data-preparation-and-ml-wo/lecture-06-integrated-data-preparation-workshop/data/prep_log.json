@@ -1,0 +1,11 @@
+{
+  "clean_rows": 120,
+  "split": {
+    "train": 72,
+    "val": 24,
+    "test": 24,
+    "seed": 2615
+  },
+  "matrix_width": 16,
+  "fit_scope": "train_only"
+}

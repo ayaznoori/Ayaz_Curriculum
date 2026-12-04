@@ -1,0 +1,121 @@
+doc_id,product_lane,title,body_text,emb_0,emb_1,emb_2,emb_3,emb_4,emb_5
+H0001,health,Cashless hospital list for Pune,Upload PAN and Aadhaar when nominee spelling differs by one character.,0.5547,0.0,0.83205,0.0,0.0,0.0
+H0002,motor,Zero dep add-on after minor accident,Premium reminders go out seven days before the due date on SMS.,0.0,0.894427,0.0,0.0,0.447214,0.0
+H0003,travel,Schengen visa cover letter wording,Cashless works only when the hospital is on the approved network list.,1.0,0.0,0.0,0.0,0.0,0.0
+H0004,life,Rider claim on critical illness,Garage photos and FIR copy are needed when damage crosses the deductible.,0.707107,0.0,0.0,0.0,0.707107,0.0
+H0005,health,Room rent cap in metro hospitals,Travel cancel claims need boarding pass and doctor certificate together.,0.707107,0.0,0.0,0.707107,0.0,0.0
+H0006,motor,Garage estimate above IDV limit,KYC refresh is mandatory before any claim above fifty thousand rupees.,0.57735,0.0,0.57735,0.0,0.57735,0.0
+H0007,travel,Baggage delay claim abroad,,1.0,0.0,0.0,0.0,0.0,0.0
+H0008,life,Maturity payout to joint holder,Flight refund follows airline rules; insurer covers only listed trip hazards.,0.0,0.0,0.0,0.894427,0.0,0.447214
+H0009,health,Nominee name mismatch on health card,Upload PAN and Aadhaar when nominee spelling differs by one character.,0.0,0.0,1.0,0.0,0.0,0.0
+H0010,motor,NCB transfer to new vehicle,Premium reminders go out seven days before the due date on SMS.,0.0,0.894427,0.0,0.0,0.447214,0.0
+H0011,travel,Flight cancel refund timeline,Cashless works only when the hospital is on the approved network list.,0.5547,0.0,0.0,0.83205,0.0,0.0
+H0012,life,Premium due grace period rules,Garage photos and FIR copy are needed when damage crosses the deductible.,0.0,0.894427,0.0,0.0,0.447214,0.0
+H0013,health,Pre-auth delay on planned surgery,Travel cancel claims need boarding pass and doctor certificate together.,0.447214,0.0,0.0,0.894427,0.0,0.0
+H0014,motor,Third party claim from highway incident,KYC refresh is mandatory before any claim above fifty thousand rupees.,0.894427,0.0,0.447214,0.0,0.0,0.0
+H0015,travel,Domestic travel extension mid-trip,Motor renew without inspection applies only when no claim was reported.,0.5,0.5,0.0,0.5,0.5,0.0
+H0016,life,Term plan nominee KYC pending,Flight refund follows airline rules; insurer covers only listed trip hazards.,0.0,0.0,0.666667,0.666667,0.0,0.333333
+H0017,health,Claim documents for day-care procedure,Upload PAN and Aadhaar when nominee spelling differs by one character.,0.316228,0.0,0.948683,0.0,0.0,0.0
+H0018,motor,Renew motor policy without inspection,Premium reminders go out seven days before the due date on SMS.,0.0,0.948683,0.0,0.0,0.316228,0.0
+H0019,travel,Trip cancel due to hospital admission,Cashless works only when the hospital is on the approved network list.,0.904534,0.301511,0.0,0.301511,0.0,0.0
+H0020,life,Address change before renewal,Garage photos and FIR copy are needed when damage crosses the deductible.,0.0,0.707107,0.0,0.0,0.707107,0.0
+H0021,health,Cashless hospital list for Pune,Travel cancel claims need boarding pass and doctor certificate together.,0.83205,0.0,0.0,0.5547,0.0,0.0
+H0022,motor,Zero dep add-on after minor accident,KYC refresh is mandatory before any claim above fifty thousand rupees.,0.57735,0.0,0.57735,0.0,0.57735,0.0
+H0023,travel,Schengen visa cover letter wording,Motor renew without inspection applies only when no claim was reported.,0.57735,0.57735,0.0,0.0,0.57735,0.0
+H0024,life,Rider claim on critical illness,Flight refund follows airline rules; insurer covers only listed trip hazards.,0.447214,0.0,0.0,0.894427,0.0,0.0
+H0025,health,Room rent cap in metro hospitals,Upload PAN and Aadhaar when nominee spelling differs by one character.,0.316228,0.0,0.948683,0.0,0.0,0.0
+H0026,motor,Garage estimate above IDV limit,Premium reminders go out seven days before the due date on SMS.,0.0,0.894427,0.0,0.0,0.447214,0.0
+H0027,travel,Baggage delay claim abroad,Cashless works only when the hospital is on the approved network list.,1.0,0.0,0.0,0.0,0.0,0.0
+H0028,life,Maturity payout to joint holder,Garage photos and FIR copy are needed when damage crosses the deductible.,0.0,0.0,0.0,0.0,0.707107,0.707107
+H0029,health,Nominee name mismatch on health card,Travel cancel claims need boarding pass and doctor certificate together.,0.408248,0.0,0.408248,0.816497,0.0,0.0
+H0030,motor,NCB transfer to new vehicle,KYC refresh is mandatory before any claim above fifty thousand rupees.,0.57735,0.0,0.57735,0.0,0.57735,0.0
+H0031,travel,Flight cancel refund timeline,Motor renew without inspection applies only when no claim was reported.,0.288675,0.288675,0.0,0.866025,0.288675,0.0
+H0032,life,Premium due grace period rules,Flight refund follows airline rules; insurer covers only listed trip hazards.,0.0,0.707107,0.0,0.707107,0.0,0.0
+H0033,health,Pre-auth delay on planned surgery,Upload PAN and Aadhaar when nominee spelling differs by one character.,0.0,0.0,1.0,0.0,0.0,0.0
+H0034,motor,Third party claim from highway incident,Premium reminders go out seven days before the due date on SMS.,0.447214,0.894427,0.0,0.0,0.0,0.0
+H0035,travel,Domestic travel extension mid-trip,Cashless works only when the hospital is on the approved network list.,0.894427,0.0,0.0,0.447214,0.0,0.0
+H0036,life,Term plan nominee KYC pending,Garage photos and FIR copy are needed when damage crosses the deductible.,0.0,0.0,0.816497,0.0,0.408248,0.408248
+H0037,health,Claim documents for day-care procedure,Travel cancel claims need boarding pass and doctor certificate together.,0.707107,0.0,0.0,0.707107,0.0,0.0
+H0038,motor,Renew motor policy without inspection,KYC refresh is mandatory before any claim above fifty thousand rupees.,0.5,0.5,0.5,0.0,0.5,0.0
+H0039,travel,Trip cancel due to hospital admission,Motor renew without inspection applies only when no claim was reported.,0.632456,0.632456,0.0,0.316228,0.316228,0.0
+H0040,life,Address change before renewal,Flight refund follows airline rules; insurer covers only listed trip hazards.,0.0,0.447214,0.0,0.894427,0.0,0.0
+H0041,health,Cashless hospital list for Pune,Upload PAN and Aadhaar when nominee spelling differs by one character.,0.5547,0.0,0.83205,0.0,0.0,0.0
+H0042,motor,Zero dep add-on after minor accident,Premium reminders go out seven days before the due date on SMS.,0.0,0.894427,0.0,0.0,0.447214,0.0
+H0043,travel,Schengen visa cover letter wording,Cashless works only when the hospital is on the approved network list.,1.0,0.0,0.0,0.0,0.0,0.0
+H0044,life,Rider claim on critical illness,,1.0,0.0,0.0,0.0,0.0,0.0
+H0045,health,Room rent cap in metro hospitals,Travel cancel claims need boarding pass and doctor certificate together.,0.707107,0.0,0.0,0.707107,0.0,0.0
+H0046,motor,Garage estimate above IDV limit,KYC refresh is mandatory before any claim above fifty thousand rupees.,0.57735,0.0,0.57735,0.0,0.57735,0.0
+H0047,travel,Baggage delay claim abroad,Motor renew without inspection applies only when no claim was reported.,0.816497,0.408248,0.0,0.0,0.408248,0.0
+H0048,life,Maturity payout to joint holder,Flight refund follows airline rules; insurer covers only listed trip hazards.,0.0,0.0,0.0,0.894427,0.0,0.447214
+H0049,health,Nominee name mismatch on health card,Upload PAN and Aadhaar when nominee spelling differs by one character.,0.0,0.0,1.0,0.0,0.0,0.0
+H0050,motor,NCB transfer to new vehicle,Premium reminders go out seven days before the due date on SMS.,0.0,0.894427,0.0,0.0,0.447214,0.0
+H0051,travel,Flight cancel refund timeline,Cashless works only when the hospital is on the approved network list.,0.5547,0.0,0.0,0.83205,0.0,0.0
+H0052,life,Premium due grace period rules,Garage photos and FIR copy are needed when damage crosses the deductible.,0.0,0.894427,0.0,0.0,0.447214,0.0
+H0053,health,Pre-auth delay on planned surgery,Travel cancel claims need boarding pass and doctor certificate together.,0.447214,0.0,0.0,0.894427,0.0,0.0
+H0054,motor,Third party claim from highway incident,KYC refresh is mandatory before any claim above fifty thousand rupees.,0.894427,0.0,0.447214,0.0,0.0,0.0
+H0055,travel,Domestic travel extension mid-trip,Motor renew without inspection applies only when no claim was reported.,0.5,0.5,0.0,0.5,0.5,0.0
+H0056,life,Term plan nominee KYC pending,Flight refund follows airline rules; insurer covers only listed trip hazards.,0.0,0.0,0.666667,0.666667,0.0,0.333333
+H0057,health,Claim documents for day-care procedure,Upload PAN and Aadhaar when nominee spelling differs by one character.,0.316228,0.0,0.948683,0.0,0.0,0.0
+H0058,motor,Renew motor policy without inspection,Premium reminders go out seven days before the due date on SMS.,0.0,0.948683,0.0,0.0,0.316228,0.0
+H0059,travel,Trip cancel due to hospital admission,Cashless works only when the hospital is on the approved network list.,0.904534,0.301511,0.0,0.301511,0.0,0.0
+H0060,life,ADDRESS CHANGE BEFORE RENEWAL   ,Garage photos and FIR copy are needed when damage crosses the deductible.,0.0,0.707107,0.0,0.0,0.707107,0.0
+H0061,health,Cashless hospital list for Pune,Travel cancel claims need boarding pass and doctor certificate together.,0.83205,0.0,0.0,0.5547,0.0,0.0
+H0062,motor,Zero dep add-on after minor accident,KYC refresh is mandatory before any claim above fifty thousand rupees.,0.57735,0.0,0.57735,0.0,0.57735,0.0
+H0063,travel,Schengen visa cover letter wording,Motor renew without inspection applies only when no claim was reported.,0.57735,0.57735,0.0,0.0,0.57735,0.0
+H0064,life,Rider claim on critical illness,Flight refund follows airline rules; insurer covers only listed trip hazards.,0.447214,0.0,0.0,0.894427,0.0,0.0
+H0065,health,Room rent cap in metro hospitals,Upload PAN and Aadhaar when nominee spelling differs by one character.,0.316228,0.0,0.948683,0.0,0.0,0.0
+H0066,motor,Garage estimate above IDV limit,Premium reminders go out seven days before the due date on SMS.,0.0,0.894427,0.0,0.0,0.447214,0.0
+H0067,travel,Baggage delay claim abroad,Cashless works only when the hospital is on the approved network list.,1.0,0.0,0.0,0.0,0.0,0.0
+H0068,life,Maturity payout to joint holder,Garage photos and FIR copy are needed when damage crosses the deductible.,0.0,0.0,0.0,0.0,0.707107,0.707107
+H0069,health,Nominee name mismatch on health card,Travel cancel claims need boarding pass and doctor certificate together.,0.408248,0.0,0.408248,0.816497,0.0,0.0
+H0070,motor,NCB transfer to new vehicle,KYC refresh is mandatory before any claim above fifty thousand rupees.,0.57735,0.0,0.57735,0.0,0.57735,0.0
+H0071,travel,Flight cancel refund timeline,Motor renew without inspection applies only when no claim was reported.,0.288675,0.288675,0.0,0.866025,0.288675,0.0
+H0072,life,Premium due grace period rules,Flight refund follows airline rules; insurer covers only listed trip hazards.,0.0,0.707107,0.0,0.707107,0.0,0.0
+H0073,health,Pre-auth delay on planned surgery,Upload PAN and Aadhaar when nominee spelling differs by one character.,0.0,0.0,1.0,0.0,0.0,0.0
+H0074,motor,Third party claim from highway incident,Premium reminders go out seven days before the due date on SMS.,0.447214,0.894427,0.0,0.0,0.0,0.0
+H0075,travel,Domestic travel extension mid-trip,Cashless works only when the hospital is on the approved network list.,0.894427,0.0,0.0,0.447214,0.0,0.0
+H0076,life,Term plan nominee KYC pending,Garage photos and FIR copy are needed when damage crosses the deductible.,0.0,0.0,0.816497,0.0,0.408248,0.408248
+H0077,health,Claim documents for day-care procedure,Travel cancel claims need boarding pass and doctor certificate together.,0.707107,0.0,0.0,0.707107,0.0,0.0
+H0078,motor,Renew motor policy without inspection,KYC refresh is mandatory before any claim above fifty thousand rupees.,0.5,0.5,0.5,0.0,0.5,0.0
+H0079,travel,Trip cancel due to hospital admission,Motor renew without inspection applies only when no claim was reported.,0.632456,0.632456,0.0,0.316228,0.316228,0.0
+H0080,life,Address change before renewal,Flight refund follows airline rules; insurer covers only listed trip hazards.,0.0,0.447214,0.0,0.894427,0.0,0.0
+H0081,health,Cashless hospital list for Pune,Upload PAN and Aadhaar when nominee spelling differs by one character.,0.5547,0.0,0.83205,0.0,0.0,0.0
+H0082,motor,Zero dep add-on after minor accident,Premium reminders go out seven days before the due date on SMS.,0.0,0.894427,0.0,0.0,0.447214,0.0
+H0083,travel,Schengen visa cover letter wording,Cashless works only when the hospital is on the approved network list.,1.0,0.0,0.0,0.0,0.0,0.0
+H0084,life,Rider claim on critical illness,Garage photos and FIR copy are needed when damage crosses the deductible.,0.707107,0.0,0.0,0.0,0.707107,0.0
+H0085,health,Room rent cap in metro hospitals,Travel cancel claims need boarding pass and doctor certificate together.,0.707107,0.0,0.0,0.707107,0.0,0.0
+H0086,motor,Garage estimate above IDV limit,KYC refresh is mandatory before any claim above fifty thousand rupees.,0.57735,0.0,0.57735,0.0,0.57735,0.0
+H0087,travel,Baggage delay claim abroad,Motor renew without inspection applies only when no claim was reported.,0.816497,0.408248,0.0,0.0,0.408248,0.0
+H0088,life,Maturity payout to joint holder,,0.0,0.0,0.0,0.0,0.0,1.0
+H0089,health,Nominee name mismatch on health card,Upload PAN and Aadhaar when nominee spelling differs by one character.,0.0,0.0,1.0,0.0,0.0,0.0
+H0090,motor,NCB transfer to new vehicle,Premium reminders go out seven days before the due date on SMS.,0.0,0.894427,0.0,0.0,0.447214,0.0
+H0091,travel,Flight cancel refund timeline,Cashless works only when the hospital is on the approved network list.,0.5547,0.0,0.0,0.83205,0.0,0.0
+H0092,life,Premium due grace period rules,Garage photos and FIR copy are needed when damage crosses the deductible.,0.0,0.894427,0.0,0.0,0.447214,0.0
+H0093,health,Pre-auth delay on planned surgery,Travel cancel claims need boarding pass and doctor certificate together.,0.447214,0.0,0.0,0.894427,0.0,0.0
+H0094,motor,Third party claim from highway incident,KYC refresh is mandatory before any claim above fifty thousand rupees.,0.894427,0.0,0.447214,0.0,0.0,0.0
+H0095,travel,Domestic travel extension mid-trip,Motor renew without inspection applies only when no claim was reported.,0.5,0.5,0.0,0.5,0.5,0.0
+H0096,life,Term plan nominee KYC pending,Flight refund follows airline rules; insurer covers only listed trip hazards.,0.0,0.0,0.666667,0.666667,0.0,0.333333
+H0097,health,Claim documents for day-care procedure,Upload PAN and Aadhaar when nominee spelling differs by one character.,0.316228,0.0,0.948683,0.0,0.0,0.0
+H0098,motor,Renew motor policy without inspection,Premium reminders go out seven days before the due date on SMS.,0.0,0.948683,0.0,0.0,0.316228,0.0
+H0099,travel,Trip cancel due to hospital admission,Cashless works only when the hospital is on the approved network list.,0.904534,0.301511,0.0,0.301511,0.0,0.0
+H0100,life,Address change before renewal,Garage photos and FIR copy are needed when damage crosses the deductible.,0.0,0.707107,0.0,0.0,0.707107,0.0
+H0101,health,Cashless hospital list for Pune,Travel cancel claims need boarding pass and doctor certificate together.,0.83205,0.0,0.0,0.5547,0.0,0.0
+H0102,motor,Zero dep add-on after minor accident,KYC refresh is mandatory before any claim above fifty thousand rupees.,0.57735,0.0,0.57735,0.0,0.57735,0.0
+H0103,travel,Schengen visa cover letter wording,Motor renew without inspection applies only when no claim was reported.,0.57735,0.57735,0.0,0.0,0.57735,0.0
+H0104,life,Rider claim on critical illness,Flight refund follows airline rules; insurer covers only listed trip hazards.,0.447214,0.0,0.0,0.894427,0.0,0.0
+H0105,health,Room rent cap in metro hospitals,Upload PAN and Aadhaar when nominee spelling differs by one character.,0.316228,0.0,0.948683,0.0,0.0,0.0
+H0106,motor,Garage estimate above IDV limit,Premium reminders go out seven days before the due date on SMS.,0.0,0.894427,0.0,0.0,0.447214,0.0
+H0107,travel,Baggage delay claim abroad,Cashless works only when the hospital is on the approved network list.,1.0,0.0,0.0,0.0,0.0,0.0
+H0108,life,Maturity payout to joint holder,Garage photos and FIR copy are needed when damage crosses the deductible.,0.0,0.0,0.0,0.0,0.707107,0.707107
+H0109,health,Nominee name mismatch on health card,Travel cancel claims need boarding pass and doctor certificate together.,0.408248,0.0,0.408248,0.816497,0.0,0.0
+H0110,motor,NCB transfer to new vehicle,KYC refresh is mandatory before any claim above fifty thousand rupees.,0.57735,0.0,0.57735,0.0,0.57735,0.0
+H0111,travel,Flight cancel refund timeline,Motor renew without inspection applies only when no claim was reported.,0.288675,0.288675,0.0,0.866025,0.288675,0.0
+H0112,life,Premium due grace period rules,Flight refund follows airline rules; insurer covers only listed trip hazards.,0.0,0.707107,0.0,0.707107,0.0,0.0
+H0113,health,Pre-auth delay on planned surgery,Upload PAN and Aadhaar when nominee spelling differs by one character.,0.0,0.0,1.0,0.0,0.0,0.0
+H0114,motor,Third party claim from highway incident,Premium reminders go out seven days before the due date on SMS.,0.447214,0.894427,0.0,0.0,0.0,0.0
+H0115,travel,Domestic travel extension mid-trip,Cashless works only when the hospital is on the approved network list.,0.894427,0.0,0.0,0.447214,0.0,0.0
+H0116,life,Term plan nominee KYC pending,Garage photos and FIR copy are needed when damage crosses the deductible.,0.0,0.0,0.816497,0.0,0.408248,0.408248
+H0117,health,Claim documents for day-care procedure,Travel cancel claims need boarding pass and doctor certificate together.,0.707107,0.0,0.0,0.707107,0.0,0.0
+H0118,motor,Renew motor policy without inspection,KYC refresh is mandatory before any claim above fifty thousand rupees.,0.5,0.5,0.5,0.0,0.5,0.0
+H0119,health,Nominee name mismatch on health card,Motor renew without inspection applies only when no claim was reported.,0.5,0.5,0.5,0.0,0.5,0.0
+H0120,life,Address change before renewal,Flight refund follows airline rules; insurer covers only listed trip hazards.,0.0,0.447214,0.0,0.894427,0.0,0.0

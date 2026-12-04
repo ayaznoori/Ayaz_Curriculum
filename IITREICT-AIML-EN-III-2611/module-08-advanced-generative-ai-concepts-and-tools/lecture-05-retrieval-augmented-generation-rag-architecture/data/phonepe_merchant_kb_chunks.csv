@@ -1,0 +1,121 @@
+chunk_id,doc_id,policy_area,chunk_text,effective_date,is_stale
+C0001,D001,settlement,Settlement hold applies when chargeback ratio crosses 2% for seven days.,2026-02-02,0
+C0002,D001,refund,Partial refunds need merchant dashboard note plus original order id.,2026-03-03,0
+C0003,D001,kyc,settlement   hold   after   npci   risk   flag,2026-04-04,0
+C0004,D001,chargeback,Duplicate charge disputes auto-close when NPCI returns original RRN.,2026-05-05,0
+C0005,D001,api_webhook,Retry policy: five attempts with exponential backoff up to six hours.,2026-06-06,0
+C0006,D001,settlement,Weekend UPI payouts pause until Monday 9am NPCI window reopens.,2026-07-07,0
+C0007,D002,refund,Partial refunds need merchant dashboard note plus original order id.,2026-08-08,0
+C0008,D002,kyc,Business PAN must match bank beneficiary name within one character gap.,2026-09-09,0
+C0009,D002,chargeback,Duplicate charge disputes auto-close when NPCI returns original RRN.,2026-10-10,0
+C0010,D002,api_webhook,Sandbox keys cannot post to production settlement endpoints.,2026-11-11,0
+C0011,D002,settlement,Merchant settlement hits the linked bank by T+1 for UPI collect after 11pm cutoff.,2024-06-01,1
+C0012,D002,refund,Refund after 90 days requires manual bank dispute form uploaded in KYC tab.,2026-01-13,0
+C0013,D003,kyc,Business PAN must match bank beneficiary name within one character gap.,2026-02-14,0
+C0014,D003,chargeback,Chargeback evidence bundle needs delivery proof within 48 hours.,2026-03-15,0
+C0015,D003,api_webhook,Webhook v2 signs body with merchant secret; reject if timestamp skew exceeds 300s.,2026-04-16,0
+C0016,D003,settlement,Merchant settlement hits the linked bank by T+1 for UPI collect after 11pm cutoff.,2026-05-17,0
+C0017,D003,refund,Partial refunds need merchant dashboard note plus original order id.,2026-06-18,0
+C0018,D003,kyc,Business PAN must match bank beneficiary name within one character gap.,2026-07-19,0
+C0019,D004,chargeback,High risk MCC merchants get 10% rolling reserve until chargeback rate drops.,2026-08-20,0
+C0020,D004,api_webhook,Webhook v2 signs body with merchant secret; reject if timestamp skew exceeds 300s.,2026-09-21,0
+C0021,D004,settlement,Merchant settlement hits the linked bank by T+1 for UPI collect after 11pm cutoff.,2026-10-22,0
+C0022,D004,refund,Refund after 90 days requires manual bank dispute form uploaded in KYC tab.,2026-11-23,0
+C0023,D004,kyc,Nominee bank change needs fresh cancelled cheque photo under verify tab.,2026-12-24,0
+C0024,D004,chargeback,Duplicate charge disputes auto-close when NPCI returns original RRN.,2026-01-25,0
+C0025,D005,api_webhook,Retry policy: five attempts with exponential backoff up to six hours.,2026-02-26,0
+C0026,D005,settlement,Settlement hold applies when chargeback ratio crosses 2% for seven days.,2026-03-27,0
+C0027,D005,refund,Partial refunds need merchant dashboard note plus original order id.,2026-04-01,0
+C0028,D005,kyc,Business PAN must match bank beneficiary name within one character gap.,2026-05-02,0
+C0029,D005,chargeback,Chargeback evidence bundle needs delivery proof within 48 hours.,2026-06-03,0
+C0030,D005,api_webhook,Retry policy: five attempts with exponential backoff up to six hours.,2026-07-04,0
+C0031,D006,settlement,Weekend UPI payouts pause until Monday 9am NPCI window reopens.,2026-08-05,0
+C0032,D006,refund,Partial refunds need merchant dashboard note plus original order id.,2026-09-06,0
+C0033,D006,kyc,Nominee bank change needs fresh cancelled cheque photo under verify tab.,2026-10-07,0
+C0034,D006,chargeback,Chargeback evidence bundle needs delivery proof within 48 hours.,2026-11-08,0
+C0035,D006,api_webhook,Sandbox keys cannot post to production settlement endpoints.,2026-12-09,0
+C0036,D006,settlement,Settlement hold applies when chargeback ratio crosses 2% for seven days.,2026-01-10,0
+C0037,D007,refund,Refund after 90 days requires manual bank dispute form uploaded in KYC tab.,2026-02-11,0
+C0038,D007,kyc,Nominee bank change needs fresh cancelled cheque photo under verify tab.,2026-03-12,0
+C0039,D007,chargeback,Duplicate charge disputes auto-close when NPCI returns original RRN.,2026-04-13,0
+C0040,D007,api_webhook,Sandbox keys cannot post to production settlement endpoints.,2026-05-14,0
+C0041,D007,settlement,Settlement hold applies when chargeback ratio crosses 2% for seven days.,2026-06-15,0
+C0042,D007,refund,Refund after 90 days requires manual bank dispute form uploaded in KYC tab.,2026-07-16,0
+C0043,D008,kyc,GSTIN optional for campus merchants below 20 lakh annual GMV.,2026-08-17,0
+C0044,D008,chargeback,Chargeback evidence bundle needs delivery proof within 48 hours.,2024-06-01,1
+C0045,D008,api_webhook,Webhook v2 signs body with merchant secret; reject if timestamp skew exceeds 300s.,2026-10-19,0
+C0046,D008,settlement,Weekend UPI payouts pause until Monday 9am NPCI window reopens.,2026-11-20,0
+C0047,D008,refund,Customer UPI refund mirrors original txn within 24 hours if bank ACK is green.,2026-12-21,0
+C0048,D008,kyc,Business PAN must match bank beneficiary name within one character gap.,2026-01-22,0
+C0049,D009,chargeback,Duplicate charge disputes auto-close when NPCI returns original RRN.,2026-02-23,0
+C0050,D009,api_webhook,Retry policy: five attempts with exponential backoff up to six hours.,2026-03-24,0
+C0051,D009,settlement,Weekend UPI payouts pause until Monday 9am NPCI window reopens.,2026-04-25,0
+C0052,D009,refund,Customer UPI refund mirrors original txn within 24 hours if bank ACK is green.,2026-05-26,0
+C0053,D009,kyc,GSTIN optional for campus merchants below 20 lakh annual GMV.,2026-06-27,0
+C0054,D009,chargeback,High risk MCC merchants get 10% rolling reserve until chargeback rate drops.,2026-07-01,0
+C0055,D010,api_webhook,Webhook v2 signs body with merchant secret; reject if timestamp skew exceeds 300s.,2026-08-02,0
+C0056,D010,settlement,Merchant settlement hits the linked bank by T+1 for UPI collect after 11pm cutoff.,2026-09-03,0
+C0057,D010,refund,Refund after 90 days requires manual bank dispute form uploaded in KYC tab.,2026-10-04,0
+C0058,D010,kyc,Business PAN must match bank beneficiary name within one character gap.,2026-11-05,0
+C0059,D010,chargeback,Duplicate charge disputes auto-close when NPCI returns original RRN.,2026-12-06,0
+C0060,D010,api_webhook,Retry policy: five attempts with exponential backoff up to six hours.,2026-01-07,0
+C0061,D011,settlement,Settlement hold applies when chargeback ratio crosses 2% for seven days.,2026-02-08,0
+C0062,D011,refund,Refund after 90 days requires manual bank dispute form uploaded in KYC tab.,2026-03-09,0
+C0063,D011,kyc,GSTIN optional for campus merchants below 20 lakh annual GMV.,2026-04-10,0
+C0064,D011,chargeback,High risk MCC merchants get 10% rolling reserve until chargeback rate drops.,2026-05-11,0
+C0065,D011,api_webhook,Sandbox keys cannot post to production settlement endpoints.,2026-06-12,0
+C0066,D011,settlement,Weekend UPI payouts pause until Monday 9am NPCI window reopens.,2026-07-13,0
+C0067,D012,refund,Partial refunds need merchant dashboard note plus original order id.,2026-08-14,0
+C0068,D012,kyc,Nominee bank change needs fresh cancelled cheque photo under verify tab.,2026-09-15,0
+C0069,D012,chargeback,High risk MCC merchants get 10% rolling reserve until chargeback rate drops.,2026-10-16,0
+C0070,D012,api_webhook,Retry policy: five attempts with exponential backoff up to six hours.,2026-11-17,0
+C0071,D012,settlement,Weekend UPI payouts pause until Monday 9am NPCI window reopens.,2026-12-18,0
+C0072,D012,refund,Customer UPI refund mirrors original txn within 24 hours if bank ACK is green.,2026-01-19,0
+C0073,D013,kyc,GSTIN optional for campus merchants below 20 lakh annual GMV.,2026-02-20,0
+C0074,D013,chargeback,Chargeback evidence bundle needs delivery proof within 48 hours.,2026-03-21,0
+C0075,D013,api_webhook,Retry policy: five attempts with exponential backoff up to six hours.,2026-04-22,0
+C0076,D013,settlement,Merchant settlement hits the linked bank by T+1 for UPI collect after 11pm cutoff.,2026-05-23,0
+C0077,D013,refund,Refund after 90 days requires manual bank dispute form uploaded in KYC tab.,2026-06-24,0
+C0078,D013,kyc,Business PAN must match bank beneficiary name within one character gap.,2026-07-25,0
+C0079,D014,chargeback,Duplicate charge disputes auto-close when NPCI returns original RRN.,2026-08-26,0
+C0080,D014,api_webhook,Sandbox keys cannot post to production settlement endpoints.,2026-09-27,0
+C0081,D014,settlement,Settlement hold applies when chargeback ratio crosses 2% for seven days.,2026-10-01,0
+C0082,D014,refund,Refund after 90 days requires manual bank dispute form uploaded in KYC tab.,2026-11-02,0
+C0083,D014,kyc,Nominee bank change needs fresh cancelled cheque photo under verify tab.,2026-12-03,0
+C0084,D014,chargeback,High risk MCC merchants get 10% rolling reserve until chargeback rate drops.,2026-01-04,0
+C0085,D015,api_webhook,Sandbox keys cannot post to production settlement endpoints.,2026-02-05,0
+C0086,D015,settlement,Settlement hold applies when chargeback ratio crosses 2% for seven days.,2026-03-06,0
+C0087,D015,refund,Partial refunds need merchant dashboard note plus original order id.,2026-04-07,0
+C0088,D015,kyc,Business PAN must match bank beneficiary name within one character gap.,2024-06-01,1
+C0089,D015,chargeback,High risk MCC merchants get 10% rolling reserve until chargeback rate drops.,2026-06-09,0
+C0090,D015,api_webhook,Retry policy: five attempts with exponential backoff up to six hours.,2026-07-10,0
+C0091,D016,settlement,Weekend UPI payouts pause until Monday 9am NPCI window reopens.,2026-08-11,0
+C0092,D016,refund,Customer UPI refund mirrors original txn within 24 hours if bank ACK is green.,2026-09-12,0
+C0093,D016,kyc,GSTIN optional for campus merchants below 20 lakh annual GMV.,2026-10-13,0
+C0094,D016,chargeback,High risk MCC merchants get 10% rolling reserve until chargeback rate drops.,2026-11-14,0
+C0095,D016,api_webhook,Retry policy: five attempts with exponential backoff up to six hours.,2026-12-15,0
+C0096,D016,settlement,Weekend UPI payouts pause until Monday 9am NPCI window reopens.,2026-01-16,0
+C0097,D017,refund,Customer UPI refund mirrors original txn within 24 hours if bank ACK is green.,2026-02-17,0
+C0098,D017,kyc,Nominee bank change needs fresh cancelled cheque photo under verify tab.,2026-03-18,0
+C0099,D017,chargeback,Duplicate charge disputes auto-close when NPCI returns original RRN.,2026-04-19,0
+C0100,D017,api_webhook,Sandbox keys cannot post to production settlement endpoints.,2026-05-20,0
+C0101,D017,settlement,Weekend UPI payouts pause until Monday 9am NPCI window reopens.,2024-06-01,1
+C0102,D017,refund,Partial refunds need merchant dashboard note plus original order id.,2026-07-22,0
+C0103,D018,kyc,Nominee bank change needs fresh cancelled cheque photo under verify tab.,2026-08-23,0
+C0104,D018,chargeback,High risk MCC merchants get 10% rolling reserve until chargeback rate drops.,2026-09-24,0
+C0105,D018,api_webhook,Webhook v2 signs body with merchant secret; reject if timestamp skew exceeds 300s.,2026-10-25,0
+C0106,D018,settlement,Settlement hold applies when chargeback ratio crosses 2% for seven days.,2026-11-26,0
+C0107,D018,refund,Refund after 90 days requires manual bank dispute form uploaded in KYC tab.,2026-12-27,0
+C0108,D018,kyc,GSTIN optional for campus merchants below 20 lakh annual GMV.,2026-01-01,0
+C0109,D019,chargeback,High risk MCC merchants get 10% rolling reserve until chargeback rate drops.,2026-02-02,0
+C0110,D019,api_webhook,Retry policy: five attempts with exponential backoff up to six hours.,2026-03-03,0
+C0111,D019,settlement,Settlement hold applies when chargeback ratio crosses 2% for seven days.,2026-04-04,0
+C0112,D019,refund,Refund after 90 days requires manual bank dispute form uploaded in KYC tab.,2026-05-05,0
+C0113,D019,kyc,GSTIN optional for campus merchants below 20 lakh annual GMV.,2026-06-06,0
+C0114,D019,chargeback,High risk MCC merchants get 10% rolling reserve until chargeback rate drops.,2026-07-07,0
+C0115,D020,api_webhook,Sandbox keys cannot post to production settlement endpoints.,2026-08-08,0
+C0116,D020,settlement,Weekend UPI payouts pause until Monday 9am NPCI window reopens.,2026-09-09,0
+C0117,D020,refund,Refund after 90 days requires manual bank dispute form uploaded in KYC tab.,2026-10-10,0
+C0118,D020,kyc,Business PAN must match bank beneficiary name within one character gap.,2026-11-11,0
+C0119,D020,chargeback,High risk MCC merchants get 10% rolling reserve until chargeback rate drops.,2026-12-12,0
+C0120,D020,api_webhook,Webhook v2 signs body with merchant secret; reject if timestamp skew exceeds 300s.,2026-01-13,0

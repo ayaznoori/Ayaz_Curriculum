@@ -67,10 +67,6 @@ def main() -> None:
     )
 
     banner("t4_final_test")
-    final = DecisionTreeClassifier(max_depth=3, random_state=0).fit(
-        pd.concat([train2, val]), pd.concat([train2, val])[TARGET],
-    )
-    # fit on train+val features only
     tv = pd.concat([train2, val], ignore_index=True)
     final = DecisionTreeClassifier(max_depth=3, random_state=0).fit(tv[FEATS], tv[TARGET])
     print("test_rows_used_in_fit", 0)

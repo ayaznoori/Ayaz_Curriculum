@@ -1,0 +1,123 @@
+order_id,zone,delivery_minutes,distance_km,basket_rupees,item_count,rain_flag,sla_miss_flag,order_date,slot_label,driver_note
+AM0001,North,34,5.32 km,249,9,0,1,2026-11-04,evening,late handoff
+AM0002,East,26,1.46km,99,2,1,0,2026-10-13,evening,on time
+AM0003,South,33,4.46,,3,1,0,2026-11-30,morning,on time
+AM0004,West,30,3.55,NA,6,0,0,2026-11-16,morning,on time
+AM0005,North,32,3.42,349,"9,",1,0,2026-11-18,late,night slot rush
+AM0006,north,37,6.33,149,14,0,1,2026-10-20,morning,late handoff
+AM0007,EAST,58,8.23,199,14,1,1,2026-11-05,evening,rain delay at gate
+AM0008,West,34,3.75,349,5,yes,1,2026-10-17,morning,late handoff
+AM0009,North,42,6.41,99,4,no,1,2026-11-23,evening,late handoff
+AM0010,East,30,6.28,199,2,0,0,2026-10-26,,on time
+AM0011,South,41,4.67,149,11,1,1,2026-12-22,evening,
+AM0012,West,36,5.22,99,9,0,1,2026-13-40,morning,late handoff
+AM0013,North,35,6.3,349,2,0,1,2026-10-03,morning,late handoff
+AM0014,East,32,3.9,149,9,0,0,2026-11-29,morning,on time
+AM0015,South,30,0.93,249,10,1,0,2026-10-11,morning,on time
+AM0016,West,34,6.75,249,3,0,1,2026-11-26,late,late handoff
+AM0017,North,36,3.89,149,14,0,1,2026-11-23,evening,late handoff
+AM0018,East,48,7.71,199,6,1,1,2026-12-23,morning,rain delay at gate
+AM0019,South,31,4.9,99,10,0,0,2026-11-23,evening,on time
+AM0020,West,26,2.36,249,11,0,0,2026-12-13,evening,on time
+AM0021,North,38,5.58,149,13,0,1,2026-12-23,late,late handoff
+AM0022,East,36,4.69,149,8,0,1,2026-11-14,morning,late handoff
+AM0023,South,28,3.07,199,8,0,0,2026-10-30,evening,on time
+AM0024,West,29,3.15,149,6,0,0,2026-10-18,morning,on time
+AM0025,North,39,5.59,349,13,1,1,2026-12-19,morning,rain delay at gate
+AM0026,East,40,7.52,99,4,0,1,2026-12-02,evening,late handoff
+AM0027,South,28,1.22,349,7,0,0,2026-10-30,morning,on time
+AM0028,West,25,2.48,99,8,0,0,2026-12-29,evening,on time
+AM0029,North,40,4.68,199,14,1,1,2026-12-06,morning,rain delay at gate
+AM0030,East,39,5.18,249,9,1,1,2026-10-07,morning,rain delay at gate
+AM0031,South,39,8.33,249,2,0,1,2026-11-23,morning,late handoff
+AM0032,West,28,1.33,199,6,1,0,2026-10-14,evening,on time
+AM0033,North,20,1.07,149,5,0,0,2026-12-12,morning,on time
+AM0034,East,40,5.08,199,3,1,1,2026-11-22,evening,rain delay at gate
+AM0035,South,28,2.54,199,11,0,0,2026-10-19,morning,on time
+AM0036,West,44,7.26,149,13,0,1,2026-10-09,late,late handoff
+AM0037,North,30,3.0,99,2,0,0,2026-11-20,late,night slot rush
+AM0038,East,38,7.07,149,5,0,1,2026-10-08,morning,late handoff
+AM0039,South,30,1.94,99,14,0,0,2026-11-25,morning,on time
+AM0040,West,29,3.86,249,10,0,0,2026-12-15,morning,on time
+AM0041,North,31,5.12,149,3,0,0,2026-10-06,evening,on time
+AM0042,East,22,3.24,149,11,0,0,2026-12-12,late,night slot rush
+AM0043,South,24,2.7,349,2,0,0,2026-10-12,evening,on time
+AM0044,West,58,7.8,249,11,1,1,2026-10-21,morning,rain delay at gate
+AM0045,North,40,6.3,249,2,1,1,2026-10-25,evening,rain delay at gate
+AM0046,East,27,4.34,349,2,0,0,2026-10-06,evening,on time
+AM0047,South,45,7.04,249,2,1,1,2026-11-15,late,rain delay at gate
+AM0048,West,27,1.67,349,11,0,0,2026-10-29,evening,on time
+AM0049,North,30,4.68,199,9,0,0,2026-12-26,late,night slot rush
+AM0050,East,25,1.77,349,6,0,0,2026-10-26,evening,on time
+AM0051,South,38,8.4,149,2,0,1,2026-10-04,morning,late handoff
+AM0052,West,38,5.1,149,9,0,1,2026-12-18,evening,late handoff
+AM0053,North,42,7.91,99,9,0,1,2026-11-06,morning,late handoff
+AM0054,East,39,7.24,99,7,0,1,2026-12-15,evening,late handoff
+AM0055,South,26,2.92,199,8,0,0,2026-11-22,morning,on time
+AM0056,West,33,3.74,349,3,1,0,2026-10-27,morning,on time
+AM0057,North,43,7.98,249,3,0,1,2026-11-23,evening,late handoff
+AM0058,East,27,1.87,99,2,1,0,2026-10-29,morning,on time
+AM0059,South,36,4.58,249,10,0,1,2026-11-07,late,late handoff
+AM0060,West,42,7.57,249,11,1,1,2026-11-12,evening,rain delay at gate
+AM0061,North,42,6.71,149,10,1,1,2026-10-06,evening,rain delay at gate
+AM0062,East,41,6.5,149,5,0,1,2026-10-16,evening,late handoff
+AM0063,South,41,7.04,249,9,0,1,2026-11-22,late,late handoff
+AM0064,West,31,1.6,349,13,1,0,2026-10-03,evening,on time
+AM0065,North,42,8.47,349,5,0,1,2026-10-05,morning,late handoff
+AM0066,East,27,2.15,99,4,0,0,2026-11-10,evening,on time
+AM0067,South,41,7.63,149,14,0,1,2026-11-02,morning,late handoff
+AM0068,West,35,3.64,199,8,1,1,2026-10-28,late,rain delay at gate
+AM0069,North,35,1.9,199,7,1,1,2026-11-10,morning,rain delay at gate
+AM0070,East,22,1.62,149,2,0,0,2026-10-07,late,night slot rush
+AM0071,South,26,1.34,199,11,0,0,2026-11-09,evening,on time
+AM0072,West,35,4.34,249,11,0,1,2026-12-24,morning,late handoff
+AM0073,North,31,5.1,349,5,0,0,2026-12-10,morning,on time
+AM0074,East,29,0.82,249,12,1,0,2026-10-21,morning,on time
+AM0075,South,21,0.96,349,5,0,0,2026-11-29,morning,on time
+AM0076,West,26,1.57,99,11,0,0,2026-11-27,morning,on time
+AM0077,North,31,1.82,249,7,1,0,2026-12-08,morning,on time
+AM0078,East,24,0.96,249,7,0,0,2026-11-25,evening,on time
+AM0079,South,34,7.72,99,5,0,1,2026-11-12,evening,late handoff
+AM0080,West,25,1.77,349,9,0,0,2026-10-23,morning,on time
+AM0081,North,27,4.75,249,9,0,0,2026-12-22,evening,on time
+AM0082,East,31,3.95,149,12,0,0,2026-12-09,evening,on time
+AM0083,South,34,3.45,249,2,1,1,2026-12-04,evening,rain delay at gate
+AM0084,West,30,2.82,99,2,0,0,2026-12-10,morning,on time
+AM0085,North,39,7.2,199,6,1,1,2026-10-07,evening,rain delay at gate
+AM0086,East,36,2.51,349,7,1,1,2026-11-15,evening,rain delay at gate
+AM0087,South,33,1.48,249,8,1,0,2026-12-20,morning,on time
+AM0088,West,35,5.65,199,14,0,1,2026-10-21,evening,late handoff
+AM0089,North,29,4.58,249,5,0,0,2026-10-01,evening,on time
+AM0090,East,26,1.31,149,8,0,0,2026-11-02,morning,on time
+AM0091,South,52,1.82,149,12,0,1,2026-11-18,evening,late handoff
+AM0092,West,23,1.48,199,12,0,0,2026-10-08,evening,on time
+AM0093,North,41,5.2,149,8,0,1,2026-12-18,late,late handoff
+AM0094,East,39,7.07,349,7,1,1,2026-11-15,evening,rain delay at gate
+AM0095,South,30,3.32,199,11,0,0,2026-10-21,evening,on time
+AM0096,West,37,7.21,99,3,0,1,2026-12-10,morning,late handoff
+AM0097,North,31,2.04,249,12,1,0,2026-12-28,morning,on time
+AM0098,East,33,4.46,249,8,0,0,2026-10-22,morning,on time
+AM0099,South,37,1.75,349,13,1,1,2026-12-03,morning,rain delay at gate
+AM0100,West,30,1.11,349,12,1,0,2026-10-16,morning,on time
+AM0101,North,28,2.98,349,5,0,0,2026-12-02,morning,on time
+AM0102,East,36,3.15,99,7,1,1,2026-11-03,late,rain delay at gate
+AM0103,South,36,2.76,249,6,1,1,2026-12-27,evening,rain delay at gate
+AM0104,West,39,5.31,349,7,1,1,2026-12-28,evening,rain delay at gate
+AM0105,North,19,0.98,249,8,0,0,2026-11-27,evening,on time
+AM0106,East,37,4.27,249,13,1,1,2026-10-13,evening,rain delay at gate
+AM0107,South,32,3.66,249,11,0,0,2026-10-08,evening,on time
+AM0108,West,28,4.12,149,4,0,0,2026-12-25,morning,on time
+AM0109,North,30,0.98,149,8,1,0,2026-12-18,evening,on time
+AM0110,East,35,7.08,349,12,0,1,2026-12-02,evening,late handoff
+AM0111,South,30,3.22,99,4,0,0,2026-10-10,late,night slot rush
+AM0112,West,46,7.46,199,12,1,1,2026-11-30,late,rain delay at gate
+AM0113,North,45,8.35,149,4,1,1,2026-10-02,late,rain delay at gate
+AM0114,East,34,5.56,99,4,0,1,2026-10-12,morning,late handoff
+AM0115,South,29,3.24,149,9,0,0,2026-12-05,evening,on time
+AM0116,West,33,4.45,349,11,0,0,2026-11-23,evening,on time
+AM0117,North,29,3.72,99,3,0,0,2026-11-07,evening,on time
+AM0118,East,27,2.29,199,14,0,0,2026-12-17,evening,on time
+AM0119,South,37,6.97,349,5,0,1,2026-12-24,morning,late handoff
+AM0120,West,41,5.03,99,9,1,1,2026-12-06,morning,rain delay at gate
+AM0012,North,35,6.3,349,2,0,1,2026-10-03,morning,late handoff
+AM0099,East,32,3.9,149,9,0,0,2026-11-29,morning,on time

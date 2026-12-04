@@ -1,0 +1,121 @@
+ticket_id,question_text,policy_area,gold_chunk_id,annotated_failure
+T0001,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0002,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0003,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0004,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0005,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0006,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0007,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0008,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0009,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0010,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0011,When does UPI settlement reach my bank after 11pm?,settlement,C0011,stale_source
+T0012,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0013,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0014,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0015,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0016,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0017,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0018,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0019,npci weekend pause for merchant payout?,chargeback,C0006,none
+T0020,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0021,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0022,random gibberish zzqq no policy words,refund,C9999,retrieval_miss
+T0023,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0024,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0025,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0026,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0027,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0028,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0029,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0030,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0031,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0032,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0033,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0034,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0035,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0036,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0037,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0038,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0039,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0040,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0041,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0042,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0043,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0044,Need chargeback evidence deadline for delivery proof.,chargeback,C0044,stale_source
+T0045,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0046,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0047,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0048,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0049,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0050,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0051,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0052,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0053,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0054,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0055,random gibberish zzqq no policy words,api_webhook,C9999,retrieval_miss
+T0056,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0057,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0058,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0059,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0060,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0061,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0062,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0063,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0064,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0065,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0066,refund after ninety days form upload in kyc tab?,settlement,C0012,none
+T0067,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0068,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0069,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0070,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0071,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0072,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0073,settlement hold after npci risk flag?,kyc,C0003,confident_error
+T0074,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0075,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0076,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0077,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0078,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0079,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0080,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0081,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0082,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0083,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0084,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0085,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0086,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0087,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0088,PAN name mismatch blocks payout verification.,kyc,C0088,stale_source
+T0089,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0090,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0091,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0092,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0093,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0094,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0095,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0096,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0097,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0098,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0099,random gibberish zzqq no policy words,chargeback,C9999,retrieval_miss
+T0100,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0101,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0102,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0103,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0104,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0105,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0106,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0107,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0108,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0109,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0110,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0111,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0112,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0113,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0114,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0115,Production webhook keeps failing signature check.,api_webhook,C0004,none
+T0116,When does UPI settlement reach my bank after 11pm?,settlement,C0016,none
+T0117,Customer wants partial refund tied to order id 8821.,refund,C0002,none
+T0118,PAN name mismatch blocks payout verification.,kyc,C0008,none
+T0119,Need chargeback evidence deadline for delivery proof.,chargeback,C0014,none
+T0120,Production webhook keeps failing signature check.,api_webhook,C0004,none

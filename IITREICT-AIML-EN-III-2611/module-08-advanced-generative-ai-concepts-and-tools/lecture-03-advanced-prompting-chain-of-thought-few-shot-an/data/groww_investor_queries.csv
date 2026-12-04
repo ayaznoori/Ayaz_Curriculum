@@ -1,0 +1,121 @@
+query_id,investor_tier,query_text,product_tag,policy_snippet,true_route
+G0001,premium,PAN photo rejected on KYC screen,sip,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0002,active,Stop sip on index fund but keep ELSS running,sip,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0003,premium,Show tax on flexi cap redemption this year,debt,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0004,active,Withdraw debt fund after 3-year completion,flexi_cap,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0005,premium,Redeem index fund units to pay hostel fees,sip,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0006,active,Aadhaar mismatch blocks new folio,ELSS,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0007,premium,   elss   tax   slip   missing   ,sip,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0008,active,Increase monthly SIP from 500 to 2000,ELSS,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0009,beginner,80C proof for ELSS SIP paused in March,flexi_cap,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0010,active,ELSS lock-in ends next month—how much tax on gains?,flexi_cap,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0011,active,PAN photo rejected on KYC screen,debt,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0012,beginner,Withdraw debt fund after 3-year completion,flexi_cap,-,redeem
+G0013,active,Sell flexi cap partial units tonight,sip,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0014,active,Show tax on flexi cap redemption this year,sip,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0015,beginner,Aadhaar mismatch blocks new folio,ELSS,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0016,beginner,Show tax on flexi cap redemption this year,ELSS,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0017,premium,Stop sip on index fund but keep ELSS running,debt,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0018,active,Show tax on flexi cap redemption this year,flexi_cap,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0019,premium,"Need help understanding switch from debt to index, pause sip, and redeem partial units while kyc nominee field still shows pending",sip,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0020,beginner,SIP paused but EMI still debited,flexi_cap,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0021,premium,PAN photo rejected on KYC screen,index,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0022,beginner,ELSS lock-in ends next month—how much tax on gains?,index,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0023,active,SIP paused but EMI still debited,index,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0024,beginner,Increase monthly SIP from 500 to 2000,ELSS,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0025,active,Show tax on flexi cap redemption this year,ELSS,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0026,active,Redeem index fund units to pay hostel fees,debt,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0027,premium,Sell flexi cap partial units tonight,debt,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0028,beginner,Show tax on flexi cap redemption this year,flexi_cap,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0029,active,Stop sip on index fund but keep ELSS running,index,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0030,active,PAN photo rejected on KYC screen,ELSS,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0031,beginner,Withdraw debt fund after 3-year completion,ELSS,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0032,beginner,Increase monthly SIP from 500 to 2000,debt,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0033,active,PAN photo rejected on KYC screen,flexi_cap,-,kyc
+G0034,beginner,Withdraw debt fund after 3-year completion,flexi_cap,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0035,active,Increase monthly SIP from 500 to 2000,flexi_cap,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0036,beginner,Withdraw debt fund after 3-year completion,sip,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0037,beginner,80C proof for ELSS SIP paused in March,ELSS,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0038,beginner,PAN photo rejected on KYC screen,index,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0039,active,Stop sip on index fund but keep ELSS running,debt,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0040,active,Withdraw debt fund after 3-year completion,sip,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0041,active,Nominee update pending since last week,debt,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0042,active,Aadhaar mismatch blocks new folio,index,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0043,active,Redeem index fund units to pay hostel fees,index,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0044,active,SIP paused but EMI still debited,index,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0045,premium,SIP paused but EMI still debited,debt,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0046,active,Show tax on flexi cap redemption this year,flexi_cap,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0047,active,Show tax on flexi cap redemption this year,ELSS,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0048,active,Show tax on flexi cap redemption this year,ELSS,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0049,active,PAN photo rejected on KYC screen,flexi_cap,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0050,active,Nominee update pending since last week,sip,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0051,active,Redeem index fund units to pay hostel fees,index,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0052,active,80C proof for ELSS SIP paused in March,index,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0053,active,Redeem index fund units to pay hostel fees,index,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0054,beginner,SIP paused but EMI still debited,index,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0055,premium,ELSS lock-in ends next month—how much tax on gains?,ELSS,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0056,beginner,Sell flexi cap partial units tonight,sip,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0057,active,80C proof for ELSS SIP paused in March,sip,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0058,beginner,Sell flexi cap partial units tonight,debt,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0059,beginner,Increase monthly SIP from 500 to 2000,index,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0060,beginner,Nominee update pending since last week,index,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0061,active,ELSS lock-in ends next month—how much tax on gains?,flexi_cap,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0062,active,80C proof for ELSS SIP paused in March,debt,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0063,premium,SIP paused but EMI still debited,sip,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0064,beginner,Nominee update pending since last week,flexi_cap,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0065,active,Withdraw debt fund after 3-year completion,debt,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0066,premium,Aadhaar mismatch blocks new folio,flexi_cap,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0067,active,Aadhaar mismatch blocks new folio,ELSS,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0068,active,SIP paused but EMI still debited,sip,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0069,beginner,Sell flexi cap partial units tonight,flexi_cap,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0070,active,Nominee update pending since last week,index,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0071,premium,Aadhaar mismatch blocks new folio,ELSS,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0072,active,Redeem index fund units to pay hostel fees,index,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0073,beginner,SIP paused but EMI still debited,index,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0074,beginner,SIP paused but EMI still debited,debt,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0075,beginner,Aadhaar mismatch blocks new folio,flexi_cap,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0076,premium,PAN photo rejected on KYC screen,sip,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0077,active,Redeem index fund units to pay hostel fees,flexi_cap,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0078,premium,80C proof for ELSS SIP paused in March,sip,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0079,active,Stop sip on index fund but keep ELSS running,ELSS,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0080,beginner,ELSS lock-in ends next month—how much tax on gains?,index,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0081,beginner,80C proof for ELSS SIP paused in March,ELSS,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0082,active,80C proof for ELSS SIP paused in March,flexi_cap,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0083,beginner,Sell flexi cap partial units tonight,index,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0084,beginner,Redeem index fund units to pay hostel fees,sip,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0085,premium,Withdraw debt fund after 3-year completion,debt,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0086,active,Sell flexi cap partial units tonight,index,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0087,beginner,Withdraw debt fund after 3-year completion,index,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0088,beginner,Nominee update pending since last week,debt,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0089,beginner,Redeem index fund units to pay hostel fees,flexi_cap,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0090,active,80C proof for ELSS SIP paused in March,index,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0091,active,ELSS lock-in ends next month—how much tax on gains?,ELSS,-,tax
+G0092,active,80C proof for ELSS SIP paused in March,ELSS,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0093,active,Aadhaar mismatch blocks new folio,index,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0094,active,PAN photo rejected on KYC screen,ELSS,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0095,beginner,ELSS lock-in ends next month—how much tax on gains?,debt,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0096,active,PAN photo rejected on KYC screen,flexi_cap,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0097,active,Show tax on flexi cap redemption this year,index,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0098,active,80C proof for ELSS SIP paused in March,debt,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0099,active,Nominee update pending since last week,flexi_cap,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0100,active,Redeem index fund units to pay hostel fees,ELSS,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0101,active,Nominee update pending since last week,flexi_cap,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0102,beginner,PAN photo rejected on KYC screen,index,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0103,beginner,SIP paused but EMI still debited,sip,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0104,beginner,Increase monthly SIP from 500 to 2000,ELSS,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0105,premium,Show tax on flexi cap redemption this year,flexi_cap,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0106,active,Stop sip on index fund but keep ELSS running,debt,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0107,beginner,SIP paused but EMI still debited,ELSS,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0108,active,SIP paused but EMI still debited,ELSS,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0109,beginner,Aadhaar mismatch blocks new folio,ELSS,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0110,active,Stop sip on index fund but keep ELSS running,debt,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0111,beginner,Increase monthly SIP from 500 to 2000,ELSS,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0112,active,ELSS lock-in ends next month—how much tax on gains?,index,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0113,beginner,Show tax on flexi cap redemption this year,debt,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0114,active,Nominee update pending since last week,sip,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0115,beginner,Withdraw debt fund after 3-year completion,ELSS,Policy: Redeem only after cut-off 3pm; units settle T+1 for index funds.,redeem
+G0116,premium,ELSS lock-in ends next month—how much tax on gains?,index,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax
+G0117,beginner,PAN photo rejected on KYC screen,debt,Policy: KYC must match PAN and Aadhaar name within one character gap.,kyc
+G0118,active,Stop sip on index fund but keep ELSS running,flexi_cap,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0119,beginner,Stop sip on index fund but keep ELSS running,ELSS,Policy: SIP pause stops future debits within 2 working days.,sip_change
+G0120,active,80C proof for ELSS SIP paused in March,flexi_cap,Policy: ELSS gains taxed at slab after lock-in; LTCG rules apply post 2024 budget.,tax

@@ -1,0 +1,8 @@
+settlement usually posts within two business days
+settlement may delay on bank holidays
+settlement failed when bank account mismatched
+refund started after customer raised ticket
+refund completes when bank accepts credit
+chargeback needs signed declaration upload
+kyc photo must show full document edges
+kyc resubmit when glare hides account number
