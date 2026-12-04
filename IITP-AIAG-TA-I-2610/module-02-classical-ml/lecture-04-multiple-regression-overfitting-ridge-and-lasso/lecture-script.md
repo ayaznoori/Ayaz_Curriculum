@@ -99,7 +99,7 @@ print(round(mean_absolute_error(te['delivery_hours'],p),2), round(np.sqrt(mean_s
 - RMSE uses squared errors.
 
 > <font color='green'>**Result**</font> MAE and RMSE print on held-out rows.
-
+<p align="center"><img src="images/01_late_share_bar.png" alt="Bar chart of on-time versus late parcel counts in 120 SHOP-A rows" width="900"></p>
 ### <font color='purple'>Quiz 1</font>
 
 **Question:** More features can?
@@ -140,7 +140,7 @@ train_low_val_high overfit
 - Gap signals overfit.
 
 > <font color='green'>**Result**</font> Big train-val gap means **overfitting**.
-
+<p align="center"><img src="images/02_late_rate_by_zone.png" alt="Bar chart of late rate by north south east west zone" width="900"></p>
 ### <font color='purple'>Quiz 2</font>
 
 **Question:** High variance means?
@@ -214,7 +214,7 @@ print(len(p.named_steps['lasso'].coef_))
 ```
 
 > <font color='green'>**Result**</font> Lasso keeps three coefficients.
-
+<p align="center"><img src="images/03_distance_vs_hours.png" alt="Scatter of delivery hours against distance km for parcel rows" width="900"></p>
 ### <font color='purple'>Quiz 3</font>
 
 **Question:** L2 penalty is?
@@ -256,7 +256,7 @@ False
 - Pipeline chains steps.
 
 > <font color='green'>**Result**</font> Scaling must precede regularised fits.
-
+<p align="center"><img src="images/04_train_test_split.png" alt="Bar chart of train and test row counts after stratified split" width="900"></p>
 ### <font color='purple'>Quiz 4</font>
 
 **Question:** Unscaled grams vs km?

@@ -90,7 +90,7 @@ float64 float64
 - Both numeric columns.
 
 > <font color='green'>**Result**</font> Numeric feature maps to numeric target.
-
+<p align="center"><img src="images/01_late_share_bar.png" alt="Bar chart of on-time versus late parcel counts in 120 SHOP-A rows" width="900"></p>
 ### <font color='purple'>Quiz 1</font>
 
 **Question:** Least squares minimises?
@@ -137,7 +137,7 @@ print(len(m.coef_), round(m.intercept_,2))
 - Intercept is baseline hours.
 
 > <font color='green'>**Result**</font> Model stores slope and intercept.
-
+<p align="center"><img src="images/02_late_rate_by_zone.png" alt="Bar chart of late rate by north south east west zone" width="900"></p>
 ### <font color='purple'>Quiz 2</font>
 
 **Question:** Fit uses?
@@ -182,7 +182,7 @@ print(round(float(m.coef_[0]),3))
 - coef_ is hours per km.
 
 > <font color='green'>**Result**</font> Slope is extra hours per km.
-
+<p align="center"><img src="images/03_distance_vs_hours.png" alt="Scatter of delivery hours against distance km for parcel rows" width="900"></p>
 ### <font color='purple'>Quiz 3</font>
 
 **Question:** Intercept is?
@@ -228,7 +228,7 @@ print(round(float(m.coef_[0]*k+m.intercept_),2))
 - Multiply slope by km, add intercept.
 
 > <font color='green'>**Result**</font> Hand math matches the fitted line.
-
+<p align="center"><img src="images/04_train_test_split.png" alt="Bar chart of train and test row counts after stratified split" width="900"></p>
 ### <font color='purple'>Quiz 4</font>
 
 **Question:** 12 km uses?

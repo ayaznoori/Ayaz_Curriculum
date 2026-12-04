@@ -94,7 +94,7 @@ print(t.get_depth(), round(t.score(te[['distance_km','pack_minutes']], te['late_
 - Each split picks a feature threshold.
 
 > <font color='green'>**Result**</font> Depth and test score print.
-
+<p align="center"><img src="images/01_late_share_bar.png" alt="Bar chart of on-time versus late parcel counts in 120 SHOP-A rows" width="900"></p>
 ### <font color='purple'>Quiz 1</font>
 
 **Question:** Trees partition?
@@ -135,7 +135,7 @@ max_depth hyper
 - You set max_depth before fit.
 
 > <font color='green'>**Result**</font> **max_depth** is a hyperparameter.
-
+<p align="center"><img src="images/02_late_rate_by_zone.png" alt="Bar chart of late rate by north south east west zone" width="900"></p>
 ### <font color='purple'>Quiz 2</font>
 
 **Question:** Fitting sets?
@@ -176,7 +176,7 @@ bootstrap average
 - Many trees on resamples.
 
 > <font color='green'>**Result**</font> Bagging averages noisy trees.
-
+<p align="center"><img src="images/03_distance_vs_hours.png" alt="Scatter of delivery hours against distance km for parcel rows" width="900"></p>
 ### <font color='purple'>Quiz 3</font>
 
 **Question:** Bagging reduces?
@@ -224,7 +224,7 @@ print(r.n_estimators, round(r.score(te[['distance_km','pack_minutes','weight_g']
 - Random feature subsets implicit.
 
 > <font color='green'>**Result**</font> Forest size and test score print.
-
+<p align="center"><img src="images/04_train_test_split.png" alt="Bar chart of train and test row counts after stratified split" width="900"></p>
 ### <font color='purple'>Quiz 4</font>
 
 **Question:** Forest vote?

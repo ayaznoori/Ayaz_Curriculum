@@ -95,7 +95,7 @@ print(confusion_matrix(te['late_flag'], m.predict(te[['distance_km']])).tolist()
 - Rows actual, cols predicted.
 
 > <font color='green'>**Result**</font> 2x2 matrix prints.
-
+<p align="center"><img src="images/01_late_share_bar.png" alt="Bar chart of on-time versus late parcel counts in 120 SHOP-A rows" width="900"></p>
 ### <font color='purple'>Quiz 1</font>
 
 **Question:** False negative costs when?
@@ -145,7 +145,7 @@ print(round(precision_score(te['late_flag'],yh,zero_division=0),3), round(recall
 - recall punishes misses.
 
 > <font color='green'>**Result**</font> Precision, recall, F1 print.
-
+<p align="center"><img src="images/02_late_rate_by_zone.png" alt="Bar chart of late rate by north south east west zone" width="900"></p>
 ### <font color='purple'>Quiz 2</font>
 
 **Question:** Higher threshold usually?
@@ -188,7 +188,7 @@ majority 0.867
 - Majority on-time rate.
 
 > <font color='green'>**Result**</font> Baseline accuracy if always on-time.
-
+<p align="center"><img src="images/03_distance_vs_hours.png" alt="Scatter of delivery hours against distance km for parcel rows" width="900"></p>
 ### <font color='purple'>Quiz 3</font>
 
 **Question:** Imbalanced accuracy?
@@ -229,7 +229,7 @@ pick_higher_f1 True
 - Agree metric before compare.
 
 > <font color='green'>**Result**</font> Pick higher F1 when precision and recall both matter.
-
+<p align="center"><img src="images/04_train_test_split.png" alt="Bar chart of train and test row counts after stratified split" width="900"></p>
 ### <font color='purple'>Quiz 4</font>
 
 **Question:** Compare on?

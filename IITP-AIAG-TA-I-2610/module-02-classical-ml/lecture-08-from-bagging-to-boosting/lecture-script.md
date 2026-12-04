@@ -90,7 +90,7 @@ boosting sequential
 - Boosting chases residuals.
 
 > <font color='green'>**Result**</font> Boosting fits one stage after another.
-
+<p align="center"><img src="images/01_late_share_bar.png" alt="Bar chart of on-time versus late parcel counts in 120 SHOP-A rows" width="900"></p>
 ### <font color='purple'>Quiz 1</font>
 
 **Question:** Boosting focuses on?
@@ -131,7 +131,7 @@ reweight True
 - Weights update each round.
 
 > <font color='green'>**Result**</font> AdaBoost reweights hard rows.
-
+<p align="center"><img src="images/02_late_rate_by_zone.png" alt="Bar chart of late rate by north south east west zone" width="900"></p>
 ### <font color='purple'>Quiz 2</font>
 
 **Question:** AdaBoost adjusts?
@@ -178,7 +178,7 @@ print(g.n_estimators, round(g.score(te[['distance_km','pack_minutes']], te['late
 - 60 stages with shallow depth.
 
 > <font color='green'>**Result**</font> GBM test score prints.
-
+<p align="center"><img src="images/03_distance_vs_hours.png" alt="Scatter of delivery hours against distance km for parcel rows" width="900"></p>
 ### <font color='purple'>Quiz 3</font>
 
 **Question:** GBM adds?
@@ -219,7 +219,7 @@ small_lr safer_steps
 - Lower rate needs more trees.
 
 > <font color='green'>**Result**</font> Learning rate controls step size.
-
+<p align="center"><img src="images/04_train_test_split.png" alt="Bar chart of train and test row counts after stratified split" width="900"></p>
 ### <font color='purple'>Quiz 4</font>
 
 **Question:** Smaller learning_rate?

@@ -94,7 +94,7 @@ print(int(k.n_iter_), len(set(k.labels_)))
 - n_init runs multiple starts.
 
 > <font color='green'>**Result**</font> Iterations and three groups print.
-
+<p align="center"><img src="images/01_late_share_bar.png" alt="Bar chart of on-time versus late parcel counts in 120 SHOP-A rows" width="900"></p>
 ### <font color='purple'>Quiz 1</font>
 
 **Question:** K-means alternates?
@@ -142,7 +142,7 @@ print(round(silhouette_score(X,l),3))
 - Higher silhouette: tighter clusters.
 
 > <font color='green'>**Result**</font> Silhouette score prints.
-
+<p align="center"><img src="images/02_late_rate_by_zone.png" alt="Bar chart of late rate by north south east west zone" width="900"></p>
 ### <font color='purple'>Quiz 2</font>
 
 **Question:** Silhouette measures?
@@ -189,7 +189,7 @@ print(len(set(l)))
 - ward linkage merges variance wisely.
 
 > <font color='green'>**Result**</font> Three agglomerative clusters.
-
+<p align="center"><img src="images/03_distance_vs_hours.png" alt="Scatter of delivery hours against distance km for parcel rows" width="900"></p>
 ### <font color='purple'>Quiz 3</font>
 
 **Question:** Linkage sets?
@@ -236,7 +236,7 @@ print((l==-1).sum(), len(set(l))-int((l==-1).any()))
 - -1 label is noise.
 
 > <font color='green'>**Result**</font> Noise count and cluster count print.
-
+<p align="center"><img src="images/04_train_test_split.png" alt="Bar chart of train and test row counts after stratified split" width="900"></p>
 ### <font color='purple'>Quiz 4</font>
 
 **Question:** DBSCAN needs?

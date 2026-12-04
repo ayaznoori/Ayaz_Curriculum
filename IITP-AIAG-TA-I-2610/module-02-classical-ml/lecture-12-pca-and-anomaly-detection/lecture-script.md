@@ -94,7 +94,7 @@ print(round(float(p.explained_variance_ratio_.sum()),3), p.components_.shape)
 - Two components summarize four columns.
 
 > <font color='green'>**Result**</font> Cumulative explained variance prints.
-
+<p align="center"><img src="images/01_late_share_bar.png" alt="Bar chart of on-time versus late parcel counts in 120 SHOP-A rows" width="900"></p>
 ### <font color='purple'>Quiz 1</font>
 
 **Question:** PCA finds?
@@ -141,7 +141,7 @@ print(int((r.cumsum()>=0.85).argmax())+1)
 - Pick smallest k with 85% variance.
 
 > <font color='green'>**Result**</font> Component count for 85% variance prints.
-
+<p align="center"><img src="images/02_late_rate_by_zone.png" alt="Bar chart of late rate by north south east west zone" width="900"></p>
 ### <font color='purple'>Quiz 2</font>
 
 **Question:** More components mean?
@@ -182,7 +182,7 @@ short_paths anomaly
 - Anomalies have shorter average path length.
 
 > <font color='green'>**Result**</font> Isolation forest needs no labels.
-
+<p align="center"><img src="images/03_distance_vs_hours.png" alt="Scatter of delivery hours against distance km for parcel rows" width="900"></p>
 ### <font color='purple'>Quiz 3</font>
 
 **Question:** Isolation forest?
@@ -230,7 +230,7 @@ print(int(flag))
 - predict -1 marks anomalies.
 
 > <font color='green'>**Result**</font> Anomaly count prints for desk review.
-
+<p align="center"><img src="images/04_train_test_split.png" alt="Bar chart of train and test row counts after stratified split" width="900"></p>
 ### <font color='purple'>Quiz 4</font>
 
 **Question:** Anomalies go to?

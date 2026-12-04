@@ -94,7 +94,7 @@ print(round(scores.mean(),3), len(scores))
 - Five folds return five scores.
 
 > <font color='green'>**Result**</font> Mean F1 and fold count print.
-
+<p align="center"><img src="images/01_late_share_bar.png" alt="Bar chart of on-time versus late parcel counts in 120 SHOP-A rows" width="900"></p>
 ### <font color='purple'>Quiz 1</font>
 
 **Question:** CV purpose?
@@ -135,7 +135,7 @@ stratified True
 - Each fold mirrors label share.
 
 > <font color='green'>**Result**</font> Stratified splits protect rare late class.
-
+<p align="center"><img src="images/02_late_rate_by_zone.png" alt="Bar chart of late rate by north south east west zone" width="900"></p>
 ### <font color='purple'>Quiz 2</font>
 
 **Question:** Stratify when?
@@ -185,7 +185,7 @@ print(g.best_params_['clf__C'], round(g.best_score_,3))
 - CV picks best.
 
 > <font color='green'>**Result**</font> Best C and CV score print.
-
+<p align="center"><img src="images/03_distance_vs_hours.png" alt="Scatter of delivery hours against distance km for parcel rows" width="900"></p>
 ### <font color='purple'>Quiz 3</font>
 
 **Question:** GridSearchCV picks?
@@ -227,7 +227,7 @@ balanced
 - class_weight helps rare positives.
 
 > <font color='green'>**Result**</font> Balanced weights lift recall on rare late parcels.
-
+<p align="center"><img src="images/04_train_test_split.png" alt="Bar chart of train and test row counts after stratified split" width="900"></p>
 ### <font color='purple'>Quiz 4</font>
 
 **Question:** Pipeline prevents?

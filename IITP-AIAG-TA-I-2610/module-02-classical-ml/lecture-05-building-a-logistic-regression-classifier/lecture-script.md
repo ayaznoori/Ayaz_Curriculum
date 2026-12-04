@@ -89,7 +89,7 @@ print(round(1/(1+math.exp(0)),3))
 - Sigmoid maps score to 0-1.
 
 > <font color='green'>**Result**</font> Score 0 maps to probability 0.5.
-
+<p align="center"><img src="images/01_late_share_bar.png" alt="Bar chart of on-time versus late parcel counts in 120 SHOP-A rows" width="900"></p>
 ### <font color='purple'>Quiz 1</font>
 
 **Question:** Positive class here?
@@ -136,7 +136,7 @@ print(m.classes_[1], round(m.predict_proba([[18.0,1]])[0,1],3))
 - predict_proba gives late chance.
 
 > <font color='green'>**Result**</font> Probability prints for COD distance row.
-
+<p align="center"><img src="images/02_late_rate_by_zone.png" alt="Bar chart of late rate by north south east west zone" width="900"></p>
 ### <font color='purple'>Quiz 2</font>
 
 **Question:** Logistic outputs?
@@ -178,7 +178,7 @@ print(round(p/(1-p),2))
 - Odds = p/(1-p).
 
 > <font color='green'>**Result**</font> Odds convert probability to a ratio.
-
+<p align="center"><img src="images/03_distance_vs_hours.png" alt="Scatter of delivery hours against distance km for parcel rows" width="900"></p>
 ### <font color='purple'>Quiz 3</font>
 
 **Question:** Log-odds mean?
@@ -227,7 +227,7 @@ print(round(1/(1+math.exp(-z)),3))
 - Sigmoid on z.
 
 > <font color='green'>**Result**</font> Hand probability matches API shape.
-
+<p align="center"><img src="images/04_train_test_split.png" alt="Bar chart of train and test row counts after stratified split" width="900"></p>
 ### <font color='purple'>Quiz 4</font>
 
 **Question:** Sigmoid formula?

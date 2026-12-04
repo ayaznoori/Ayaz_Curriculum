@@ -90,7 +90,7 @@ supervised target late_flag
 - Prediction needs labels.
 
 > <font color='green'>**Result**</font> Supervised learning with **late_flag**.
-
+<p align="center"><img src="images/01_late_share_bar.png" alt="Bar chart of on-time versus late parcel counts in 120 SHOP-A rows" width="900"></p>
 ### <font color='purple'>Quiz 1</font>
 
 **Question:** Grain here?
@@ -132,7 +132,7 @@ print(len(st), st[0], st[-1])
 - Five named stages.
 
 > <font color='green'>**Result**</font> Five stages from **frame** to **deploy**.
-
+<p align="center"><img src="images/02_late_rate_by_zone.png" alt="Bar chart of late rate by north south east west zone" width="900"></p>
 ### <font color='purple'>Quiz 2</font>
 
 **Question:** Split comes when?
@@ -200,7 +200,7 @@ leak_risk True
 ```
 
 > <font color='green'>**Result**</font> Fitting on all rows is **leakage**.
-
+<p align="center"><img src="images/03_distance_vs_hours.png" alt="Scatter of delivery hours against distance km for parcel rows" width="900"></p>
 ### <font color='purple'>Quiz 3</font>
 
 **Question:** Scaler should fit on?
@@ -246,7 +246,7 @@ print(len(tr),len(va),len(te))
 - 60 percent train then half rest.
 
 > <font color='green'>**Result**</font> 72 / 24 / 24 split.
-
+<p align="center"><img src="images/04_train_test_split.png" alt="Bar chart of train and test row counts after stratified split" width="900"></p>
 ### <font color='purple'>Quiz 4</font>
 
 **Question:** Final test scores when?

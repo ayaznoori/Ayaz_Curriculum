@@ -98,7 +98,7 @@ print(round(m.score(te[['distance_km','pack_minutes','weight_g']], te['late_flag
 - subsample/colsample regularise.
 
 > <font color='green'>**Result**</font> Test score after boosted fit.
-
+<p align="center"><img src="images/01_late_share_bar.png" alt="Bar chart of on-time versus late parcel counts in 120 SHOP-A rows" width="900"></p>
 ### <font color='purple'>Quiz 1</font>
 
 **Question:** Early stopping watches?
@@ -139,7 +139,7 @@ subsample 0.8 colsample_bytree 0.8 reg_lambda 1.0
 - Stochasticity reduces overfit.
 
 > <font color='green'>**Result**</font> Sampling and L2 reg tame variance.
-
+<p align="center"><img src="images/02_late_rate_by_zone.png" alt="Bar chart of late rate by north south east west zone" width="900"></p>
 ### <font color='purple'>Quiz 2</font>
 
 **Question:** subsample<1 means?
@@ -180,7 +180,7 @@ enable_categorical True
 - Libraries accept category dtype.
 
 > <font color='green'>**Result**</font> Flag reminds Colab to mark categorical columns.
-
+<p align="center"><img src="images/03_distance_vs_hours.png" alt="Scatter of delivery hours against distance km for parcel rows" width="900"></p>
 ### <font color='purple'>Quiz 3</font>
 
 **Question:** High cardinality cats need?
@@ -221,7 +221,7 @@ train_up_val_flat overfit
 - Compare train vs val loss curves.
 
 > <font color='green'>**Result**</font> LightGBM grows leaf-wise; XGBoost level-wise — compare in slides.
-
+<p align="center"><img src="images/04_train_test_split.png" alt="Bar chart of train and test row counts after stratified split" width="900"></p>
 ### <font color='purple'>Quiz 4</font>
 
 **Question:** LightGBM often?
