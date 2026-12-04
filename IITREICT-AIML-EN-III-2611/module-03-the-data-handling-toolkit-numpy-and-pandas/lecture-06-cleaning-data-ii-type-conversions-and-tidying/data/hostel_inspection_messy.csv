@@ -1,0 +1,121 @@
+RoomCode,blk,ScoreTxt,InspectDt,mess_fee_rupees,re_inspect_flag
+H001,east block, n/a ,TBD,Rs 3800,N
+H002,North Block, 63 pts ,08-Jan-2025,"3,200/-",n
+H003,south block, 92 pts , 2025-01-11 ," Rs 4,100 ",Y
+H004,west block, 60 pts ,14 Jan 2025,3500,N
+H005,east block, 90 pts ,2025-01-17, Rs -- ,n
+H006,north  block, 69 pts ,20/01/2025,INR 4100,YES
+H007,SOUTH BLOCK, 55 pts ,23-Jan-2025,3500.0,n
+H008,west  block, 76 pts , 2025-01-26 ,Rs 3800,N
+H009,East Block, 76 pts ,29 Jan 2025,"3,200/-",Y
+H010,north  block,61pts,2025-02-01," Rs 3,800 ", y 
+H011,SOUTH BLOCK, 57 pts ,04/02/2025,4100,YES
+H012,west block, 79 pts ,07-Feb-2025, Rs -- ,YES
+H013,EAST BLOCK, 95 pts , 2025-02-10 ,INR 4500, y 
+H014,North Block, 59 pts ,13 Feb 2025,3200.0,n
+H015,South Block, 73 pts ,2025-02-16,Rs 3200,N
+H016,west block, 79 pts ,19/02/2025,"3,800/-", no 
+H017,EAST BLOCK, 65 pts ,22-Feb-2025," Rs 3,800 ", y 
+H018,North Block, n/a , 2025-02-25 ,3800,n
+H019,south block,93pts,28 Feb 2025, Rs -- ,YES
+H020,West Block, 65 pts ,2025-03-03,INR 4100, no 
+H001,EAST BLOCK, 95 pts ,06/03/2025,4500.0,N
+H002,NORTH, 58 pts ,09-Mar-2025,Rs 3500,Y
+H003,SOUTH BLOCK, 80 pts , 2025-03-12 ,"3,800/-",Y
+H004,West Block,unknown,15 Mar 2025," Rs 3,800 ",N
+H005,east  block, 80 pts ,2025-03-18,4100,N
+H006,NORTH, 63 pts ,21/03/2025, Rs -- ,n
+H007,SOUTH BLOCK, 92 pts ,24-Mar-2025,INR 4100,YES
+H008,west  block,78pts, 2025-03-27 ,3500.0,N
+H009,east  block, 60 pts ,30 Mar 2025,Rs 3200,Y
+H010,North Block, 95 pts ,TBD,"3,500/-",n
+H011,south blk, 93 pts ,05/01/2025," Rs 3,200 ", no 
+H012,west  block, 93 pts ,,4100,YES
+H013,EAST BLOCK, 90 pts , 2025-01-11 , Rs -- ,n
+H014,north block, 98 pts ,14 Jan 2025,INR 4500, y 
+H015,SOUTH BLOCK, n/a ,2025-01-17,3800.0, no 
+H016,West Block, 84 pts ,20/01/2025,Rs 3200,n
+H017,EAST BLOCK,87pts,23-Jan-2025,"3,500/-",YES
+H018,north block, 95 pts , 2025-01-26 ," Rs 3,800 ",n
+H019,South Block, 64 pts ,29 Jan 2025,3800,N
+H020,west block, 93 pts ,2025-02-01, Rs -- , no 
+H001,east block, 62 pts ,04/02/2025,INR 3800, y 
+H002,North Block, 58 pts ,07-Feb-2025,3500.0,YES
+H003,south block, 60 pts , 2025-02-10 ,Rs 4100,Y
+H004,West Block, 63 pts ,13 Feb 2025,"4,100/-",YES
+H005,East Block, 71 pts ,2025-02-16," Rs 4,500 ",YES
+H006,north  block,68pts,19/02/2025,4500,n
+H007,South Block,unknown,22-Feb-2025, Rs -- ,n
+H008,WEST, 83 pts , 2025-02-25 ,INR 4500, no 
+H009,east block, 70 pts ,28 Feb 2025,3500.0,Y
+H010,NORTH, 56 pts ,2025-03-03,Rs 4500,YES
+H011,South Block, 92 pts ,06/03/2025,"3,500/-",Y
+H012,west block, n/a ,09-Mar-2025," Rs 3,200 ",N
+H013,east block, 57 pts , 2025-03-12 ,3800,Y
+H014,North Block, 72 pts ,15 Mar 2025, Rs -- ,N
+H015,South Block,91pts,2025-03-18,INR 4500, no 
+H016,West Block, 85 pts ,21/03/2025,4100.0,N
+H017,east block, 61 pts ,24-Mar-2025,Rs 4100, y 
+H018,north  block, 81 pts , 2025-03-27 ,"4,100/-",n
+H019,south block, 98 pts ,TBD," Rs 3,200 ",Y
+H020,west  block, 76 pts ,2025-04-02,3200,N
+H001,East Block, 67 pts ,05/01/2025, Rs -- , no 
+H002,North Block, 82 pts ,08-Jan-2025,INR 3500, y 
+H003,south blk, 70 pts ,,3200.0, no 
+H004,west block,58pts,14 Jan 2025,Rs 4500,Y
+H005,east block, 70 pts ,2025-01-17,"3,500/-", no 
+H006,north  block, 85 pts ,20/01/2025," Rs 3,500 ", no 
+H007,south block, 65 pts ,23-Jan-2025,4100,Y
+H008,west  block, 71 pts , 2025-01-26 , Rs -- , y 
+H009,east  block, n/a ,29 Jan 2025,INR 4100,N
+H010,North Block,unknown,2025-02-01,3500.0,Y
+H011,south block, 75 pts ,04/02/2025,Rs 3200,Y
+H012,west  block, 87 pts ,07-Feb-2025,"4,500/-",N
+H013,east block,87pts, 2025-02-10 ," Rs 3,200 ",N
+H014,north block, 93 pts ,13 Feb 2025,3200,n
+H015,South Block, 80 pts ,2025-02-16, Rs -- ,YES
+H016,West Block, 92 pts ,19/02/2025,INR 4500,Y
+H017,east block, 81 pts ,22-Feb-2025,4500.0,YES
+H018,NORTH, 71 pts , 2025-02-25 ,Rs 3500,n
+H019,SOUTH BLOCK, 70 pts ,28 Feb 2025,"3,800/-", no 
+H020,West Block, 97 pts ,2025-03-03," Rs 3,800 ", no 
+H001,EAST BLOCK, 59 pts ,06/03/2025,3200, no 
+H002,north block,59pts,09-Mar-2025, Rs -- ,N
+H003,SOUTH BLOCK, 63 pts , 2025-03-12 ,INR 3800,Y
+H004,West Block, 78 pts ,15 Mar 2025,3800.0,N
+H005,east  block, 89 pts ,2025-03-18,Rs 3800,YES
+H006,north block, n/a ,21/03/2025,"4,500/-", y 
+H007,south block, 63 pts ,24-Mar-2025," Rs 3,800 ",Y
+H008,west block, 90 pts ,TBD,3500, y 
+H009,EAST BLOCK, 93 pts ,30 Mar 2025, Rs -- ,n
+H010,NORTH, 68 pts ,2025-04-02,INR 3800,YES
+H011,south blk,71pts,05/01/2025,3200.0,Y
+H012,west  block, 72 pts ,08-Jan-2025,Rs 3200,Y
+H013,EAST BLOCK,unknown, 2025-01-11 ,"3,800/-",N
+H014,north  block, 90 pts ,," Rs 4,100 ",YES
+H015,south block, 62 pts ,2025-01-17,3200,n
+H016,West Block, 89 pts ,20/01/2025, Rs -- , y 
+H017,East Block, 82 pts ,23-Jan-2025,INR 3500,Y
+H018,NORTH, 78 pts , 2025-01-26 ,3200.0, y 
+H019,South Block, 98 pts ,29 Jan 2025,Rs 3500,n
+H020,west block,77pts,2025-02-01,"4,500/-", no 
+H001,East Block, 70 pts ,04/02/2025," Rs 3,500 ",N
+H002,north  block, 56 pts ,07-Feb-2025,3500,n
+H003,SOUTH BLOCK, n/a , 2025-02-10 , Rs -- , y 
+H004,West Block, 61 pts ,13 Feb 2025,INR 4100,Y
+H005,east  block, 69 pts ,2025-02-16,3500.0, no 
+H006,NORTH, 74 pts ,19/02/2025,Rs 3500,N
+H007,south block, 97 pts ,22-Feb-2025,"3,500/-", no 
+H008,WEST, 72 pts , 2025-02-25 ," Rs 3,200 ", y 
+H009,EAST BLOCK,96pts,28 Feb 2025,4500, no 
+H010,NORTH, 56 pts ,2025-03-03, Rs -- , y 
+H011,South Block, 92 pts ,06/03/2025,INR 3800,Y
+H012,west block, 93 pts ,09-Mar-2025,4100.0, y 
+H013,EAST BLOCK, 82 pts , 2025-03-12 ,Rs 4500,YES
+H014,north block, 79 pts ,15 Mar 2025,"4,500/-",N
+H015,SOUTH BLOCK, 57 pts ,2025-03-18," Rs 4,100 ",Y
+H016,West Block,unknown,21/03/2025,4100,Y
+H017,EAST BLOCK, 94 pts ,TBD, Rs -- ,n
+H018,north block,74pts, 2025-03-27 ,INR 4500, y 
+H019,south blk, 75 pts ,30 Mar 2025,4100.0,n
+H020,WEST, n/a ,2025-04-02,Rs 3500,N

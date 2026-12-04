@@ -1,0 +1,127 @@
+restaurant_name,area,cuisine,rating,votes,cost_for_two,online_order,last_review_date
+Canteen A,Main Gate,North Indian,3.4,328.0,331,Yes,2025-01-13
+Canteen B,Market Road,South Indian,4.1,93.0,1010,No,2025-03-15
+Canteen C,Hostel Lane,Chinese,4.8,860.0,508,No,2025-03-04
+Canteen D,Hostel Lane,Cafe,,197.0,1111,Yes,2025-02-13
+Canteen E,Tech Park,South Indian,4.3,803.0,470,No,2025-02-12
+Mess Point 1,Hostel Lane,Cafe,3.7,207.0,353,Yes,2025-03-23
+Mess Point 2,Lake View,Chinese,3.3,72.0,1200,Yes,2025-01-12
+Mess Point 3,Tech Park,Cafe,3.7,540.0,250,No,2025-03-08
+Mess Point 4,Main Gate,North Indian,3.0,227.0,321,No,2025-01-23
+Mess Point 5,Main Gate,Cafe,4.2,14.0,603,Yes,2025-01-13
+Mess Point 6,Tech Park,North Indian,3.2,535.0,764,No,2025-02-21
+Mess Point 7,Hostel Lane,Cafe,,529.0,665,Yes,2025-04-02
+Mess Point 8,Main Gate,Biryani,3.9,35.0,861,No,2025-03-12
+Mess Point 9,Hostel Lane,South Indian,4.5,504.0,271,No,2025-03-14
+Mess Point 10,Hostel Lane,North Indian,3.3,710.0,546,Yes,2025-03-10
+Mess Point 11,Lake View,Biryani,2.7,642.0,514,No,2025-03-16
+Mess Point 12,Tech Park,Cafe,4.6,783.0,593,No,2025-02-20
+Mess Point 13,Lake View,Biryani,3.3,385.0,,Yes,2025-01-16
+Mess Point 14,Main Gate,Cafe,3.8,49.0,1098,No,2025-03-21
+Mess Point 15,Market Road,South Indian,3.5,785.0,6100,Yes,2025-02-14
+Mess Point 16,Main Gate,South Indian,3.4,,571,No,2025-02-19
+Mess Point 17,Tech Park,Cafe,,683.0,1103,Yes,2025-02-07
+Mess Point 18,Lake View,Cafe,4.5,,564,Yes,2025-01-21
+Mess Point 19,Tech Park,Chinese,3.1,795.0,902,No,2025-03-29
+Mess Point 20,Main Gate,Biryani,3.9,312.0,338,Yes,2025-03-16
+Mess Point 21,Tech Park,North Indian,2.5,278.0,,No,2025-03-03
+Mess Point 22,Main Gate,South Indian,,433.0,1135,No,2025-02-10
+Mess Point 23,Lake View,Cafe,4.0,597.0,625,Yes,2025-03-20
+Mess Point 24,Tech Park,Cafe,3.7,294.0,375,Yes,2025-02-23
+Mess Point 25,Lake View,Biryani,4.5,69.0,302,Yes,2025-02-13
+Mess Point 26,Market Road,South Indian,4.1,697.0,723,No,2025-02-14
+Mess Point 27,Market Road,Chinese,2.9,669.0,967,No,2025-01-25
+Mess Point 28,Market Road,North Indian,4.0,548.0,970,Yes,2025-01-13
+Mess Point 29,Hostel Lane,South Indian,3.7,698.0,447,,2025-02-23
+Mess Point 30,Tech Park,Cafe,3.2,324.0,969,No,2025-03-25
+Mess Point 31,Market Road,South Indian,3.8,843.0,689,Yes,2025-01-10
+Mess Point 32,Hostel Lane,South Indian,4.4,663.0,250,Yes,2025-03-23
+Mess Point 33,Hostel Lane,Biryani,3.0,766.0,575,Yes,2025-03-20
+Mess Point 34,Lake View,Biryani,2.6,470.0,692,No,2025-01-29
+Mess Point 35,Market Road,Cafe,3.0,694.0,1067,,2025-03-02
+Mess Point 36,Lake View,Chinese,2.9,584.0,716,Yes,2025-01-19
+Mess Point 37,Market Road,North Indian,4.4,,640,Yes,2025-03-14
+Mess Point 38,Hostel Lane,Chinese,4.2,688.0,1117,No,2025-03-09
+Mess Point 39,Market Road,Biryani,4.1,714.0,364,Yes,2025-02-05
+Mess Point 40,Main Gate,North Indian,2.5,598.0,,No,2025-01-11
+Mess Point 41,Hostel Lane,South Indian,2.9,172.0,536,Yes,2025-04-02
+Mess Point 42,Hostel Lane,Cafe,2.6,9999,241,Yes,2025-02-14
+Mess Point 43,Tech Park,South Indian,3.3,681.0,602,Yes,2025-03-26
+Mess Point 44,Main Gate,Biryani,3.1,66.0,947,Yes,2025-03-07
+Mess Point 45,Market Road,South Indian,2.9,609.0,827,Yes,2025-03-16
+Mess Point 46,Lake View,Chinese,4.6,32.0,232,No,2025-03-14
+Mess Point 47,Lake View,Cafe,4.0,660.0,1041,No,2025-01-22
+Mess Point 48,Hostel Lane,Biryani,3.5,,777,No,2025-02-06
+Mess Point 49,Hostel Lane,Biryani,2.9,872.0,305,Yes,2025-02-16
+Mess Point 50,Hostel Lane,Biryani,2.7,536.0,390,Yes,2025-02-18
+Mess Point 51,Market Road,Chinese,3.0,816.0,1162,Yes,2025-01-08
+Mess Point 52,Market Road,Chinese,3.9,317.0,1153,Yes,2025-02-23
+Mess Point 53,Market Road,Chinese,4.6,864.0,696,Yes,2025-01-18
+Mess Point 54,Market Road,South Indian,3.4,673.0,801,No,2025-03-12
+Mess Point 55,Lake View,Biryani,2.6,116.0,446,,2025-03-07
+Mess Point 56,Hostel Lane,Cafe,4.7,657.0,448,Yes,2025-03-29
+Mess Point 57,Tech Park,Cafe,4.3,566.0,152,No,2025-03-13
+Mess Point 58,Market Road,Cafe,3.8,381.0,461,Yes,2025-02-06
+Mess Point 59,Tech Park,North Indian,3.2,534.0,746,Yes,2025-04-02
+Mess Point 60,Tech Park,Cafe,3.3,468.0,669,Yes,2025-02-10
+Mess Point 61,Lake View,South Indian,4.4,340.0,593,Yes,2025-02-03
+Mess Point 62,Hostel Lane,Chinese,,367.0,993,Yes,2025-03-27
+Mess Point 63,Market Road,Chinese,3.0,667.0,430,Yes,2025-02-07
+Mess Point 64,Main Gate,Cafe,4.2,652.0,836,Yes,2025-01-11
+Mess Point 65,Main Gate,North Indian,4.4,598.0,246,No,2025-02-16
+Mess Point 66,Hostel Lane,North Indian,2.6,645.0,5200,No,2025-03-17
+Mess Point 67,Market Road,Cafe,2.5,810.0,813,Yes,2025-01-22
+Mess Point 68,Hostel Lane,North Indian,4.2,429.0,1013,No,2025-02-15
+Mess Point 69,Market Road,North Indian,2.5,576.0,428,Yes,2025-01-16
+Mess Point 70,Lake View,Chinese,3.4,,185,Yes,2025-03-07
+Mess Point 71,Main Gate,North Indian,2.8,190.0,993,Yes,2025-02-16
+Mess Point 72,Lake View,Chinese,4.2,773.0,1156,Yes,2025-02-03
+Mess Point 73,Hostel Lane,Chinese,,368.0,685,No,2025-01-25
+Mess Point 74,Main Gate,Cafe,4.1,164.0,335,Yes,2025-02-24
+Mess Point 75,Hostel Lane,South Indian,3.0,438.0,156,Yes,2025-03-06
+Mess Point 76,Main Gate,South Indian,2.9,742.0,384,No,2025-03-30
+Mess Point 77,Hostel Lane,South Indian,4.8,246.0,641,,2025-02-13
+Mess Point 78,Main Gate,South Indian,3.3,,886,No,2025-01-19
+Mess Point 79,Market Road,Biryani,3.5,579.0,,Yes,2025-03-20
+Mess Point 80,Tech Park,Chinese,4.1,678.0,869,No,2025-03-02
+Mess Point 81,Hostel Lane,North Indian,2.6,858.0,1066,Yes,2025-03-09
+Mess Point 82,Tech Park,Biryani,3.3,682.0,1092,Yes,2025-01-13
+Mess Point 83,Main Gate,Cafe,4.1,67.0,507,Yes,2025-02-02
+Mess Point 84,Lake View,North Indian,,800.0,4800,No,2025-03-15
+Mess Point 85,Tech Park,South Indian,4.4,210.0,955,Yes,2025-03-20
+Mess Point 86,Main Gate,Biryani,4.0,139.0,744,Yes,2025-02-13
+Mess Point 87,Tech Park,Chinese,4.3,748.0,430,No,2025-03-18
+Mess Point 88,Market Road,South Indian,2.7,756.0,933,No,2025-03-21
+Mess Point 89,Main Gate,North Indian,4.8,787.0,1193,Yes,2025-02-08
+Mess Point 90,Market Road,North Indian,4.4,94.0,1061,No,2025-03-26
+Mess Point 91,Main Gate,South Indian,3.1,478.0,726,No,2025-01-30
+Mess Point 92,Market Road,Biryani,4.2,240.0,324,Yes,2025-01-26
+Mess Point 93,Main Gate,North Indian,4.4,302.0,1011,No,2025-03-07
+Mess Point 94,Market Road,South Indian,2.9,260.0,350,Yes,2025-03-03
+Mess Point 95,Lake View,North Indian,3.2,556.0,727,No,2025-01-17
+Mess Point 96,Tech Park,Cafe,4.3,302.0,658,No,2025-03-20
+Mess Point 97,Tech Park,South Indian,3.2,564.0,657,No,2025-01-22
+Mess Point 98,Lake View,Biryani,3.2,519.0,636,Yes,2025-03-18
+Mess Point 99,Lake View,North Indian,2.6,446.0,458,Yes,2025-01-05
+Mess Point 100,Tech Park,Biryani,4.8,183.0,537,Yes,2025-03-17
+Mess Point 101,Hostel Lane,Biryani,3.4,421.0,803,Yes,2025-03-16
+Mess Point 102,Lake View,Cafe,2.9,539.0,,No,2025-03-16
+Mess Point 103,Lake View,Cafe,2.7,478.0,347,Yes,2025-03-05
+Mess Point 104,Lake View,North Indian,,442.0,250,No,2025-02-16
+Mess Point 105,Tech Park,North Indian,3.7,136.0,1119,No,2025-03-09
+Mess Point 106,Tech Park,Cafe,2.6,485.0,759,No,2025-01-29
+Mess Point 107,Market Road,Cafe,2.7,614.0,761,Yes,2025-03-16
+Mess Point 108,Lake View,Cafe,4.1,406.0,407,No,2025-02-24
+Mess Point 109,Hostel Lane,Chinese,2.7,78.0,408,No,2025-02-15
+Mess Point 110,Lake View,Chinese,3.2,712.0,1010,No,2025-02-19
+Mess Point 111,Market Road,Biryani,,193.0,953,No,2025-02-25
+Mess Point 112,Lake View,Biryani,3.6,413.0,1027,Yes,2025-01-08
+Mess Point 113,Main Gate,Biryani,3.1,353.0,239,Yes,2025-01-17
+Mess Point 114,Lake View,Cafe,2.5,77.0,930,No,2025-01-27
+Mess Point 115,Lake View,Cafe,3.1,130.0,1178,Yes,2025-01-15
+Mess Point 54,Market Road,South Indian,3.4,673.0,801,No,2025-03-12
+Mess Point 47,Lake View,Cafe,4.0,660.0,1041,No,2025-01-22
+Mess Point 12,Tech Park,Cafe,4.6,783.0,593,No,2025-02-20
+Mess Point 24,Tech Park,Cafe,3.7,294.0,375,Yes,2025-02-23
+Mess Point 7,Hostel Lane,Cafe,,529.0,665,Yes,2025-04-02
+Mess Point 8,Main Gate,Biryani,3.9,36,861,No,2025-03-12
