@@ -1,0 +1,1 @@
+Bar chart comparing taxed line totals with locked 5 percent rate versus no tax

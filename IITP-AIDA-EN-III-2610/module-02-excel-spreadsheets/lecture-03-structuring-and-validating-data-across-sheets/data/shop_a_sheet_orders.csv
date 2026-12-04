@@ -1,0 +1,121 @@
+order_id,shop_code,product_id,title_raw,category_name,qty,price_text,order_date,dup_key
+1,SHOP-A,2,COTTON KURTA RED,dupatta,2,316,2026-03-02,SHOP-A-2-1
+2,SHOP-A,3,Linen Kurta Blue,bag,3,333,2026-03-03,SHOP-A-3-2
+3,SHOP-A,4,  Graphic Tee Black,jeans,4,350,2026-03-04,SHOP-A-4-3
+4,SHOP-A,5,Silk Dupatta Gold,shoes,1,367,2026-03-05,SHOP-A-5-4
+5,SHOP-B,6,Canvas Backpack Navy,saree,2,384,2026-03-06,SHOP-B-6-5
+6,SHOP-A,7,Slim Fit Jeans Blue,kurta,3,401,2026-03-07,SHOP-A-7-6
+7,SHOP-A,8,Casual Sneakers Black,tee,4,418,2026-03-08,SHOP-A-8-7
+8,SHOP-A,9,Zari Silk Saree Maroon,dupatta,1,435,2026-03-09,SHOP-A-9-8
+9,SHOP-A,10, cotton kurta red ,bag,2,452,2026-03-10,SHOP-A-10-9
+10,SHOP-B,11,COTTON KURTA RED,jeans,3,469,2026-03-11,SHOP-B-11-10
+11,SHOP-A,12,Linen Kurta Blue,shoes,4,486,2026-03-12,SHOP-A-12-11
+12,SHOP-A,13,  Graphic Tee Black,saree,1,503,2026-03-13,SHOP-A-13-12
+13,SHOP-A,14,Silk Dupatta Gold,kurta,2,520,2026-03-14,SHOP-A-14-13
+14,SHOP-A,15,Canvas Backpack Navy,tee,3, 537 ,2026-03-15,SHOP-A-15-14
+15,SHOP-B,16,Slim Fit Jeans Blue,dupatta,4,554,2026-03-16,SHOP-B-16-15
+16,SHOP-A,17,Casual Sneakers Black,bag,1,571,2026-03-17,SHOP-A-17-16
+17,SHOP-A,18,Zari Silk Saree Maroon,jeans,2,588,2026-03-18,SHOP-A-18-17
+18,SHOP-A,19, cotton kurta red ,shoes,3,605,2026-03-19,SHOP-A-19-18
+19,SHOP-A,20,COTTON KURTA RED,saree,4,622,2026-03-20,SHOP-A-20-19
+20,SHOP-B,21,Linen Kurta Blue,kurta,1,639,2026-03-21,SHOP-B-21-20
+21,SHOP-A,22,  Graphic Tee Black,tee,2,656,2026-03-22,SHOP-A-22-21
+22,SHOP-A,23,Silk Dupatta Gold,dupatta,3,673,2026-03-23,SHOP-A-23-22
+23,SHOP-A,24,Canvas Backpack Navy,bag,4,690,2026-03-24,SHOP-A-24-23
+24,SHOP-A,25,Slim Fit Jeans Blue,jeans,1,707,2026-03-25,SHOP-A-25-24
+25,SHOP-B,26,Casual Sneakers Black,shoes,2,724,2026-03-26,SHOP-B-26-25
+26,SHOP-A,27,Zari Silk Saree Maroon,saree,3,741,2026-03-27,SHOP-A-27-26
+27,SHOP-A,28, cotton kurta red ,kurta,4,758,2026-03-28,SHOP-A-28-27
+28,SHOP-A,29,COTTON KURTA RED,tee,1,775,2026-03-01,SHOP-A-29-28
+29,SHOP-A,30,Linen Kurta Blue,dupatta,2,792,2026-03-02,SHOP-A-30-29
+30,SHOP-B,1,  Graphic Tee Black,tee,3,809,2026-03-03,SHOP-B-1-30
+31,SHOP-A,2,Silk Dupatta Gold,dupatta,4,826,2026-03-04,SHOP-A-2-31
+32,SHOP-A,3,Canvas Backpack Navy,bag,1,843,2026-03-05,SHOP-A-3-32
+33,SHOP-A,4,Slim Fit Jeans Blue,jeans,2,860,2026-03-06,SHOP-A-4-33
+34,SHOP-A,5,Casual Sneakers Black,shoes,3,877,2026-03-07,SHOP-A-5-34
+35,SHOP-B,6,Zari Silk Saree Maroon,saree,4,894,2026-03-08,SHOP-B-6-35
+36,SHOP-A,7, cotton kurta red ,kurta,1,911,2026-03-09,SHOP-A-7-36
+37,SHOP-A,8,COTTON KURTA RED,tee,2,928,2026-03-10,SHOP-A-8-37
+38,SHOP-A,9,Linen Kurta Blue,dupatta,3,945,2026-03-11,SHOP-A-9-38
+39,SHOP-A,10,  Graphic Tee Black,bag,4,962,2026-03-12,SHOP-A-10-39
+40,SHOP-B,11,Silk Dupatta Gold,jeans,1,979,2026-03-13,SHOP-B-11-40
+41,SHOP-A,12,Canvas Backpack Navy,shoes,2,996,2026-03-14,SHOP-A-12-41
+42,SHOP-A,13,Slim Fit Jeans Blue,saree,3,1013,2026-03-15,SHOP-A-13-42
+43,SHOP-A,14,Casual Sneakers Black,kurta,4,1030,2026-03-16,SHOP-A-14-43
+44,SHOP-A,15,Zari Silk Saree Maroon,tee,1,1047,2026-03-17,SHOP-A-15-44
+45,SHOP-B,16, cotton kurta red ,dupatta,2,1064,2026-03-18,SHOP-B-16-45
+46,SHOP-A,17,COTTON KURTA RED,bag,3,1081,2026-03-19,SHOP-A-17-46
+47,SHOP-A,18,Linen Kurta Blue,jeans,4,1098,2026-03-20,SHOP-A-18-47
+48,SHOP-A,19,  Graphic Tee Black,shoes,1,1115,2026-03-21,SHOP-A-19-48
+49,SHOP-A,20,Silk Dupatta Gold,saree,2,1132,2026-03-22,SHOP-A-20-49
+50,SHOP-B,21,Canvas Backpack Navy,kurta,3,1149,2026-03-23,SHOP-B-21-50
+51,SHOP-A,22,Slim Fit Jeans Blue,tee,4,1166,2026-03-24,SHOP-A-22-51
+52,SHOP-A,23,Casual Sneakers Black,dupatta,1,1183,2026-03-25,SHOP-A-23-52
+53,SHOP-A,24,Zari Silk Saree Maroon,bag,2,1200,2026-03-26,SHOP-A-24-53
+54,SHOP-A,25, cotton kurta red ,jeans,3,1217,2026-03-27,SHOP-A-25-54
+55,SHOP-B,26,COTTON KURTA RED,shoes,4,1234,2026-03-28,SHOP-B-26-55
+56,SHOP-A,27,Linen Kurta Blue,saree,1,1251,2026-03-01,SHOP-A-27-56
+57,SHOP-A,28,  Graphic Tee Black,kurta,2,1268,2026-03-02,SHOP-A-28-57
+58,SHOP-A,29,Silk Dupatta Gold,tee,3, 1285 ,2026-03-03,SHOP-A-29-58
+59,SHOP-A,30,Canvas Backpack Navy,dupatta,4,1302,2026-03-04,SHOP-A-30-59
+60,SHOP-B,1,Slim Fit Jeans Blue,tee,1,1319,2026-03-05,SHOP-B-1-60
+61,SHOP-A,2,Casual Sneakers Black,dupatta,2,1336,2026-03-06,SHOP-A-2-61
+62,SHOP-A,3,Zari Silk Saree Maroon,bag,3,1353,2026-03-07,SHOP-A-3-62
+63,SHOP-A,4, cotton kurta red ,jeans,4,1370,2026-03-08,SHOP-A-4-63
+64,SHOP-A,5,COTTON KURTA RED,shoes,1,1387,2026-03-09,SHOP-A-5-64
+65,SHOP-B,6,Linen Kurta Blue,saree,2,1404,2026-03-10,SHOP-B-6-65
+66,SHOP-A,7,  Graphic Tee Black,kurta,3,1421,2026-03-11,SHOP-A-7-66
+67,SHOP-A,8,Silk Dupatta Gold,tee,4,1438,2026-03-12,SHOP-A-8-67
+68,SHOP-A,9,Canvas Backpack Navy,dupatta,1,1455,2026-03-13,SHOP-A-9-68
+69,SHOP-A,10,Slim Fit Jeans Blue,bag,2,1472,2026-03-14,SHOP-A-10-69
+70,SHOP-B,11,Casual Sneakers Black,jeans,3,1489,2026-03-15,SHOP-B-11-70
+71,SHOP-A,12,Zari Silk Saree Maroon,shoes,4,1506,2026-03-16,SHOP-A-12-71
+72,SHOP-A,13, cotton kurta red ,saree,1,1523,2026-03-17,SHOP-A-13-72
+73,SHOP-A,14,COTTON KURTA RED,kurta,2,1540,2026-03-18,SHOP-A-14-73
+74,SHOP-A,15,Linen Kurta Blue,tee,3,1557,2026-03-19,SHOP-A-15-74
+75,SHOP-B,16,  Graphic Tee Black,dupatta,4,1574,2026-03-20,SHOP-B-16-75
+76,SHOP-A,17,Silk Dupatta Gold,bag,1,1591,2026-03-21,SHOP-A-17-76
+77,SHOP-A,18,Canvas Backpack Navy,jeans,2,1608,2026-03-22,SHOP-A-18-77
+78,SHOP-A,19,Slim Fit Jeans Blue,shoes,3,1625,2026-03-23,SHOP-A-19-78
+79,SHOP-A,20,Casual Sneakers Black,saree,4,1642,2026-03-24,SHOP-A-20-79
+80,SHOP-B,21,Zari Silk Saree Maroon,kurta,1,1659,2026-03-25,SHOP-B-21-80
+81,SHOP-A,22, cotton kurta red ,tee,2,1676,2026-03-26,SHOP-A-22-81
+82,SHOP-A,23,COTTON KURTA RED,dupatta,3,1693,2026-03-27,SHOP-A-23-82
+83,SHOP-A,24,Linen Kurta Blue,bag,4,1710,2026-03-28,SHOP-A-24-83
+84,SHOP-A,25,  Graphic Tee Black,jeans,1,1727,2026-03-01,SHOP-A-25-84
+85,SHOP-B,26,Silk Dupatta Gold,shoes,2,1744,2026-03-02,SHOP-B-26-85
+86,SHOP-A,27,Canvas Backpack Navy,saree,3,1761,2026-03-03,SHOP-A-27-86
+87,SHOP-A,28,Slim Fit Jeans Blue,kurta,4,1778,2026-03-04,SHOP-A-28-87
+88,SHOP-A,29,Casual Sneakers Black,tee,1,1795,2026-03-05,SHOP-A-29-88
+89,SHOP-A,30,Zari Silk Saree Maroon,dupatta,2,1812,2026-03-06,SHOP-A-30-89
+90,SHOP-B,1, cotton kurta red ,tee,3,1829,2026-03-07,SHOP-B-1-90
+91,SHOP-A,2,COTTON KURTA RED,dupatta,4,1846,2026-03-08,SHOP-A-2-91
+92,SHOP-A,3,Linen Kurta Blue,bag,1,1863,2026-03-09,SHOP-A-3-92
+93,SHOP-A,4,  Graphic Tee Black,jeans,2,1880,2026-03-10,SHOP-A-4-93
+94,SHOP-A,5,Silk Dupatta Gold,shoes,3,1897,2026-03-11,SHOP-A-5-94
+95,SHOP-B,6,Canvas Backpack Navy,saree,4,314,2026-03-12,SHOP-B-6-95
+96,SHOP-A,7,Slim Fit Jeans Blue,kurta,1,331,2026-03-13,SHOP-A-7-96
+97,SHOP-A,8,Casual Sneakers Black,tee,2,348,2026-03-14,SHOP-A-8-97
+98,SHOP-A,9,Zari Silk Saree Maroon,dupatta,3,365,2026-03-15,SHOP-A-9-98
+99,SHOP-A,10, cotton kurta red ,bag,4,499,2026-03-16,SHOP-A-10-99
+100,SHOP-B,11,COTTON KURTA RED,jeans,1,399,2026-03-17,SHOP-B-11-100
+101,SHOP-A,12,Linen Kurta Blue,shoes,2,416,2026-03-18,SHOP-A-12-101
+102,SHOP-A,13,  Graphic Tee Black,saree,3,433,2026-03-19,SHOP-A-13-102
+103,SHOP-A,14,Silk Dupatta Gold,kurta,4,450,2026-03-20,SHOP-A-14-103
+104,SHOP-A,15,Canvas Backpack Navy,tee,1,467,2026-03-21,SHOP-A-15-104
+105,SHOP-B,16,Slim Fit Jeans Blue,dupatta,2,484,2026-03-22,SHOP-B-16-105
+106,SHOP-A,17,Casual Sneakers Black,bag,3,501,2026-03-23,SHOP-A-17-106
+107,SHOP-A,18,Zari Silk Saree Maroon,jeans,4,518,2026-03-24,SHOP-A-18-107
+108,SHOP-A,19, cotton kurta red ,shoes,1,535,2026-03-25,SHOP-A-19-108
+109,SHOP-A,20,COTTON KURTA RED,saree,2,552,2026-03-26,SHOP-A-20-109
+110,SHOP-B,21,Linen Kurta Blue,kurta,3,569,2026-03-27,SHOP-B-21-110
+111,SHOP-A,22,  Graphic Tee Black,tee,4,586,2026-03-28,SHOP-A-22
+112,SHOP-A,23,Silk Dupatta Gold,dupatta,1,603,2026-03-01,SHOP-A-23-112
+113,SHOP-A,24,Canvas Backpack Navy,bag,2,620,2026-03-02,SHOP-A-24-113
+114,SHOP-A,25,Slim Fit Jeans Blue,jeans,3,637,2026-03-03,SHOP-A-25
+115,SHOP-B,26,Casual Sneakers Black,shoes,4,654,2026-03-04,SHOP-B-26-115
+116,SHOP-A,27,Zari Silk Saree Maroon,saree,1,671,2026-03-05,SHOP-A-27-116
+117,SHOP-A,28, cotton kurta red ,kurta,2,688,2026-03-06,SHOP-A-28
+118,SHOP-A,29,COTTON KURTA RED,tee,3,705,2026-03-07,SHOP-A-29-118
+119,SHOP-A,30,Linen Kurta Blue,dupatta,4,722,2026-03-08,SHOP-A-30-119
+120,SHOP-B,1,  Graphic Tee Black,tee,1,739,2026-03-09,SHOP-B-1

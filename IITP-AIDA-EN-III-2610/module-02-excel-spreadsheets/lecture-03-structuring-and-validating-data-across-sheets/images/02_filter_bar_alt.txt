@@ -1,0 +1,1 @@
+Bar chart of three SHOP-A rows versus one other shop in sample filter

@@ -1,0 +1,1 @@
+Bar chart of catalog prices 499 and 799 for product ids 1 and 3

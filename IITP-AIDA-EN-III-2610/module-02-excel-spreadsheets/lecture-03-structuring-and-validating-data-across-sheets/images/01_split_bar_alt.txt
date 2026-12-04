@@ -1,0 +1,1 @@
+Bar chart showing one combined column becoming two columns after split

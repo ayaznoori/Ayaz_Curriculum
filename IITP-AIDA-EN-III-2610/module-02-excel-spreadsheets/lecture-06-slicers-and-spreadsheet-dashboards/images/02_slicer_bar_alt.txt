@@ -1,0 +1,1 @@
+Bar chart of two kurta rows versus one other after slicer filter

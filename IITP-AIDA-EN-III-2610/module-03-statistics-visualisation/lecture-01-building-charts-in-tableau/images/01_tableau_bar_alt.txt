@@ -1,0 +1,1 @@
+Bar chart in Tableau style showing kurta 5 and tee 1 total quantity

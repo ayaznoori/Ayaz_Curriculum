@@ -1,0 +1,1 @@
+Bar chart of quantity sum 9 and average 1.8 from five sample orders

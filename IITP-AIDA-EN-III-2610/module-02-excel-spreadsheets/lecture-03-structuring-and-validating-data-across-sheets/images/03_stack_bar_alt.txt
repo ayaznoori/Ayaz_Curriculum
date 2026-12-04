@@ -1,0 +1,1 @@
+Bar chart stacking two March rows and one April row into three total

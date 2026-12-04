@@ -1,0 +1,1 @@
+Bar chart of title character count before and after TRIM and PROPER
