@@ -10,7 +10,7 @@ def chat(model, messages, temperature=0.2, response_schema=None):
     user = next((m["content"] for m in reversed(messages) if m["role"] == "user"), "")
     low = user.lower()
     if response_schema:
-        payload = {"intent": "billing" if "refund" in low else "travel", "confidence": 0.9}
+        payload = {"intent": "returns" if "refund" in low or "lipstick" in low else "desk", "confidence": 0.9}
         return {"text": json.dumps(payload)}
     if "step by step" in low:
         return {"text": "First read dates. Then sum fares. Answer: 1840"}
@@ -18,7 +18,9 @@ def chat(model, messages, temperature=0.2, response_schema=None):
         return {"text": '{"city":"delhi","fare_rupees":499}'}
     if "action:" in low:
         return {"text": "ACTION lookup_pnr ARGS AB12CD"}
-    return {"text": "Short desk answer."}
+    if "lipstick" in low or "refund" in low:
+        return {"text": "Per SHOP-A policy check clause P2 for opened lipstick windows."}
+    return {"text": "Short beauty returns desk answer."}
 
 def embed(text: str) -> list[float]:
     words = re.findall(r"[a-z0-9]+", text.lower())

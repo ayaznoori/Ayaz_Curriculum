@@ -1,44 +1,120 @@
-P1|Refund within five working days.
-P2|PNR AB12CD on train 12627.
-P3|Delay credit after two hours.
-P4|Campus travel policy note 4.
-P5|Campus travel policy note 5.
-P6|Campus travel policy note 6.
-P7|Campus travel policy note 7.
-P8|Campus travel policy note 8.
-P9|Campus travel policy note 9.
-P10|Campus travel policy note 10.
-P11|Campus travel policy note 11.
-P12|Campus travel policy note 12.
-P13|Campus travel policy note 13.
-P14|Campus travel policy note 14.
-P15|Campus travel policy note 15.
-P16|Campus travel policy note 16.
-P17|Campus travel policy note 17.
-P18|Campus travel policy note 18.
-P19|Campus travel policy note 19.
-P20|Campus travel policy note 20.
-P21|Campus travel policy note 21.
-P22|Campus travel policy note 22.
-P23|Campus travel policy note 23.
-P24|Campus travel policy note 24.
-P25|Campus travel policy note 25.
-P26|Campus travel policy note 26.
-P27|Campus travel policy note 27.
-P28|Campus travel policy note 28.
-P29|Campus travel policy note 29.
-P30|Campus travel policy note 30.
-P31|Campus travel policy note 31.
-P32|Campus travel policy note 32.
-P33|Campus travel policy note 33.
-P34|Campus travel policy note 34.
-P35|Campus travel policy note 35.
-P36|Campus travel policy note 36.
-P37|Campus travel policy note 37.
-P38|Campus travel policy note 38.
-P39|Campus travel policy note 39.
-P40|Campus travel policy note 40.
-P41|Campus travel policy note 41.
-P42|Campus travel policy note 42.
-P43|Campus travel policy note 43.
-P44|Campus travel policy note 44.
+P1|Seller A shop id SHOP-A unopened skincare refund within five calendar days after delivery.
+P2|Opened lipstick or lip gloss refund within three days when the hygiene seal is intact.
+P3|Opened foundation without seal is exchange-only within seven days; no cash refund.
+P4|Mascara and kajal are non-returnable once the outer seal is broken for hygiene.
+P5|Hair serum unopened may return within ten days if the batch sticker matches the invoice.
+P6|Gift box sets return as one unit; partial return of one item is not allowed.
+P7|Damaged outer carton on delivery qualifies for full refund after photo review within forty-eight hours.
+P8|Wrong shade shipped by Seller A is replaced within four days at no extra shipping fee.
+P9|Cash on delivery refunds go to the buyer wallet within two working days after pickup.
+P10|Prepaid card refunds credit the same card within five to seven bank working days.
+P11|Nail polish bundle from Seller A SHOP-A needs unopened caps for refund within six days. Policy note index 11 for desk training.
+P12|Perfume tester vials cannot be returned after the spray cap is removed. Policy note index 12 for desk training.
+P13|Sunscreen SPF lotions require the safety foil present for a refund within five days. Policy note index 13 for desk training.
+P14|Makeup sponge packs are refundable only when the retail wrap is untouched. Policy note index 14 for desk training.
+P15|Face wash pumps qualify for refund when the pump lock is still engaged. Policy note index 15 for desk training.
+P16|Body lotion duo packs need both bottles sealed for a single refund claim. Policy note index 16 for desk training.
+P17|Eyeshadow palette returns need hinge film intact within eight days of delivery. Policy note index 17 for desk training.
+P18|Compact powder returns require the inner mesh cover unbroken. Policy note index 18 for desk training.
+P19|Face mask sheet packs refund when the outer box seal is intact within four days. Policy note index 19 for desk training.
+P20|Hair oil glass bottles need the tamper ring unbroken for Seller A to accept return. Policy note index 20 for desk training.
+P21|Lip liner sharpenable sticks follow the same three-day opened rule as lipstick. Policy note index 21 for desk training.
+P22|Blush sticks opened for swatch cannot be refunded; store credit may apply once. Policy note index 22 for desk training.
+P23|Highlighter sticks with broken caps are treated as damage claims not refunds. Policy note index 23 for desk training.
+P24|Skin toner with opened flip cap is exchange-only within five days for SHOP-A. Policy note index 24 for desk training.
+P25|Vitamin C serum must stay refrigerated; warm shipment triggers refund without return. Policy note index 25 for desk training.
+P26|Nail polish bundle from Seller A SHOP-A needs unopened caps for refund within six days. Policy note index 26 for desk training.
+P27|Perfume tester vials cannot be returned after the spray cap is removed. Policy note index 27 for desk training.
+P28|Sunscreen SPF lotions require the safety foil present for a refund within five days. Policy note index 28 for desk training.
+P29|Makeup sponge packs are refundable only when the retail wrap is untouched. Policy note index 29 for desk training.
+P30|Face wash pumps qualify for refund when the pump lock is still engaged. Policy note index 30 for desk training.
+P31|Body lotion duo packs need both bottles sealed for a single refund claim. Policy note index 31 for desk training.
+P32|Eyeshadow palette returns need hinge film intact within eight days of delivery. Policy note index 32 for desk training.
+P33|Compact powder returns require the inner mesh cover unbroken. Policy note index 33 for desk training.
+P34|Face mask sheet packs refund when the outer box seal is intact within four days. Policy note index 34 for desk training.
+P35|Hair oil glass bottles need the tamper ring unbroken for Seller A to accept return. Policy note index 35 for desk training.
+P36|Lip liner sharpenable sticks follow the same three-day opened rule as lipstick. Policy note index 36 for desk training.
+P37|Blush sticks opened for swatch cannot be refunded; store credit may apply once. Policy note index 37 for desk training.
+P38|Highlighter sticks with broken caps are treated as damage claims not refunds. Policy note index 38 for desk training.
+P39|Skin toner with opened flip cap is exchange-only within five days for SHOP-A. Policy note index 39 for desk training.
+P40|Vitamin C serum must stay refrigerated; warm shipment triggers refund without return. Policy note index 40 for desk training.
+P41|Nail polish bundle from Seller A SHOP-A needs unopened caps for refund within six days. Policy note index 41 for desk training.
+P42|Perfume tester vials cannot be returned after the spray cap is removed. Policy note index 42 for desk training.
+P43|Sunscreen SPF lotions require the safety foil present for a refund within five days. Policy note index 43 for desk training.
+P44|Makeup sponge packs are refundable only when the retail wrap is untouched. Policy note index 44 for desk training.
+P45|Face wash pumps qualify for refund when the pump lock is still engaged. Policy note index 45 for desk training.
+P46|Body lotion duo packs need both bottles sealed for a single refund claim. Policy note index 46 for desk training.
+P47|Eyeshadow palette returns need hinge film intact within eight days of delivery. Policy note index 47 for desk training.
+P48|Compact powder returns require the inner mesh cover unbroken. Policy note index 48 for desk training.
+P49|Face mask sheet packs refund when the outer box seal is intact within four days. Policy note index 49 for desk training.
+P50|Hair oil glass bottles need the tamper ring unbroken for Seller A to accept return. Policy note index 50 for desk training.
+P51|Lip liner sharpenable sticks follow the same three-day opened rule as lipstick. Policy note index 51 for desk training.
+P52|Blush sticks opened for swatch cannot be refunded; store credit may apply once. Policy note index 52 for desk training.
+P53|Highlighter sticks with broken caps are treated as damage claims not refunds. Policy note index 53 for desk training.
+P54|Skin toner with opened flip cap is exchange-only within five days for SHOP-A. Policy note index 54 for desk training.
+P55|Vitamin C serum must stay refrigerated; warm shipment triggers refund without return. Policy note index 55 for desk training.
+P56|Nail polish bundle from Seller A SHOP-A needs unopened caps for refund within six days. Policy note index 56 for desk training.
+P57|Perfume tester vials cannot be returned after the spray cap is removed. Policy note index 57 for desk training.
+P58|Sunscreen SPF lotions require the safety foil present for a refund within five days. Policy note index 58 for desk training.
+P59|Makeup sponge packs are refundable only when the retail wrap is untouched. Policy note index 59 for desk training.
+P60|Face wash pumps qualify for refund when the pump lock is still engaged. Policy note index 60 for desk training.
+P61|Body lotion duo packs need both bottles sealed for a single refund claim. Policy note index 61 for desk training.
+P62|Eyeshadow palette returns need hinge film intact within eight days of delivery. Policy note index 62 for desk training.
+P63|Compact powder returns require the inner mesh cover unbroken. Policy note index 63 for desk training.
+P64|Face mask sheet packs refund when the outer box seal is intact within four days. Policy note index 64 for desk training.
+P65|Hair oil glass bottles need the tamper ring unbroken for Seller A to accept return. Policy note index 65 for desk training.
+P66|Lip liner sharpenable sticks follow the same three-day opened rule as lipstick. Policy note index 66 for desk training.
+P67|Blush sticks opened for swatch cannot be refunded; store credit may apply once. Policy note index 67 for desk training.
+P68|Highlighter sticks with broken caps are treated as damage claims not refunds. Policy note index 68 for desk training.
+P69|Skin toner with opened flip cap is exchange-only within five days for SHOP-A. Policy note index 69 for desk training.
+P70|Vitamin C serum must stay refrigerated; warm shipment triggers refund without return. Policy note index 70 for desk training.
+P71|Nail polish bundle from Seller A SHOP-A needs unopened caps for refund within six days. Policy note index 71 for desk training.
+P72|Perfume tester vials cannot be returned after the spray cap is removed. Policy note index 72 for desk training.
+P73|Sunscreen SPF lotions require the safety foil present for a refund within five days. Policy note index 73 for desk training.
+P74|Makeup sponge packs are refundable only when the retail wrap is untouched. Policy note index 74 for desk training.
+P75|Face wash pumps qualify for refund when the pump lock is still engaged. Policy note index 75 for desk training.
+P76|Body lotion duo packs need both bottles sealed for a single refund claim. Policy note index 76 for desk training.
+P77|Eyeshadow palette returns need hinge film intact within eight days of delivery. Policy note index 77 for desk training.
+P78|Compact powder returns require the inner mesh cover unbroken. Policy note index 78 for desk training.
+P79|Face mask sheet packs refund when the outer box seal is intact within four days. Policy note index 79 for desk training.
+P80|Hair oil glass bottles need the tamper ring unbroken for Seller A to accept return. Policy note index 80 for desk training.
+P81|Lip liner sharpenable sticks follow the same three-day opened rule as lipstick. Policy note index 81 for desk training.
+P82|Blush sticks opened for swatch cannot be refunded; store credit may apply once. Policy note index 82 for desk training.
+P83|Highlighter sticks with broken caps are treated as damage claims not refunds. Policy note index 83 for desk training.
+P84|Skin toner with opened flip cap is exchange-only within five days for SHOP-A. Policy note index 84 for desk training.
+P85|Vitamin C serum must stay refrigerated; warm shipment triggers refund without return. Policy note index 85 for desk training.
+P86|Nail polish bundle from Seller A SHOP-A needs unopened caps for refund within six days. Policy note index 86 for desk training.
+P87|Perfume tester vials cannot be returned after the spray cap is removed. Policy note index 87 for desk training.
+P88|Sunscreen SPF lotions require the safety foil present for a refund within five days. Policy note index 88 for desk training.
+P89|Makeup sponge packs are refundable only when the retail wrap is untouched. Policy note index 89 for desk training.
+P90|Face wash pumps qualify for refund when the pump lock is still engaged. Policy note index 90 for desk training.
+P91|Body lotion duo packs need both bottles sealed for a single refund claim. Policy note index 91 for desk training.
+P92|Eyeshadow palette returns need hinge film intact within eight days of delivery. Policy note index 92 for desk training.
+P93|Compact powder returns require the inner mesh cover unbroken. Policy note index 93 for desk training.
+P94|Face mask sheet packs refund when the outer box seal is intact within four days. Policy note index 94 for desk training.
+P95|Hair oil glass bottles need the tamper ring unbroken for Seller A to accept return. Policy note index 95 for desk training.
+P96|Lip liner sharpenable sticks follow the same three-day opened rule as lipstick. Policy note index 96 for desk training.
+P97|Blush sticks opened for swatch cannot be refunded; store credit may apply once. Policy note index 97 for desk training.
+P98|Highlighter sticks with broken caps are treated as damage claims not refunds. Policy note index 98 for desk training.
+P99|Skin toner with opened flip cap is exchange-only within five days for SHOP-A. Policy note index 99 for desk training.
+P100|Vitamin C serum must stay refrigerated; warm shipment triggers refund without return. Policy note index 100 for desk training.
+P101|Nail polish bundle from Seller A SHOP-A needs unopened caps for refund within six days. Policy note index 101 for desk training.
+P102|Perfume tester vials cannot be returned after the spray cap is removed. Policy note index 102 for desk training.
+P103|Sunscreen SPF lotions require the safety foil present for a refund within five days. Policy note index 103 for desk training.
+P104|Makeup sponge packs are refundable only when the retail wrap is untouched. Policy note index 104 for desk training.
+P105|Face wash pumps qualify for refund when the pump lock is still engaged. Policy note index 105 for desk training.
+P106|Body lotion duo packs need both bottles sealed for a single refund claim. Policy note index 106 for desk training.
+P107|Eyeshadow palette returns need hinge film intact within eight days of delivery. Policy note index 107 for desk training.
+P108|Compact powder returns require the inner mesh cover unbroken. Policy note index 108 for desk training.
+P109|Face mask sheet packs refund when the outer box seal is intact within four days. Policy note index 109 for desk training.
+P110|Hair oil glass bottles need the tamper ring unbroken for Seller A to accept return. Policy note index 110 for desk training.
+P111|Lip liner sharpenable sticks follow the same three-day opened rule as lipstick. Policy note index 111 for desk training.
+P112|Blush sticks opened for swatch cannot be refunded; store credit may apply once. Policy note index 112 for desk training.
+P113|Highlighter sticks with broken caps are treated as damage claims not refunds. Policy note index 113 for desk training.
+P114|Skin toner with opened flip cap is exchange-only within five days for SHOP-A. Policy note index 114 for desk training.
+P115|Vitamin C serum must stay refrigerated; warm shipment triggers refund without return. Policy note index 115 for desk training.
+P116|Nail polish bundle from Seller A SHOP-A needs unopened caps for refund within six days. Policy note index 116 for desk training.
+P117|Perfume tester vials cannot be returned after the spray cap is removed. Policy note index 117 for desk training.
+P118|Sunscreen SPF lotions require the safety foil present for a refund within five days. Policy note index 118 for desk training.
+P119|Makeup sponge packs are refundable only when the retail wrap is untouched. Policy note index 119 for desk training.
+P120|Face wash pumps qualify for refund when the pump lock is still engaged. Policy note index 120 for desk training.

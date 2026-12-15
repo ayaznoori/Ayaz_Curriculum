@@ -1,44 +1,120 @@
-P1|Refund within five working days.
-P2|PNR AB12CD on train 12627.
-P3|Delay credit after two hours.
-P4|Campus travel policy note 4.
-P5|Campus travel policy note 5.
-P6|Campus travel policy note 6.
-P7|Campus travel policy note 7.
-P8|Campus travel policy note 8.
-P9|Campus travel policy note 9.
-P10|Campus travel policy note 10.
-P11|Campus travel policy note 11.
-P12|Campus travel policy note 12.
-P13|Campus travel policy note 13.
-P14|Campus travel policy note 14.
-P15|Campus travel policy note 15.
-P16|Campus travel policy note 16.
-P17|Campus travel policy note 17.
-P18|Campus travel policy note 18.
-P19|Campus travel policy note 19.
-P20|Campus travel policy note 20.
-P21|Campus travel policy note 21.
-P22|Campus travel policy note 22.
-P23|Campus travel policy note 23.
-P24|Campus travel policy note 24.
-P25|Campus travel policy note 25.
-P26|Campus travel policy note 26.
-P27|Campus travel policy note 27.
-P28|Campus travel policy note 28.
-P29|Campus travel policy note 29.
-P30|Campus travel policy note 30.
-P31|Campus travel policy note 31.
-P32|Campus travel policy note 32.
-P33|Campus travel policy note 33.
-P34|Campus travel policy note 34.
-P35|Campus travel policy note 35.
-P36|Campus travel policy note 36.
-P37|Campus travel policy note 37.
-P38|Campus travel policy note 38.
-P39|Campus travel policy note 39.
-P40|Campus travel policy note 40.
-P41|Campus travel policy note 41.
-P42|Campus travel policy note 42.
-P43|Campus travel policy note 43.
-P44|Campus travel policy note 44.
+P1|SHOP-A refund within five working days after buyer cancels a prepaid Seller A order.
+P2|SHOP-A delay credit when courier miss on train-route parcel lane exceeds two hours.
+P3|PNR AB12CD maps to train 12627 for Seller A travel-size kits in shop SHOP-A.
+P4|SHOP-A wallet credit replaces cash refund when buyer paid with store balance only.
+P5|SHOP-A clause 5: Seller A policy for return window on marketplace shop SHOP-A.
+P6|SHOP-A clause 6: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P7|SHOP-A clause 7: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P8|SHOP-A clause 8: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P9|SHOP-A clause 9: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P10|SHOP-A clause 10: Seller A policy for return window on marketplace shop SHOP-A.
+P11|SHOP-A clause 11: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P12|SHOP-A clause 12: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P13|SHOP-A clause 13: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P14|SHOP-A clause 14: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P15|SHOP-A clause 15: Seller A policy for return window on marketplace shop SHOP-A.
+P16|SHOP-A clause 16: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P17|SHOP-A clause 17: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P18|SHOP-A clause 18: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P19|SHOP-A clause 19: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P20|SHOP-A clause 20: Seller A policy for return window on marketplace shop SHOP-A.
+P21|SHOP-A clause 21: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P22|SHOP-A clause 22: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P23|SHOP-A clause 23: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P24|SHOP-A clause 24: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P25|SHOP-A clause 25: Seller A policy for return window on marketplace shop SHOP-A.
+P26|SHOP-A clause 26: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P27|SHOP-A clause 27: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P28|SHOP-A clause 28: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P29|SHOP-A clause 29: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P30|SHOP-A clause 30: Seller A policy for return window on marketplace shop SHOP-A.
+P31|SHOP-A clause 31: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P32|SHOP-A clause 32: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P33|SHOP-A clause 33: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P34|SHOP-A clause 34: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P35|SHOP-A clause 35: Seller A policy for return window on marketplace shop SHOP-A.
+P36|SHOP-A clause 36: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P37|SHOP-A clause 37: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P38|SHOP-A clause 38: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P39|SHOP-A clause 39: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P40|SHOP-A clause 40: Seller A policy for return window on marketplace shop SHOP-A.
+P41|SHOP-A clause 41: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P42|SHOP-A clause 42: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P43|SHOP-A clause 43: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P44|SHOP-A clause 44: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P45|SHOP-A clause 45: Seller A policy for return window on marketplace shop SHOP-A.
+P46|SHOP-A clause 46: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P47|SHOP-A clause 47: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P48|SHOP-A clause 48: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P49|SHOP-A clause 49: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P50|SHOP-A clause 50: Seller A policy for return window on marketplace shop SHOP-A.
+P51|SHOP-A clause 51: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P52|SHOP-A clause 52: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P53|SHOP-A clause 53: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P54|SHOP-A clause 54: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P55|SHOP-A clause 55: Seller A policy for return window on marketplace shop SHOP-A.
+P56|SHOP-A clause 56: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P57|SHOP-A clause 57: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P58|SHOP-A clause 58: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P59|SHOP-A clause 59: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P60|SHOP-A clause 60: Seller A policy for return window on marketplace shop SHOP-A.
+P61|SHOP-A clause 61: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P62|SHOP-A clause 62: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P63|SHOP-A clause 63: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P64|SHOP-A clause 64: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P65|SHOP-A clause 65: Seller A policy for return window on marketplace shop SHOP-A.
+P66|SHOP-A clause 66: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P67|SHOP-A clause 67: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P68|SHOP-A clause 68: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P69|SHOP-A clause 69: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P70|SHOP-A clause 70: Seller A policy for return window on marketplace shop SHOP-A.
+P71|SHOP-A clause 71: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P72|SHOP-A clause 72: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P73|SHOP-A clause 73: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P74|SHOP-A clause 74: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P75|SHOP-A clause 75: Seller A policy for return window on marketplace shop SHOP-A.
+P76|SHOP-A clause 76: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P77|SHOP-A clause 77: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P78|SHOP-A clause 78: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P79|SHOP-A clause 79: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P80|SHOP-A clause 80: Seller A policy for return window on marketplace shop SHOP-A.
+P81|SHOP-A clause 81: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P82|SHOP-A clause 82: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P83|SHOP-A clause 83: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P84|SHOP-A clause 84: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P85|SHOP-A clause 85: Seller A policy for return window on marketplace shop SHOP-A.
+P86|SHOP-A clause 86: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P87|SHOP-A clause 87: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P88|SHOP-A clause 88: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P89|SHOP-A clause 89: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P90|SHOP-A clause 90: Seller A policy for return window on marketplace shop SHOP-A.
+P91|SHOP-A clause 91: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P92|SHOP-A clause 92: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P93|SHOP-A clause 93: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P94|SHOP-A clause 94: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P95|SHOP-A clause 95: Seller A policy for return window on marketplace shop SHOP-A.
+P96|SHOP-A clause 96: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P97|SHOP-A clause 97: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P98|SHOP-A clause 98: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P99|SHOP-A clause 99: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P100|SHOP-A clause 100: Seller A policy for return window on marketplace shop SHOP-A.
+P101|SHOP-A clause 101: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P102|SHOP-A clause 102: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P103|SHOP-A clause 103: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P104|SHOP-A clause 104: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P105|SHOP-A clause 105: Seller A policy for return window on marketplace shop SHOP-A.
+P106|SHOP-A clause 106: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P107|SHOP-A clause 107: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P108|SHOP-A clause 108: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P109|SHOP-A clause 109: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P110|SHOP-A clause 110: Seller A policy for return window on marketplace shop SHOP-A.
+P111|SHOP-A clause 111: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P112|SHOP-A clause 112: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P113|SHOP-A clause 113: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P114|SHOP-A clause 114: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P115|SHOP-A clause 115: Seller A policy for return window on marketplace shop SHOP-A.
+P116|SHOP-A clause 116: Seller A policy for replacement parts on marketplace shop SHOP-A.
+P117|SHOP-A clause 117: Seller A policy for transit damage photo on marketplace shop SHOP-A.
+P118|SHOP-A clause 118: Seller A policy for buyer chat transcript on marketplace shop SHOP-A.
+P119|SHOP-A clause 119: Seller A policy for wallet top-up on marketplace shop SHOP-A.
+P120|SHOP-A clause 120: Seller A policy for return window on marketplace shop SHOP-A.

@@ -1,0 +1,121 @@
+ticket_id,seller_id,intent,buyer_label,question,priority
+SA001,SHOP-A,cancel,Buyer 7176,Cancel SHOP-A order,low
+SA002,SHOP-A,track,Buyer 7903,Track SHOP-A shipment,low
+SA003,SHOP-A,warranty,Buyer 7086,Warranty on Seller A item,low
+SA004,SHOP-A,damage,Buyer 2048,Damaged item from Seller A,low
+SA005,SHOP-A,warranty,Buyer 4903,Warranty on Seller A item,low
+SA006,SHOP-A,refund,Buyer 3422,Refund for SHOP-A order stuck in transit,high
+SA007,SHOP-A,cancel,Buyer 9174,Cancel SHOP-A order,normal
+SA008,SHOP-A,damage,Buyer 1291,Damaged item from Seller A,low
+SA009,SHOP-A,refund,Buyer 3163,Refund for SHOP-A order stuck in transit,normal
+SA010,SHOP-A,delay,Buyer 7762,Why is my SHOP-A parcel late,high
+SA011,SHOP-A,refund,Buyer 2105,Refund for SHOP-A order stuck in transit,low
+SA012,SHOP-A,track,Buyer 2628,Track SHOP-A shipment,low
+SA013,SHOP-A,track,Buyer 2689,Track SHOP-A shipment,normal
+SA014,SHOP-A,delay,Buyer 6252,Why is my SHOP-A parcel late,normal
+SA015,SHOP-A,track,Buyer 8169,Track SHOP-A shipment,high
+SA016,SHOP-A,refund,Buyer 2998,Refund for SHOP-A order stuck in transit,high
+SA017,SHOP-A,refund,Buyer 2631,Refund for SHOP-A order stuck in transit,low
+SA018,SHOP-A,refund,Buyer 3950,Refund for SHOP-A order stuck in transit,low
+SA019,SHOP-A,track,Buyer 2259,Track SHOP-A shipment,normal
+SA020,SHOP-A,track,Buyer 8663,Track SHOP-A shipment,low
+SA021,SHOP-A,track,Buyer 6671,Track SHOP-A shipment,high
+SA022,SHOP-A,refund,Buyer 2544,Refund for SHOP-A order stuck in transit,low
+SA023,SHOP-A,track,Buyer 9420,Track SHOP-A shipment,high
+SA024,SHOP-A,refund,Buyer 3215,Refund for SHOP-A order stuck in transit,high
+SA025,SHOP-A,damage,Buyer 2443,Damaged item from Seller A,normal
+SA026,SHOP-A,track,Buyer 3029,Track SHOP-A shipment,low
+SA027,SHOP-A,delay,Buyer 9948,Why is my SHOP-A parcel late,low
+SA028,SHOP-A,track,Buyer 3053,Track SHOP-A shipment,normal
+SA029,SHOP-A,track,Buyer 4735,Track SHOP-A shipment,normal
+SA030,SHOP-A,track,Buyer 7880,Track SHOP-A shipment,normal
+SA031,SHOP-A,delay,Buyer 5790,Why is my SHOP-A parcel late,normal
+SA032,SHOP-A,track,Buyer 6169,Track SHOP-A shipment,normal
+SA033,SHOP-A,track,Buyer 8095,Track SHOP-A shipment,high
+SA034,SHOP-A,cancel,Buyer 2774,Cancel SHOP-A order,high
+SA035,SHOP-A,refund,Buyer 9244,Refund for SHOP-A order stuck in transit,low
+SA036,SHOP-A,refund,Buyer 7201,Refund for SHOP-A order stuck in transit,high
+SA037,SHOP-A,damage,Buyer 5678,Damaged item from Seller A,normal
+SA038,SHOP-A,cancel,Buyer 8213,Cancel SHOP-A order,normal
+SA039,SHOP-A,damage,Buyer 5825,Damaged item from Seller A,normal
+SA040,SHOP-A,damage,Buyer 5352,Damaged item from Seller A,low
+SA041,SHOP-A,track,Buyer 2396,Track SHOP-A shipment,high
+SA042,SHOP-A,delay,Buyer 6190,Why is my SHOP-A parcel late,low
+SA043,SHOP-A,damage,Buyer 5089,Damaged item from Seller A,low
+SA044,SHOP-A,refund,Buyer 1507,Refund for SHOP-A order stuck in transit,low
+SA045,SHOP-A,track,Buyer 7319,Track SHOP-A shipment,high
+SA046,SHOP-A,warranty,Buyer 8392,Warranty on Seller A item,low
+SA047,SHOP-A,track,Buyer 5227,Track SHOP-A shipment,normal
+SA048,SHOP-A,warranty,Buyer 5115,Warranty on Seller A item,high
+SA049,SHOP-A,track,Buyer 9518,Track SHOP-A shipment,normal
+SA050,SHOP-A,refund,Buyer 7848,Refund for SHOP-A order stuck in transit,low
+SA051,SHOP-A,track,Buyer 4752,Track SHOP-A shipment,high
+SA052,SHOP-A,damage,Buyer 8754,Damaged item from Seller A,low
+SA053,SHOP-A,damage,Buyer 3117,Damaged item from Seller A,low
+SA054,SHOP-A,track,Buyer 5300,Track SHOP-A shipment,normal
+SA055,SHOP-A,track,Buyer 5713,Track SHOP-A shipment,high
+SA056,SHOP-A,delay,Buyer 8407,Why is my SHOP-A parcel late,low
+SA057,SHOP-A,delay,Buyer 5325,Why is my SHOP-A parcel late,high
+SA058,SHOP-A,track,Buyer 2827,Track SHOP-A shipment,high
+SA059,SHOP-A,refund,Buyer 9681,Refund for SHOP-A order stuck in transit,normal
+SA060,SHOP-A,warranty,Buyer 3565,Warranty on Seller A item,low
+SA061,SHOP-A,cancel,Buyer 7893,Cancel SHOP-A order,high
+SA062,SHOP-A,cancel,Buyer 3964,Cancel SHOP-A order,high
+SA063,SHOP-A,damage,Buyer 3172,Damaged item from Seller A,low
+SA064,SHOP-A,delay,Buyer 2021,Why is my SHOP-A parcel late,high
+SA065,SHOP-A,refund,Buyer 1066,Refund for SHOP-A order stuck in transit,normal
+SA066,SHOP-A,cancel,Buyer 4936,Cancel SHOP-A order,high
+SA067,SHOP-A,refund,Buyer 1748,Refund for SHOP-A order stuck in transit,normal
+SA068,SHOP-A,track,Buyer 8811,Track SHOP-A shipment,low
+SA069,SHOP-A,track,Buyer 6862,Track SHOP-A shipment,low
+SA070,SHOP-A,refund,Buyer 3963,Refund for SHOP-A order stuck in transit,high
+SA071,SHOP-A,track,Buyer 3010,Track SHOP-A shipment,low
+SA072,SHOP-A,cancel,Buyer 5272,Cancel SHOP-A order,low
+SA073,SHOP-A,refund,Buyer 6931,Refund for SHOP-A order stuck in transit,low
+SA074,SHOP-A,damage,Buyer 7660,Damaged item from Seller A,normal
+SA075,SHOP-A,warranty,Buyer 5647,Warranty on Seller A item,high
+SA076,SHOP-A,refund,Buyer 4789,Refund for SHOP-A order stuck in transit,low
+SA077,SHOP-A,damage,Buyer 8738,Damaged item from Seller A,normal
+SA078,SHOP-A,refund,Buyer 4860,Refund for SHOP-A order stuck in transit,high
+SA079,SHOP-A,delay,Buyer 8580,Why is my SHOP-A parcel late,high
+SA080,SHOP-A,damage,Buyer 7187,Damaged item from Seller A,high
+SA081,SHOP-A,delay,Buyer 2933,Why is my SHOP-A parcel late,low
+SA082,SHOP-A,track,Buyer 9171,Track SHOP-A shipment,high
+SA083,SHOP-A,delay,Buyer 5559,Why is my SHOP-A parcel late,high
+SA084,SHOP-A,warranty,Buyer 2575,Warranty on Seller A item,normal
+SA085,SHOP-A,track,Buyer 1850,Track SHOP-A shipment,low
+SA086,SHOP-A,track,Buyer 6546,Track SHOP-A shipment,low
+SA087,SHOP-A,delay,Buyer 7194,Why is my SHOP-A parcel late,low
+SA088,SHOP-A,track,Buyer 6063,Track SHOP-A shipment,high
+SA089,SHOP-A,track,Buyer 3160,Track SHOP-A shipment,normal
+SA090,SHOP-A,track,Buyer 7700,Track SHOP-A shipment,normal
+SA091,SHOP-A,refund,Buyer 2023,Refund for SHOP-A order stuck in transit,high
+SA092,SHOP-A,refund,Buyer 9950,Refund for SHOP-A order stuck in transit,high
+SA093,SHOP-A,track,Buyer 4733,Track SHOP-A shipment,normal
+SA094,SHOP-A,cancel,Buyer 8555,Cancel SHOP-A order,low
+SA095,SHOP-A,cancel,Buyer 7510,Cancel SHOP-A order,normal
+SA096,SHOP-A,refund,Buyer 9399,Refund for SHOP-A order stuck in transit,low
+SA097,SHOP-A,refund,Buyer 3641,Refund for SHOP-A order stuck in transit,high
+SA098,SHOP-A,track,Buyer 5016,Track SHOP-A shipment,low
+SA099,SHOP-A,damage,Buyer 3527,Damaged item from Seller A,normal
+SA100,SHOP-A,refund,Buyer 5318,Refund for SHOP-A order stuck in transit,high
+SA101,SHOP-A,delay,Buyer 6831,Why is my SHOP-A parcel late,low
+SA102,SHOP-A,track,Buyer 3571,Track SHOP-A shipment,high
+SA103,SHOP-A,cancel,Buyer 4512,Cancel SHOP-A order,high
+SA104,SHOP-A,warranty,Buyer 1156,Warranty on Seller A item,low
+SA105,SHOP-A,track,Buyer 4249,Track SHOP-A shipment,normal
+SA106,SHOP-A,refund,Buyer 6798,Refund for SHOP-A order stuck in transit,high
+SA107,SHOP-A,delay,Buyer 3940,Why is my SHOP-A parcel late,low
+SA108,SHOP-A,refund,Buyer 4913,Refund for SHOP-A order stuck in transit,low
+SA109,SHOP-A,damage,Buyer 1777,Damaged item from Seller A,low
+SA110,SHOP-A,delay,Buyer 3413,Why is my SHOP-A parcel late,high
+SA111,SHOP-A,warranty,Buyer 5317,Warranty on Seller A item,high
+SA112,SHOP-A,track,Buyer 4636,Track SHOP-A shipment,normal
+SA113,SHOP-A,track,Buyer 8024,Track SHOP-A shipment,low
+SA114,SHOP-A,refund,Buyer 7561,Refund for SHOP-A order stuck in transit,low
+SA115,SHOP-A,track,Buyer 7379,Track SHOP-A shipment,high
+SA116,SHOP-A,damage,Buyer 8581,Damaged item from Seller A,normal
+SA117,SHOP-A,refund,Buyer 3887,Refund for SHOP-A order stuck in transit,low
+SA118,SHOP-A,track,Buyer 3240,Track SHOP-A shipment,low
+SA119,SHOP-A,warranty,Buyer 7861,Warranty on Seller A item,normal
+SA120,SHOP-A,refund,Buyer 9625,Refund for SHOP-A order stuck in transit,normal

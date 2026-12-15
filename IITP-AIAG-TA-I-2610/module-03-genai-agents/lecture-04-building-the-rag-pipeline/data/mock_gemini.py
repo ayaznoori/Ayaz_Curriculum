@@ -18,7 +18,7 @@ def chat(model, messages, temperature=0.2, response_schema=None):
         return {"text": '{"city":"delhi","fare_rupees":499}'}
     if "action:" in low:
         return {"text": "ACTION lookup_pnr ARGS AB12CD"}
-    return {"text": "Short desk answer."}
+    return {"text": "Seller A desk cites numbered sources in the answer."}
 
 def embed(text: str) -> list[float]:
     words = re.findall(r"[a-z0-9]+", text.lower())
