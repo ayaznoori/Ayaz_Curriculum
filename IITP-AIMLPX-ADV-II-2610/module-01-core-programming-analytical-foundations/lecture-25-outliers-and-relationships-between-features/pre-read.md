@@ -6,9 +6,9 @@
 %%{init: {'flowchart': {'nodeSpacing': 45, 'rankSpacing': 55, 'padding': 20}}}%%
 flowchart TB
   CUR["<b>Current Session</b><br/>Features, Outliers and Relationships"]
-  Q["<b>The Big Question</b><br/><i>Which columns should feed a model besides the id?</i>"]
-  CV["<b>Course use case</b><br/>Mark target, outliers, and correlations on parcel rows"]
-  RL["<b>Real-world example</b><br/>You check which study habits link to higher mock test scores"]
+  Q["<b>The Big Question</b><br/><i>Which columns should a lateness model use besides parcel_id?</i>"]
+  CV["<b>Course use case</b><br/>Read Seller A parcel features before classical ML on SHOP-A"]
+  RL["<b>Real-world example</b><br/>A cricket app plots run rate versus overs to see whether the chase is realistic"]
 
   CUR ==> Q
   Q ==>|&nbsp;Used in the course&nbsp;| CV
@@ -29,16 +29,18 @@ flowchart TB
 
 ### <span style="color:#2F7DDE">What You'll Learn</span>
 
-Have you ever stared at a messy table and wondered what to fix first?
+Have you ever seen **99%** accuracy and still not trusted the model?
 
 By the end of this session, you will be able to:
 
-- <span style="color:#D9660B">**Separate**</span> Target column from features.
-- <span style="color:#D9660B">**Read**</span> Boxplots for extreme pack times.
-- <span style="color:#D9660B">**Measure**</span> Correlation sign and strength.
-- <span style="color:#D9660B">**Compare**</span> On-time rate across zones.
+- <span style="color:#D9660B">**Separate**</span> target `on_time` from three features on **120** **Delhivery-style** parcel rows.
+- <span style="color:#D9660B">**Locate**</span> **3** pack-minute outliers above the **80.5** minute whisker cut-off on a boxplot.
+- <span style="color:#D9660B">**Read**</span> a scatterplot and say pack minutes versus delivery hours is a weak positive link (r about **0.017**).
+- <span style="color:#D9660B">**Shortlist**</span> `delivery_hours` with correlation **-0.789** to `on_time` from a matrix.
+- <span style="color:#D9660B">**Compare**</span> zones with a crosstab and see on-time share swing by **0.312**.
+- <span style="color:#D9660B">**Name**</span> west as the highest on-time zone mean near **0.793**.
 
-> <span style="color:#2F7DDE">**Topics you will meet:**</span> Features and target; Outliers and boxplots; Scatterplots; What correlation means; Correlation matrix: what moves with the outcome; Cross-tabulation; Comparing segments.
+> <span style="color:#2F7DDE">**Topics you will meet:**</span> Target versus features; Boxplot outliers; Scatter direction; Correlation sign; Matrix drivers; Crosstab association; Segment comparison.
 >
 > Join the session to learn each of these in detail.
 
@@ -46,23 +48,29 @@ By the end of this session, you will be able to:
 
 ### <span style="color:#2F7DDE">Why You Are Learning This Topic</span>
 
-Seller A ships many small parcels each week. One missing note or duplicate row can change a zone summary.
+Intern **Ananya** once fed `parcel_id` into a lateness model and ignored three extreme pack-minute values. Leadership almost approved the slide because accuracy looked perfect on the same file.
 
-This session gives you a checklist before any chart or model.
+You cleaned scans in **First Look: Nulls, Duplicates, Histograms**. Today you ask which relationships deserve a model and which columns are only row labels.
 
-> <span style="color:#2F7DDE">**Think about it:**</span> Would you trust a average computed on duplicate rows?
+> <span style="color:#2F7DDE">**Think about it:**</span> Can a parcel id you have never seen before help predict lateness?
 
 ---
 
-### <span style="color:#2F7DDE">Seller A desk puzzle</span>
+### <span style="color:#2F7DDE">Before and after the courier desk</span>
 
-| Step | You want |
+| Before | After today's checklist |
 |:--|:--|
-| 1 | Know what one row means |
-| 2 | See which columns have blanks |
-| 3 | Send a clean table forward |
+| Features include `parcel_id` | Features are `zone`, `pack_minutes`, `delivery_hours` only |
+| Outliers ignored | **3** high pack-minute points flagged |
+| Delivery hours dismissed | **-0.789** correlation with `on_time` on the matrix |
 
 <span style="color:#D9660B">**Wonder about this:**</span>
 
-- How many rows disappear when duplicates leave?
-- Which fill value keeps typical pack times honest?
+- Why does negative correlation between delivery hours and on-time flags make business sense?
+- Which zone should operations coach first if west already leads on mean on_time?
+
+---
+
+### <span style="color:#2F7DDE">Before You Join</span>
+
+Upload `data/seller_a_parcel_features.csv` to Colab and note which column is binary `on_time` before the live session.

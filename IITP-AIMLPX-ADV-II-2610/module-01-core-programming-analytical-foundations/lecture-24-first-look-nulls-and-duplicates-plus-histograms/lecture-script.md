@@ -4,6 +4,8 @@
 
 ## <font color='blue'>Agenda</font>
 
+The lecture runs as four topics. Each topic ends with a quiz.
+
 | Topic | What we do | Learning objectives covered | Minutes |
 |:-:|:--|:--|:-:|
 | 1 | Name the grain | Describe the grain of a dataset, stating what a single row represents<br>Compute the missingness rate for every column and rank columns by it | 28 |
@@ -13,27 +15,37 @@
 | — | Closing: Outcome & Summary | | 10 |
 | | **Total** | | **120** |
 
-> <font color="red">**🎯 Instructor Note**</font> Pace: Topic 1 states grain aloud; Topic 4 asks learners to name skew before you reveal the tail.
+> <font color="red">**🎯 Instructor Note**</font> Pace: Topic 1 states grain aloud; Topic 4 asks learners to name skew before you reveal mean versus median.
+> Treat **today** in chat as **22 March 2026**. Upload `data/seller_a_parcel_scans.csv` to **Google Colab**.
 
 ---
 
 ## <font color='blue'>Scenario</font>
 
-| Layer | Seller A **SHOP-A** quick-commerce dispatch board |
-|:--|:--|
-| Grain | One row = one warehouse scan of a parcel |
-| File | **`data/seller_a_parcel_scans.csv`** (**122** rows with two duplicate scans) |
-| Setting | **Dunzo-style** evening rush (framing only) |
+**Evening rush** at a **Dunzo-style** quick-commerce hub for Seller A **SHOP-A**: every parcel scan hits the dispatch board.
 
-> <font color="red">**🎯 Instructor Note**</font> Dunzo is only the setting. **Google Colab**; upload `data/`. Treat **today** as **22 March 2026**.
+| Who | What they hold |
+|:--|:--|
+| **Meera** (dispatch analyst) | The scan export for tonight's review |
+| **Operations lead** | A question about which zone looks slowest |
+| **You** | One notebook that must not double-count rows |
+
+**Counts on the export**
+
+- **122** rows in **`data/seller_a_parcel_scans.csv`** before cleaning; **120** unique scans after deduplication
+- **One row = one warehouse scan event** for a parcel (`scan_id`, `zone`, `pack_minutes`, optional `note`)
+- **3** missing `pack_minutes` values and **3** missing `note` values planned in the file
+- **2** exact duplicate rows copied from an earlier paste
+
+> <font color="red">**🎯 Instructor Note**</font> Dunzo is only the setting; the scan file is invented for teaching.
 
 ---
 
 ## <font color='blue'>Problem Statement</font>
 
-Meera summed pack minutes across the scan file and included blank notes twice. Two scan rows were copy-pasted, so north zone looked busiest. Leadership asked for a histogram of pack minutes, but she plotted notes instead of numbers.
+Meera summed `pack_minutes` across the scan file and treated blank cells as zero, so south zone looked faster than it was. She copy-pasted two scan rows twice, so north zone looked busiest. Leadership asked for a histogram of pack minutes, but she plotted the text `note` column instead of the numeric minutes.
 
-> <font color='purple'>**What does each row mean, which columns are missing, how do we fill and dedupe, and what shape do pack minutes show?**</font>
+> <font color='purple'>**What does each row mean, which columns are missing, how should we fill and dedupe pack minutes, and what shape does the cleaned distribution show?**</font>
 
 > <font color="red">**🎯 Instructor Note**</font> Poll: "For a right-skewed pack-minute list, is the mean usually above or below the median? Options: **above**, **below**, **equal**." Give learners 30 seconds to respond in chat. Reveal the answer in the Closing.
 
@@ -41,14 +53,14 @@ Meera summed pack minutes across the scan file and included blank notes twice. T
 
 ## <font color='blue'>What We Will Use</font>
 
-**Google Colab**, **pandas**, **seaborn** for the histogram. You already loaded and cleaned **`seller_a_listings.csv`** in **Pandas: Loading and Cleaning Data**; this file is the next **SHOP-A** scan log after your charts session.
+Runs in **Google Colab** with **pandas** and **seaborn** for the histogram. You charted **SHOP-A** listing lines in **Charts and AI Data Cleaning Prompts**; today you open the parcel scan log that feeds those weekly views and ask what one row means before any sum.
 
 | Topic | Tools | In one line |
 |:-:|:--|:--|
-| 1 | `read_csv`, `isna().mean()` | Grain and missing rates |
-| 2 | `fillna`, `median` | Impute pack minutes |
-| 3 | `duplicated`, `drop_duplicates` | Remove copied scans |
-| 4 | `sns.histplot`, `bins=` | See shape of pack minutes |
+| 1 | `read_csv`, `isna().mean()` | State grain and rank missing rates |
+| 2 | `median`, `fillna` | Impute numeric pack minutes |
+| 3 | `duplicated`, `drop_duplicates` | Remove copied scan rows |
+| 4 | `histplot`, `bins=` | See shape and skew of pack minutes |
 
 ---
 
@@ -71,9 +83,15 @@ flowchart LR
 
 ## <font color='blue'>Topic 1: Name the Grain</font> `28 min`
 
-> <font color='purple'>**After charts, why state what one row means before any mean?**</font>
+> <font color='purple'>**After charts, why state what one row means before you call `.mean()`?**</font>
 
 ### <font color='green'>Example: grain sentence and missing rank</font>
+
+> <font color='purple'>**How many rows are in the file, and which column has the highest missingness rate?**</font>
+
+**Predict before running: What will happen?**
+
+> <font color="red">**🎯 Instructor Note**</font> Expect **122** rows and `note` at rate **0.025**.
 
 ```python
 import pandas as pd
@@ -92,27 +110,47 @@ note 0.025
 
 #### <font color='#c2410c'>Code Explanation</font>
 
-- Line 2 loads the scan file into a DataFrame.
-- Line 3 states the grain in plain words plus row count.
-- Lines 4–5 rank columns by missing share.
+- Line 2 loads the scan export for **SHOP-A**.
+- Line 3 states the grain in plain words and prints row count.
+- Lines 4–5 compute each column's missing share and sort descending.
+
+> <font color='green'>**Result**</font> The grain is one scan per row; optional notes are missing on **2.5%** of rows, more than any other column.
+
+<p align="center"><img src="images/03_missing_rate_by_column.png" alt="Bar chart of missingness rate per column in parcel scans" width="900"></p>
+
+### <font color='green'>Extending it: missing pack minutes</font>
+
+> <font color='purple'>**How many pack-minute cells are blank?**</font>
+
+```python
+print(int(df["pack_minutes"].isna().sum()), round(float(df["pack_minutes"].isna().mean()), 3))
+```
+
+**Output**
+
+```
+3 0.025
+```
+
+> <font color='green'>**Result**</font> Three blank pack-minute cells must be filled or dropped before zone averages.
 
 ### <font color='purple'>Quiz 1</font>
 
-**Question:** What does `isna().mean()` return per column?
+**Question:** What does `isna().mean()` return for each column?
 
 **Options:**
-- A) Missingness rate
-- B) Row index
-- C) Column dtype
-- D) Unique count
+- A) The missingness rate per column
+- B) The row index of the file
+- C) The column dtype only
+- D) The count of unique zones
 
 **Correct Answer:** A
 
 **Explanation:**
-- **A)** Correct: fraction of rows missing in that column.
-- **B)** Wrong: that is not an index call.
+- **A)** Correct: fraction of rows where the column is missing.
+- **B)** Wrong: indexes are not produced by `mean`.
 - **C)** Wrong: dtypes use `dtypes`.
-- **D)** Wrong: use `nunique`.
+- **D)** Wrong: use `nunique` on `zone` for that.
 
 ---
 
@@ -121,6 +159,12 @@ note 0.025
 > <font color='purple'>**Three blank pack-minute cells — median or zero?**</font>
 
 ### <font color='green'>Example: median fill</font>
+
+> <font color='purple'>**What median replaces the blanks, and how many nulls remain?**</font>
+
+**Predict before running: What will happen?**
+
+> <font color="red">**🎯 Instructor Note**</font> Expect median **28** and **0** nulls after fill.
 
 ```python
 med = df["pack_minutes"].median()
@@ -134,31 +178,62 @@ print(int(med), df["pack_minutes"].isna().sum())
 28 0
 ```
 
+#### <font color='#c2410c'>Code Explanation</font>
+
+- Line 1 computes the median pack time on non-null rows.
+- Line 2 writes that value into every blank `pack_minutes` cell.
+
+> <font color='green'>**Result**</font> Dispatch averages can sum pack minutes without treating blanks as zero.
+
+### <font color='green'>Extending it: mean versus median after fill</font>
+
+> <font color='purple'>**After fill, is the mean already above the median?**</font>
+
+```python
+print(round(df["pack_minutes"].mean(), 1), round(df["pack_minutes"].median(), 1))
+```
+
+**Output**
+
+```
+28.8 28.0
+```
+
+> <font color='green'>**Result**</font> Mean **28.8** sits above median **28.0**, hinting at right skew once duplicates are gone.
+
+<p align="center"><img src="images/04_mean_vs_median_pack.png" alt="Bar chart comparing mean and median pack minutes after median fill" width="900"></p>
+
 ### <font color='purple'>Quiz 2</font>
 
 **Question:** Why median fill for skewed pack minutes?
 
 **Options:**
-- A) It resists a few very large values
+- A) It resists a few very large values better than the mean
 - B) It always equals the mode
-- C) It deletes outliers
-- D) It sorts the DataFrame
+- C) It deletes outliers automatically
+- D) It sorts the entire DataFrame by zone
 
-**Correct Answer:** B
+**Correct Answer:** A
 
 **Explanation:**
-- **A)** Wrong: large values affect mean more than median, not equally.
-- **B)** Correct: median is steadier than mean when a tail exists.
-- **C)** Wrong: outliers remain unless clipped.
-- **D)** Wrong: sorting is separate.
+- **A)** Correct: median stays stable when a long tail exists.
+- **B)** Wrong: mode is the most frequent value, not always the median.
+- **C)** Wrong: outliers remain unless you clip or filter.
+- **D)** Wrong: sorting is a separate step.
 
 ---
 
 ## <font color='blue'>Topic 3: Drop Duplicate Scans</font> `30 min`
 
-> <font color='purple'>**How many identical rows hide in 122 scans?**</font>
+> <font color='purple'>**How many identical rows hide inside 122 scans?**</font>
 
 ### <font color='green'>Example: drop duplicates</font>
+
+> <font color='purple'>**How many rows drop, and what is the cleaned row count?**</font>
+
+**Predict before running: What will happen?**
+
+> <font color="red">**🎯 Instructor Note**</font> Expect **2** rows removed and **120** rows left.
 
 ```python
 before = len(df)
@@ -172,17 +247,41 @@ print(before - len(df), len(df))
 2 120
 ```
 
+#### <font color='#c2410c'>Code Explanation</font>
+
+- Line 1 stores the row count before deduplication.
+- Line 2 keeps the first copy of each identical row across all columns.
+
+> <font color='green'>**Result**</font> North zone traffic no longer inherits two pasted duplicate scans.
+
 <p align="center"><img src="images/01_row_count_before_after.png" alt="Bar chart of row counts before and after dropping duplicate parcel scans" width="900"></p>
+
+### <font color='green'>Extending it: confirm duplicate count first</font>
+
+> <font color='purple'>**How many duplicated rows were in the raw export?**</font>
+
+```python
+raw = pd.read_csv("data/seller_a_parcel_scans.csv")
+print(int(raw.duplicated().sum()))
+```
+
+**Output**
+
+```
+2
+```
+
+> <font color='green'>**Result**</font> Two copied rows matched an earlier scan line exactly.
 
 ### <font color='purple'>Quiz 3</font>
 
 **Question:** What does `drop_duplicates()` keep by default?
 
 **Options:**
-- A) First copy of each unique row
-- B) Last copy only
-- C) Rows with nulls
-- D) Highest pack minutes
+- A) The first copy of each unique row
+- B) The last copy only
+- C) Only rows that still have nulls
+- D) The row with the highest pack minutes
 
 **Correct Answer:** A
 
@@ -190,15 +289,21 @@ print(before - len(df), len(df))
 - **A)** Correct: default `keep='first'`.
 - **B)** Wrong: that needs `keep='last'`.
 - **C)** Wrong: null handling is separate.
-- **D)** Wrong: not a sort rule.
+- **D)** Wrong: not a sort or max rule.
 
 ---
 
 ## <font color='blue'>Topic 4: Histogram Pack Times</font> `22 min`
 
-> <font color='purple'>**One hump or two in pack minutes?**</font>
+> <font color='purple'>**One hump or two — and does the tail pull the mean up?**</font>
 
-### <font color='green'>Example: histplot with bins</font>
+### <font color='green'>Example: skew check without plotting twice</font>
+
+> <font color='purple'>**Are mean and median ordered for right skew, and is skew positive?**</font>
+
+**Predict before running: What will happen?**
+
+> <font color="red">**🎯 Instructor Note**</font> Expect mean **28.8**, median **28.0**, and `True` for positive skew.
 
 ```python
 import seaborn as sns
@@ -209,15 +314,40 @@ print(df["pack_minutes"].skew() > 0)
 **Output**
 
 ```
-29.2 28.5
+28.8 28.0
 True
 ```
 
+#### <font color='#c2410c'>Code Explanation</font>
+
+- Compares mean and median on the deduplicated, filled column.
+- Positive skew flag matches a right tail on the histogram.
+
+> <font color='green'>**Result**</font> Most scans cluster near typical minutes with a few slow packs stretching the tail.
+
 <p align="center"><img src="images/02_pack_minutes_histogram.png" alt="Histogram of pack minutes with right skew after cleaning" width="900"></p>
+
+### <font color='green'>Extending it: choose a bin count</font>
+
+> <font color='purple'>**Does a twelve-bin histogram still show more than one hundred rows?**</font>
+
+```python
+import numpy as np
+counts, edges = np.histogram(df["pack_minutes"], bins=12)
+print(int(counts.sum()), len(edges) - 1)
+```
+
+**Output**
+
+```
+120 12
+```
+
+> <font color='green'>**Result**</font> Twelve bins cover all **120** cleaned scans; bin width trades detail against noise.
 
 ### <font color='purple'>Quiz 4</font>
 
-**Question:** If mean > median, skew is usually?
+**Question:** If mean is greater than median on a unimodal numeric column, skew is usually?
 
 **Options:**
 - A) Right-skewed
@@ -225,33 +355,45 @@ True
 - C) Perfectly symmetric
 - D) Bimodal always
 
-**Correct Answer:** C
+**Correct Answer:** A
 
 **Explanation:**
-- **A)** Wrong: left skew would pull mean below median.
-- **B)** Wrong: that pattern fits left skew.
-- **C)** Correct: a high tail pulls the mean above the median.
-- **D)** Wrong: bimodal needs two humps, not guaranteed.
+- **A)** Correct: a high tail pulls the mean above the median.
+- **B)** Wrong: left skew pulls the mean below the median.
+- **C)** Wrong: symmetry would keep mean and median close.
+- **D)** Wrong: bimodal needs two humps, not guaranteed by mean > median.
 
 ---
 
 ## <font color='blue'>Closing: Outcome & Summary</font> `10 min`
 
-> <font color='green'>**Therefore,**</font> name the grain, rank missing columns, median-fill pack minutes, drop duplicate scans, then read the histogram tail.
+> <font color='purple'>**Can Meera post zone averages without double-counting scans?**</font>
 
-> <font color="red">**🎯 Instructor Note**</font> Poll answer: **above** (mean above median for right skew).
+Yes. One row is one scan, missing columns are ranked, pack minutes are median-filled, duplicates drop to **120** rows, and the histogram shows right skew with mean above median.
+
+> <font color="red">**🎯 Instructor Note**</font> Poll answer: **above** — right skew lifts the mean above the median.
+
+### <font color='green'>Outcome</font>
+
+| | Meera's first board | After grain, fill, dedupe, histogram |
+|:--|:-:|:-:|
+| Zone totals | Double-counted north | **120** unique scans |
+| Pack-minute centre | Blanks as zero | Median **28** fill |
+| Shape story | Notes column plotted | Right-skewed minutes |
+
+> <font color='green'>**Therefore,**</font> Seller A should state the scan grain, rank missingness, median-fill pack minutes, drop **2** duplicate rows, and read the histogram tail before comparing zones on the Dunzo-style board.
 
 ### <font color='green'>Summary</font>
 
 | Learning objective | Takeaway |
 |:--|:--|
-| Describe the grain of a dataset, stating what a single row represents | One scan row per parcel event |
-| Compute the missingness rate for every column and rank columns by it | `isna().mean()` sorted |
-| Impute missing numeric values using the column mean or median | `fillna(median)` on pack minutes |
-| Remove exact duplicate rows from a dataset | `drop_duplicates` back to 120 rows |
-| Build a histogram of a continuous variable, choosing a bin width | `histplot` with chosen `bins` |
-| Interpret a histogram to describe a variable's distribution shape and modality | Right skew: mean above median |
-| **Practical value** | Dispatch boards stop double-counting zones |
+| Describe the grain of a dataset, stating what a single row represents | One row is one warehouse scan in **122** raw rows. |
+| Compute the missingness rate for every column and rank columns by it | `isna().mean()` sorted; `note` and `pack_minutes` at **2.5%** missing. |
+| Impute missing numeric values using the column mean or median | `fillna(median)` uses **28** for three pack-minute blanks. |
+| Remove exact duplicate rows from a dataset | `drop_duplicates` removes **2** rows to reach **120**. |
+| Build a histogram of a continuous variable, choosing a bin width | Twelve bins span cleaned pack minutes. |
+| Interpret a histogram to describe a variable's distribution shape and modality | Right skew: mean **28.8** above median **28.0**. |
+| **Practical value** | Dispatch boards stop double-counting zones before the evening rush slides go out. |
 
 ---
 

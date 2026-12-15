@@ -6,9 +6,9 @@
 %%{init: {'flowchart': {'nodeSpacing': 45, 'rankSpacing': 55, 'padding': 20}}}%%
 flowchart TB
   CUR["<b>Current Session</b><br/>First Look: Nulls, Duplicates, Histograms"]
-  Q["<b>The Big Question</b><br/><i>What should you check before trusting a column mean?</i>"]
-  CV["<b>Course use case</b><br/>Profile 120 scan rows: blanks, duplicates, histogram"]
-  RL["<b>Real-world example</b><br/>You count blank seats on a bus list before assigning rooms"]
+  Q["<b>The Big Question</b><br/><i>What does one scan row mean before you sum pack minutes for a zone?</i>"]
+  CV["<b>Course use case</b><br/>Clean Seller A SHOP-A parcel scans for the evening dispatch board"]
+  RL["<b>Real-world example</b><br/>A sports app ignores duplicate GPS rows and shows the wrong kilometre total"]
 
   CUR ==> Q
   Q ==>|&nbsp;Used in the course&nbsp;| CV
@@ -29,16 +29,18 @@ flowchart TB
 
 ### <span style="color:#2F7DDE">What You'll Learn</span>
 
-Have you ever stared at a messy table and wondered what to fix first?
+Have you ever averaged a column without knowing whether one row meant one parcel or one week?
 
 By the end of this session, you will be able to:
 
-- <span style="color:#D9660B">**State**</span> What one row represents.
-- <span style="color:#D9660B">**Rank**</span> Columns by missing share.
-- <span style="color:#D9660B">**Fill**</span> Numeric blanks with median.
-- <span style="color:#D9660B">**Drop**</span> Exact duplicate rows.
+- <span style="color:#D9660B">**State**</span> the grain: one row is one warehouse scan on the **Dunzo-style** board for **SHOP-A**.
+- <span style="color:#D9660B">**Rank**</span> columns by missingness rate with `isna().mean()` on **122** raw rows.
+- <span style="color:#D9660B">**Fill**</span> three blank `pack_minutes` cells with the column median **28**.
+- <span style="color:#D9660B">**Drop**</span> **2** exact duplicate scans so **120** unique rows remain.
+- <span style="color:#D9660B">**Build**</span> a histogram of pack minutes with a chosen bin count.
+- <span style="color:#D9660B">**Describe**</span> right skew when mean **28.8** sits above median **28.0**.
 
-> <span style="color:#2F7DDE">**Topics you will meet:**</span> Dataset grain; Handling nulls: how many are missing; Filling numeric nulls; Duplicate rows; Histogram; Reading a histogram.
+> <span style="color:#2F7DDE">**Topics you will meet:**</span> Grain; Missingness rate; Median fill; Drop duplicates; Histogram bins; Skew from mean versus median.
 >
 > Join the session to learn each of these in detail.
 
@@ -46,23 +48,29 @@ By the end of this session, you will be able to:
 
 ### <span style="color:#2F7DDE">Why You Are Learning This Topic</span>
 
-Seller A ships many small parcels each week. One missing note or duplicate row can change a zone summary.
+Dispatch analyst **Meera** summed pack minutes while blank cells were treated as zero. Two copied rows made north zone look busiest on the **122**-row export.
 
-This session gives you a checklist before any chart or model.
+You charted listing lines last session. Today you open the parcel scan log those charts depend on and ask what one row means before any aggregate.
 
-> <span style="color:#2F7DDE">**Think about it:**</span> Would you trust a average computed on duplicate rows?
+> <span style="color:#2F7DDE">**Think about it:**</span> Would you trust a zone average computed on duplicate scans?
 
 ---
 
-### <span style="color:#2F7DDE">Seller A desk puzzle</span>
+### <span style="color:#2F7DDE">Meera's scan board puzzle</span>
 
 | Step | You want |
 |:--|:--|
-| 1 | Know what one row means |
-| 2 | See which columns have blanks |
-| 3 | Send a clean table forward |
+| 1 | Say out loud: one row = one scan event |
+| 2 | See that `note` and `pack_minutes` each miss **2.5%** of cells |
+| 3 | End with **120** rows, zero blank pack minutes, and a histogram you can describe |
 
 <span style="color:#D9660B">**Wonder about this:**</span>
 
-- How many rows disappear when duplicates leave?
-- Which fill value keeps typical pack times honest?
+- Why is median fill safer than zero fill when a few very slow packs sit in the tail?
+- How many rows vanish when `drop_duplicates()` runs with default settings?
+
+---
+
+### <span style="color:#2F7DDE">Before You Join</span>
+
+Upload `data/seller_a_parcel_scans.csv` to Colab and read `scan_id`, `zone`, and `pack_minutes` aloud once before class.
