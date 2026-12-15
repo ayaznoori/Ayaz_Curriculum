@@ -44,7 +44,7 @@ Priya imported Friday's export and filtered `price_rupees >= 500` while prices w
 
 ## <font color='blue'>What We Will Use</font>
 
-Runs in **Google Colab** with **pandas** and uploaded `data/seller_a_listings.csv`. Last session you summed Seller A daily units with NumPy in **NumPy Arrays and Vectorisation**; today the same **SHOP-A** catalogue sits in a table you can load and clean before grouping or merging.
+Runs in **Google Colab** with **pandas** and uploaded `data/seller_a_listings.csv`. The **SHOP-A** catalogue is a table of named columns you load and clean so every listing has a title and a price.
 
 | Topic | Tools | In one line |
 |:-:|:--|:--|
@@ -74,9 +74,9 @@ flowchart LR
 
 ## <font color='blue'>Topic 1: Load SHOP-A Listings</font> `26 min`
 
-> <font color='purple'>**After NumPy vectors on daily units, why load a catalogue with pandas instead of a bare Python list?**</font>
+> <font color='purple'>**Why load the catalogue with pandas instead of a bare Python list?**</font>
 
-Last session you wrapped unit counts in `np.array` and ran math without hand loops. A product file has named columns and **120** rows, so pandas keeps column labels attached while you clean.
+A product file has named columns and **120** rows. A bare Python list would drop those names. Pandas keeps each column label attached while Priya cleans titles and prices.
 
 ### <font color='green'>Example: read_csv with index</font>
 

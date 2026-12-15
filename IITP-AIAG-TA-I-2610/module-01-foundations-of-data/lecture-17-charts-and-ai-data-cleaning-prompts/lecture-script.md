@@ -47,7 +47,7 @@ Intern **Riya** pasted a screenshot of the listing export into her slides. She t
 
 ## <font color='blue'>What We Will Use</font>
 
-Runs in **Google Colab** with **pandas**, **Matplotlib**, **Seaborn**, and a chat tool (**ChatGPT**, **Claude**, or **Gemini**) for the written cleaning plan. Last session you grouped and merged **`seller_a_orders_small.csv`** with **`seller_a_products_small.csv`** in **Pandas: Grouping and Merging**; today you draw the same **SHOP-A** story before you ask AI how to clean blanks.
+Runs in **Google Colab** with **pandas**, **Matplotlib**, **Seaborn**, and a chat tool (**ChatGPT**, **Claude**, or **Gemini**) for the written cleaning plan. Draw the **SHOP-A** listing story, then ask AI how to clean blanks and check the plan yourself.
 
 | Topic | Tools | In one line |
 |:-:|:--|:--|
@@ -77,7 +77,7 @@ flowchart LR
 
 ## <font color='blue'>Topic 1: Bar Chart by Category</font> `26 min`
 
-> <font color='purple'>**You already summed `quantity` by city in groupby. Why start charts with one bar per category?**</font>
+> <font color='purple'>**Why start the charts with one bar per category?**</font>
 
 Riya's manager asks which product type moved the most units, not which city ordered most. A **bar chart** compares one total per **category**, so jeans, kurta, and top sit side by side with bar height showing units sold.
 

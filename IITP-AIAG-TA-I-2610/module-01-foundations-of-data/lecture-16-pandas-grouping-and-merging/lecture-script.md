@@ -50,7 +50,7 @@ Anika emailed a city leaderboard built from a pivot table that summed the entire
 
 ## <font color='blue'>What We Will Use</font>
 
-Runs in **Google Colab** with **pandas** `groupby`, `merge`, and `pivot_table`. You cleaned `seller_a_listings.csv` in **Pandas: Loading and Cleaning Data**; today you total **SHOP-A** orders by city and attach product categories without Excel paste errors.
+Runs in **Google Colab** with **pandas** `groupby`, `merge`, and `pivot_table`. Total **SHOP-A** orders by city and attach product categories without Excel paste errors.
 
 | Topic | Tools | In one line |
 |:-:|:--|:--|
@@ -82,7 +82,7 @@ flowchart LR
 
 > <font color='purple'>**What does groupby split before it sums `quantity` for each city?**</font>
 
-In SQL you already grouped rows with `GROUP BY` when you built order summaries. Pandas uses the same idea: split rows by a key, apply an aggregation, combine to one row per key.
+Anika needs one total per city, not one row per order. **groupby** splits the order lines by city, adds **quantity** inside each city, and combines the results to one row per city.
 
 ### <font color='green'>Example: units per city</font>
 

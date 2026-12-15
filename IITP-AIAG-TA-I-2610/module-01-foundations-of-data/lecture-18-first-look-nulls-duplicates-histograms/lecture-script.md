@@ -53,7 +53,7 @@ Meera summed `pack_minutes` across the scan file and treated blank cells as zero
 
 ## <font color='blue'>What We Will Use</font>
 
-Runs in **Google Colab** with **pandas** and **seaborn** for the histogram. You charted **SHOP-A** listing lines in **Charts and AI Data Cleaning Prompts**; today you open the parcel scan log that feeds those weekly views and ask what one row means before any sum.
+Runs in **Google Colab** with **pandas** and **seaborn** for the histogram. Open the parcel scan log and state what one row means before any sum.
 
 | Topic | Tools | In one line |
 |:-:|:--|:--|
@@ -83,7 +83,7 @@ flowchart LR
 
 ## <font color='blue'>Topic 1: Name the Grain</font> `28 min`
 
-> <font color='purple'>**After charts, why state what one row means before you call `.mean()`?**</font>
+> <font color='purple'>**Why state what one row means before you call `.mean()`?**</font>
 
 Dispatch averages go wrong when analysts mix scans, parcels, and days in one mental pile. Saying **one row is one scan** fixes the grain, and **isna().mean()** ranks which columns are blank most often before any fill or drop.
 

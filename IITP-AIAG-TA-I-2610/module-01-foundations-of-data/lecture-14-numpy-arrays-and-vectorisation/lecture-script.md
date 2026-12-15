@@ -49,7 +49,7 @@ Meera kept five daily unit counts in a Python list. She wrote a loop to add a fi
 
 ## <font color='blue'>What We Will Use</font>
 
-Runs in **Google Colab** with **NumPy** and uploaded `data/shop_a_daily_units.csv`. Last session you closed SQL CASE and NULL work; today you move the same careful "predict before run" habit to numeric arrays in Python.
+Runs in **Google Colab** with **NumPy** and uploaded `data/shop_a_daily_units.csv`. Predict the shape before each cell so the festival bonus lands on every day.
 
 | Topic | Tools | In one line |
 |:-:|:--|:--|
@@ -79,9 +79,9 @@ flowchart LR
 
 ## <font color='blue'>Topic 1: Import NumPy and Build Arrays</font> `30 min`
 
-> <font color='purple'>**You already store counts in lists from Lists and String Handling. Why import NumPy before a promo week?**</font>
+> <font color='purple'>**Why import NumPy before a promo week when the five daily counts sit in a Python list?**</font>
 
-Last session you stored counts in Python lists and stepped through them with loops. NumPy turns those same numbers into an **array**: one typed block where `.shape` tells Meera how many days sit in the row before she adds a festival bonus. Importing once in Colab loads that toolkit for every cell in the promo notebook.
+Meera's five daily counts sit in a Python list, and a hand loop is easy to mistype on the last day. NumPy turns those numbers into an **array**: one typed block where `.shape` tells her how many days sit in the row before she adds a festival bonus. Importing once in Colab loads that toolkit for every cell in the promo notebook.
 
 ### <font color='green'>Example: alias and first array</font>
 

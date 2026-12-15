@@ -46,7 +46,7 @@ Intern **Ananya** trained a lateness model using `parcel_id` as a feature and re
 
 ## <font color='blue'>What We Will Use</font>
 
-Runs in **Google Colab** with **pandas** and **seaborn** plots. You ranked nulls, filled pack minutes, and histogrammed scans in **First Look: Nulls, Duplicates, Histograms**; today the same parcel story adds a target column, boxplot outliers, correlations, and zone comparisons.
+Runs in **Google Colab** with **pandas** and **seaborn** plots. The parcel table has a target column, boxplot outliers, correlations, and zone comparisons.
 
 | Topic | Tools | In one line |
 |:-:|:--|:--|
