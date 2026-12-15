@@ -13,11 +13,16 @@ def chat(model, messages, temperature=0.2, response_schema=None):
         payload = {"intent": "billing" if "refund" in low else "travel", "confidence": 0.9}
         return {"text": json.dumps(payload)}
     if "step by step" in low:
-        return {"text": "Step 1: read. Step 2: sum. Answer: 1840"}
+        return {"text": "First read dates. Then sum fares. Answer: 1840"}
     if "json only" in low or "return json" in low:
         return {"text": '{"city":"delhi","fare_rupees":499}'}
     if "action:" in low:
         return {"text": "ACTION lookup_pnr ARGS AB12CD"}
+    if "thought" in low and "action" in low:
+        return {"text": "THOUGHT need ledger\nACTION ledger_split ARGS 900"}
+    if "ledger" in low:
+        return {"text": "OBSERVATION splits three rows totalling 900"}
+
     return {"text": "Short desk answer."}
 
 def embed(text: str) -> list[float]:

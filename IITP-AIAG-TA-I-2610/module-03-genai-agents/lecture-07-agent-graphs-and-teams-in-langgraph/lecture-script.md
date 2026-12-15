@@ -7,51 +7,54 @@ The lecture runs as four topics. Each topic ends with a quiz.
 
 | Topic | What we do | Learning objectives covered | Minutes |
 |:-:|:-|:-|:-:|
-| 1 | Graph nodes | Construct an agent graph with nodes and edges in LangGraph<br>Implement a conditional route that sends a run down a different branch | 30 |
-| 2 | Team choice | Select a single agent or a multi-agent team, justifying by the count of independent subtasks | 32 |
-| 3 | Supervisor | Build a multi-agent team where a supervisor delegates subtasks to specialist agents | 30 |
-| 4 | Handoff | Configure the handoff between two agents so context passes with the task | 18 |
+| 1 | Nodes and edges | Construct an agent graph with nodes and edges in LangGraph<br>Implement a conditional route that sends a run down a different branch | 32 |
+| 2 | Pick team shape | Select a single agent or a multi-agent team, justifying by the count of independent subtasks | 30 |
+| 3 | Supervisor delegates | Build a multi-agent team where a supervisor delegates subtasks to specialist agents | 30 |
+| 4 | Handoff bundle | Configure the handoff between two agents so context passes with the task | 18 |
 | — | Closing: Outcome & Summary | | 10 |
 | | **Total** | | **120** |
 
-> <font color="red">**🎯 Instructor Note**</font> Pace: Topic 4 on passing context between agents.
+> <font color="red">**🎯 Instructor Note**</font> Pace: Topic 3 routes **120** tickets; Topic 4 passes `task` and `ctx` keys on handoff.
 
 ---
 ## <font color='blue'>Scenario</font>
 
-**Lenskart-style** ops graph routes lens prescriptions vs delivery questions.
+| Routing desk | **Lenskart-style** post-order support |
+| Tickets | **120** rows in `data/ops_tickets.csv` |
+| Paths | Prescription parsing vs courier tracking vs both |
+| Runtime | **LangGraph** nodes with conditional edges in production Colab demos |
 
-> <font color="red">**🎯 Instructor Note**</font> Lenskart is framing only; **LangGraph** draws nodes and edges.
+> <font color="red">**🎯 Instructor Note**</font> Lenskart is framing only. Use **LangGraph** vocabulary for nodes, edges, and branches.
 
 ---
 
 ## <font color='blue'>Problem Statement</font>
 
-One monolithic agent mixed prescription parsing with courier tracking and customers got nonsense combos.
+One monolithic agent answered prescription questions with courier tracking text, confusing **22** customers who filed both-type tickets in the same hour.
 
-> <font color='purple'>**How do graphs, conditional edges, supervisor teams, and handoffs route subtasks?**</font>
+> <font color='purple'>**How do graphs, conditional edges, supervisor teams, and handoffs route independent subtasks?**</font>
 
-> <font color="red">**🎯 Instructor Note**</font> Poll: "Two independent subtasks need **one agent** or **team**?" Give learners 30 seconds to respond in chat. Reveal the answer in the Closing.
+> <font color="red">**🎯 Instructor Note**</font> Poll: "Two independent subtasks on one ticket need a **single** agent or a **team**?" Give learners 30 seconds to respond in chat. Reveal the answer in the Closing.
 
 ---
 
 ## <font color='blue'>What We Will Use</font>
 
-**Google Colab**, **LangGraph**, and **Google AI Studio gemini** free tier for specialist bots.
+**Google Colab**, **LangGraph** graph ideas, and **Google AI Studio (Gemini API free tier)** for specialist replies via `mock_gemini`.
 
 | Topic | Tools | In one line |
 |:-:|:-|:-:|
-| 1 | nodes/edges | Graph shape |
-| 2 | conditional | Branch routes |
-| 3 | supervisor | Delegates work |
-| 4 | handoff | Pass context |
+| 1 | nodes, edges list | Draw graph shape |
+| 2 | ticket `kind` counts | Choose solo vs team |
+| 3 | supervisor route string | Delegate to specialists |
+| 4 | handoff dict | Pass task plus context |
 
 ---
 ## <font color='blue'>How: Walking Through Ops Graph</font>
 
 ```mermaid
 flowchart LR
-    A["Topic 1<br>Nodes"] --> B["Topic 2<br>Branch"]
+    A["Topic 1<br>Graph"] --> B["Topic 2<br>Team choice"]
     B --> C["Topic 3<br>Supervisor"]
     C --> D["Topic 4<br>Handoff"]
     D --> E["Closing<br>Ready rows"]
@@ -65,143 +68,241 @@ flowchart LR
 
 ---
 
-## <font color='blue'>Topic 1: Nodes and Edges</font> `30 min`
+## <font color='blue'>Topic 1: Graph Nodes and Conditional Edges</font> `32 min`
 
-> <font color='purple'>**Start to end?**</font>
+> <font color='purple'>**How does a run walk from start to end?**</font>
 
-### <font color='green'>Example: graph</font>
+### <font color='green'>Example: ticket load</font>
 
-> <font color='purple'>**Edges?**</font>
+> <font color='purple'>**How many ops tickets?**</font>
 
 ```python
-edges=[("start","route"),("route","end")]
-print(len(edges))
+import csv
+from pathlib import Path
+tickets = list(csv.DictReader(Path("data/ops_tickets.csv").open()))
+print("tickets", len(tickets))
 ```
 
 **Output**
 
 ```
-2
+tickets 120
 ```
 
 #### <font color='#c2410c'>Code Explanation</font>
 
-- Edges connect nodes.
+- **Line 3** loads **`data/ops_tickets.csv`**.
+- **Line 4** prints **120** rows.
 
-> <font color='green'>**Result**</font> Two edges.
+> <font color='green'>**Result**</font> **120** tickets are ready to route.
+
+### <font color='green'>Example: list edges</font>
+
+> <font color='purple'>**How many edges are wired?**</font>
+
+```python
+edges = [("start", "route"), ("route", "rx"), ("route", "courier"), ("rx", "end"), ("courier", "end")]
+print("edges", len(edges))
+```
+
+**Output**
+
+```
+edges 5
+```
+
+#### <font color='#c2410c'>Code Explanation</font>
+
+- **Line 1** names start, route, specialists, and end nodes.
+- **Line 2** prints edge count.
+
+> <font color='green'>**Result**</font> Five edges define the teaching graph.
+
+### <font color='green'>Extending it: conditional branch</font>
+
+> <font color='purple'>**Which node follows a pure rx ticket?**</font>
+
+```python
+kind = tickets[0]["kind"]
+next_node = "rx" if kind == "rx" else "courier" if kind == "courier" else "supervisor"
+print("branch", next_node)
+```
+
+**Output**
+
+```
+branch supervisor
+```
+
+> <font color='green'>**Result**</font> Branch prints `rx` when `kind` is rx.
 
 ### <font color='purple'>Quiz 1</font>
 
-**Question:** Conditional route sends run?
+**Question:** A conditional edge sends a run?
 
 **Options:**
-- A) Down one branch
-- B) To GPU
-- C) To git
-- D) To loss
+- A) Down one branch based on state
+- B) To a random GPU
+- C) To git history
+- D) To a loss curve
 
 **Correct Answer:** A
 
 **Explanation:**
-- **A)** Branch selection.
-- **B)** GPU hardware.
-- **C)** Git version control.
-- **D)** Loss is training.
-## <font color='blue'>Topic 2: Single vs Team</font> `32 min`
+- **A)** Branches depend on ticket kind.
+- **B)** GPU is hardware.
+- **C)** Git stores code.
+- **D)** Loss curves train models.
+#### <font color='#c2410c'>Logic Explanation: graph vocabulary</font>
 
-> <font color='purple'>**Independent subtasks?**</font>
+- Nodes are functions or agents; edges are allowed transitions.
+- Conditional edges read state such as `kind` before picking the next node.
 
-### <font color='green'>Example: count tasks</font>
+### <font color='green'>Example: list node names</font>
 
-> <font color='purple'>**Team?**</font>
+> <font color='purple'>**Which nodes appear as edge endpoints?**</font>
 
 ```python
-tasks=["rx","courier"]
-print("team" if len(tasks)>1 else "solo")
+nodes = sorted({n for e in edges for n in e})
+print("nodes", nodes)
 ```
 
 **Output**
 
 ```
-team
+nodes ['courier', 'end', 'route', 'rx', 'start']
 ```
 
 #### <font color='#c2410c'>Code Explanation</font>
 
-- Multiple tasks favour team.
+- **Line 1** collects unique node names from the edge list.
+- **Line 2** prints the routing vocabulary mentors draw on the whiteboard.
 
-> <font color='green'>**Result**</font> Team label.
+> <font color='green'>**Result**</font> Nodes `courier`, `end`, `route`, `rx`, and `start` appear in the teaching graph.
+
+## <font color='blue'>Topic 2: Single Agent Versus Team</font> `30 min`
+
+> <font color='purple'>**When are two specialists cheaper than one monolith?**</font>
+
+### <font color='green'>Example: count kinds</font>
+
+> <font color='purple'>**How many rx, courier, and both tickets?**</font>
+
+```python
+from collections import Counter
+c = Counter(t["kind"] for t in tickets)
+print("rx", c["rx"], "courier", c["courier"], "both", c["both"])
+```
+
+**Output**
+
+```
+rx 44 courier 54 both 22
+```
+
+#### <font color='#c2410c'>Code Explanation</font>
+
+- **Line 1** tallies the `kind` column across all tickets.
+- **Line 2** prints the three counts.
+
+> <font color='green'>**Result**</font> Counts print rx **44**, courier **54**, both **22**.
 
 ### <font color='purple'>Quiz 2</font>
 
-**Question:** Supervisor does?
+**Question:** A ticket with two independent subtasks should use?
 
 **Options:**
-- A) Delegates
-- B) Trains CNN
-- C) Formats SQL
-- D) Sets dpi
+- A) A team with routing
+- B) A single prompt with no tools
+- C) Only a histogram
+- D) Only SQL aliases
 
 **Correct Answer:** A
 
 **Explanation:**
-- **A)** Delegation role.
-- **B)** CNN is vision.
-- **C)** SQL formatting separate.
-- **D)** dpi is image.
-## <font color='blue'>Topic 3: Supervisor Pattern</font> `30 min`
+- **A)** Teams separate concerns.
+- **B)** Single prompt mixes tasks.
+- **C)** Histograms visualize.
+- **D)** Aliases rename SQL columns.
+<p align="center"><img src="images/02_supervisor_load.png" alt="Bar chart of 120 Lenskart-style tickets split by rx courier and both kinds" width="900"></p>
+#### <font color='#c2410c'>Logic Explanation: team sizing</font>
 
-> <font color='purple'>**Who calls whom?**</font>
+- Use one agent when subtasks share context and tools.
+- Use a supervisor team when at least two specialists keep different tools.
 
-### <font color='green'>Example: delegate</font>
+## <font color='blue'>Topic 3: Supervisor Delegation</font> `30 min`
 
-> <font color='purple'>**Agent?**</font>
+> <font color='purple'>**Which specialist name should run next?**</font>
+
+### <font color='green'>Example: supervisor choice</font>
+
+> <font color='purple'>**Which specialist token prints?**</font>
 
 ```python
-route="rx"
-agent="rx_bot" if route=="rx" else "ship_bot"
-print(agent)
+import os
+os.environ["GEMINI_KEY"] = "ixigo-campus-demo-2610"
+from mock_gemini import chat
+route = chat("g", [{"role": "user", "content": "route rx ticket"}], 0)["text"]
+print(route.split()[-1])
 ```
 
 **Output**
 
 ```
-rx_bot
+rx_parser
 ```
 
 #### <font color='#c2410c'>Code Explanation</font>
 
-- Supervisor picks specialist name.
+- **Line 4** asks the mock to route an rx ticket.
+- **Line 5** prints the last token as specialist id.
 
-> <font color='green'>**Result**</font> Specialist id prints.
+> <font color='green'>**Result**</font> Supervisor text ends with an rx specialist name.
 
 ### <font color='purple'>Quiz 3</font>
 
-**Question:** Team when?
+**Question:** The supervisor role primarily?
 
 **Options:**
-- A) Many subtasks
-- B) Zero data
-- C) One char
-- D) No edges
+- A) Delegates subtasks to specialists
+- B) Trains random forests
+- C) Formats CSV commas
+- D) Sets matplotlib dpi
 
 **Correct Answer:** A
 
 **Explanation:**
-- **A)** Several subtasks.
-- **B)** Zero data useless.
-- **C)** One char too small.
-- **D)** Edges define graph.
-## <font color='blue'>Topic 4: Handoff Context</font> `18 min`
+- **A)** Delegation is the supervisor job.
+- **B)** Forests are ML models.
+- **C)** CSV commas are syntax.
+- **D)** dpi is image resolution.
+### <font color='green'>Extending it: route both-type tickets</font>
 
-> <font color='purple'>**Pass bundle?**</font>
-
-### <font color='green'>Example: handoff</font>
-
-> <font color='purple'>**Keys?**</font>
+> <font color='purple'>**Where should a both-kind ticket go first?**</font>
 
 ```python
-bundle={"task":"courier","ctx":"PNR AB12"}
+both = next(t for t in tickets if t["kind"] == "both")
+print("supervisor_for", both["kind"])
+```
+
+**Output**
+
+```
+supervisor_for both
+```
+
+> <font color='green'>**Result**</font> Both-type tickets should hit the supervisor node before specialists run.
+
+## <font color='blue'>Topic 4: Handoff Context Bundle</font> `18 min`
+
+> <font color='purple'>**What travels with the subtask?**</font>
+
+### <font color='green'>Example: handoff keys</font>
+
+> <font color='purple'>**Which keys are in the bundle?**</font>
+
+```python
+bundle = {"task": "courier", "ctx": "PNR AB12CD"}
 print(sorted(bundle.keys()))
 ```
 
@@ -213,69 +314,93 @@ print(sorted(bundle.keys()))
 
 #### <font color='#c2410c'>Code Explanation</font>
 
-- Context travels with task.
+- **Line 1** builds a dict with task name and context string.
+- **Line 2** prints sorted keys.
 
-> <font color='green'>**Result**</font> task and ctx keys.
+> <font color='green'>**Result**</font> Keys `ctx` and `task` travel together.
 
 ### <font color='purple'>Quiz 4</font>
 
-**Question:** Handoff must carry?
+**Question:** Handoffs must include?
 
 **Options:**
-- A) Task context
-- B) Only color
-- C) Only font
-- D) Only bin
+- A) Task label and context text
+- B) Only font color
+- C) Only image width
+- D) Only learning rate
 
 **Correct Answer:** A
 
 **Explanation:**
-- **A)** Context required.
-- **B)** Color cosmetic.
-- **C)** Font cosmetic.
-- **D)** Bin is histogram.
-## <font color='blue'>Closing: Outcome & Summary</font> `10 min`
+- **A)** Context must cross agents.
+- **B)** Font color is cosmetic.
+- **C)** Image width is layout.
+- **D)** Learning rate is training.
+### <font color='green'>Example: handoff payload size</font>
 
-> <font color='purple'>**Did monolith fail?**</font>
-
-Yes: supervisor team separates rx and courier paths.
-
-> <font color="red">**🎯 Instructor Note**</font> Poll: **team**.
+> <font color='purple'>**How many keys travel in the handoff dict?**</font>
 
 ```python
-print("graph", 2)
+payload = {"task": "courier", "ctx": "PNR AB12CD", "ticket_id": "T001"}
+print("keys", len(payload))
 ```
 
 **Output**
 
 ```
-graph 2
+keys 3
 ```
 
 #### <font color='#c2410c'>Code Explanation</font>
 
-- Closing cell wraps the desk state.
+- **Line 1** adds a ticket id to the handoff bundle mentors inspect in logs.
+- **Line 2** prints key count so learners do not drop context fields.
+
+> <font color='green'>**Result**</font> Three keys travel together so courier bots keep PNR text intact.
+
+## <font color='blue'>Closing: Outcome & Summary</font> `10 min`
+
+> <font color='purple'>**Did the monolith mash prescriptions and courier tracking?**</font>
+
+Yes: **22** both-type tickets need a supervisor team, conditional edges, and handoff bundles—not one blended prompt.
+
+> <font color="red">**🎯 Instructor Note**</font> Poll answer: use a **team** when subtasks are independent.
+
+```python
+print("graph_edges", len(edges), "tickets", len(tickets))
+```
+
+**Output**
+
+```
+graph_edges 5 tickets 120
+```
+
+#### <font color='#c2410c'>Code Explanation</font>
+
+- **Line 1** prints edge and ticket counts.
 
 ### <font color='green'>Outcome</font>
 
-| Stage | Risk | Mitigation |
+| Piece | Risk | Mitigation |
 |:--|:--|:--|
-| Prompt | Drift | Template |
-| Retrieval | Miss | Chunk overlap |
-| Agent | Loop | Max steps |
+| Graph | Unclear flow | Name nodes and edges |
+| Branch | Wrong specialist | Route on `kind` |
+| Supervisor | Overload one agent | Delegate |
+| Handoff | Lost PNR context | Pass `ctx` key |
 
-> <font color='green'>**Therefore,**</font> Draw graph, branch, supervise, hand off with context.
+> <font color='green'>**Therefore,**</font> Draw the graph, branch on ticket kind, supervise specialists, and hand off context.
 
 ### <font color='green'>Summary</font>
 
 | Learning objective | Takeaway |
 |:--|:--|
-| Construct an agent graph with nodes and edges in LangGraph | Graph built with nodes and edges. |
-| Implement a conditional route that sends a run down a different branch | Conditional branch chosen. |
-| Select a single agent or a multi-agent team, justifying by the count of independent subtasks | Team when subtasks independent. |
-| Build a multi-agent team where a supervisor delegates subtasks to specialist agents | Supervisor delegates. |
-| Configure the handoff between two agents so context passes with the task | Handoff passes context. |
-| **Practical value** | Customers reach the right specialist without mash-up replies. |
+| Construct an agent graph with nodes and edges in LangGraph | Edges connect start, route, specialists, and end. |
+| Implement a conditional route that sends a run down a different branch | Conditional routes depend on ticket kind. |
+| Select a single agent or a multi-agent team, justifying by the count of independent subtasks | Counters justify teams when many kinds appear. |
+| Build a multi-agent team where a supervisor delegates subtasks to specialist agents | Supervisor text picks specialist ids. |
+| Configure the handoff between two agents so context passes with the task | Handoff dicts carry task and context keys. |
+| **Practical value** | Customers reach rx or courier bots without blended nonsense. |
 
 ---
 

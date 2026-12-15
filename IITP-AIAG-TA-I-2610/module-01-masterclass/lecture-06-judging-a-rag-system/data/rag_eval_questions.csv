@@ -1,121 +1,121 @@
 question_id,question,gold_doc
-Q001,Q1,P2
-Q002,Q2,P3
-Q003,Q3,P4
-Q004,Q4,P5
-Q005,Q5,P6
-Q006,Q6,P7
-Q007,Q7,P8
-Q008,Q8,P9
-Q009,Q9,P10
-Q010,Q10,P1
-Q011,Q11,P2
-Q012,Q12,P3
-Q013,Q13,P4
-Q014,Q14,P5
-Q015,Q15,P6
-Q016,Q16,P7
-Q017,Q17,P8
-Q018,Q18,P9
-Q019,Q19,P10
-Q020,Q20,P1
-Q021,Q21,P2
-Q022,Q22,P3
-Q023,Q23,P4
-Q024,Q24,P5
-Q025,Q25,P6
-Q026,Q26,P7
-Q027,Q27,P8
-Q028,Q28,P9
-Q029,Q29,P10
-Q030,Q30,P1
-Q031,Q31,P2
-Q032,Q32,P3
-Q033,Q33,P4
-Q034,Q34,P5
-Q035,Q35,P6
-Q036,Q36,P7
-Q037,Q37,P8
-Q038,Q38,P9
-Q039,Q39,P10
-Q040,Q40,P1
-Q041,Q41,P2
-Q042,Q42,P3
-Q043,Q43,P4
-Q044,Q44,P5
-Q045,Q45,P6
-Q046,Q46,P7
-Q047,Q47,P8
-Q048,Q48,P9
-Q049,Q49,P10
-Q050,Q50,P1
-Q051,Q51,P2
-Q052,Q52,P3
-Q053,Q53,P4
-Q054,Q54,P5
-Q055,Q55,P6
-Q056,Q56,P7
-Q057,Q57,P8
-Q058,Q58,P9
-Q059,Q59,P10
-Q060,Q60,P1
-Q061,Q61,P2
-Q062,Q62,P3
-Q063,Q63,P4
-Q064,Q64,P5
-Q065,Q65,P6
-Q066,Q66,P7
-Q067,Q67,P8
-Q068,Q68,P9
-Q069,Q69,P10
-Q070,Q70,P1
-Q071,Q71,P2
-Q072,Q72,P3
-Q073,Q73,P4
-Q074,Q74,P5
-Q075,Q75,P6
-Q076,Q76,P7
-Q077,Q77,P8
-Q078,Q78,P9
-Q079,Q79,P10
-Q080,Q80,P1
-Q081,Q81,P2
-Q082,Q82,P3
-Q083,Q83,P4
-Q084,Q84,P5
-Q085,Q85,P6
-Q086,Q86,P7
-Q087,Q87,P8
-Q088,Q88,P9
-Q089,Q89,P10
-Q090,Q90,P1
-Q091,Q91,P2
-Q092,Q92,P3
-Q093,Q93,P4
-Q094,Q94,P5
-Q095,Q95,P6
-Q096,Q96,P7
-Q097,Q97,P8
-Q098,Q98,P9
-Q099,Q99,P10
-Q100,Q100,P1
-Q101,Q101,P2
-Q102,Q102,P3
-Q103,Q103,P4
-Q104,Q104,P5
-Q105,Q105,P6
-Q106,Q106,P7
-Q107,Q107,P8
-Q108,Q108,P9
-Q109,Q109,P10
-Q110,Q110,P1
-Q111,Q111,P2
-Q112,Q112,P3
-Q113,Q113,P4
-Q114,Q114,P5
-Q115,Q115,P6
-Q116,Q116,P7
-Q117,Q117,P8
-Q118,Q118,P9
-Q119,Q119,P10
-Q120,Q120,P1
+Q001,What is the refund window?,P1
+Q002,Which train for PNR AB12CD?,P2
+Q003,When does delay credit apply?,P3
+Q004,What does promo FEST24 require?,P4
+Q005,Slot change rule for order batch 5,P6
+Q006,Slot change rule for order batch 6,P7
+Q007,Slot change rule for order batch 7,P8
+Q008,Slot change rule for order batch 8,P9
+Q009,Slot change rule for order batch 9,P10
+Q010,Slot change rule for order batch 10,P11
+Q011,Slot change rule for order batch 11,P12
+Q012,Slot change rule for order batch 12,P13
+Q013,Slot change rule for order batch 13,P14
+Q014,Slot change rule for order batch 14,P15
+Q015,Slot change rule for order batch 15,P16
+Q016,Slot change rule for order batch 16,P17
+Q017,Slot change rule for order batch 17,P18
+Q018,Slot change rule for order batch 18,P19
+Q019,Slot change rule for order batch 19,P20
+Q020,Slot change rule for order batch 20,P21
+Q021,Slot change rule for order batch 21,P22
+Q022,Slot change rule for order batch 22,P23
+Q023,Slot change rule for order batch 23,P24
+Q024,Slot change rule for order batch 24,P25
+Q025,Slot change rule for order batch 25,P26
+Q026,Slot change rule for order batch 26,P27
+Q027,Slot change rule for order batch 27,P28
+Q028,Slot change rule for order batch 28,P29
+Q029,Slot change rule for order batch 29,P30
+Q030,Slot change rule for order batch 30,P31
+Q031,Slot change rule for order batch 31,P32
+Q032,Slot change rule for order batch 32,P33
+Q033,Slot change rule for order batch 33,P34
+Q034,Slot change rule for order batch 34,P35
+Q035,Slot change rule for order batch 35,P36
+Q036,Slot change rule for order batch 36,P37
+Q037,Slot change rule for order batch 37,P38
+Q038,Slot change rule for order batch 38,P39
+Q039,Slot change rule for order batch 39,P40
+Q040,Slot change rule for order batch 40,P1
+Q041,Slot change rule for order batch 41,P2
+Q042,Slot change rule for order batch 42,P3
+Q043,Slot change rule for order batch 43,P4
+Q044,Slot change rule for order batch 44,P5
+Q045,Slot change rule for order batch 45,P6
+Q046,Slot change rule for order batch 46,P7
+Q047,Slot change rule for order batch 47,P8
+Q048,Slot change rule for order batch 48,P9
+Q049,Slot change rule for order batch 49,P10
+Q050,Slot change rule for order batch 50,P11
+Q051,Slot change rule for order batch 51,P12
+Q052,Slot change rule for order batch 52,P13
+Q053,Slot change rule for order batch 53,P14
+Q054,Slot change rule for order batch 54,P15
+Q055,Slot change rule for order batch 55,P16
+Q056,Slot change rule for order batch 56,P17
+Q057,Slot change rule for order batch 57,P18
+Q058,Slot change rule for order batch 58,P19
+Q059,Slot change rule for order batch 59,P20
+Q060,Slot change rule for order batch 60,P21
+Q061,Slot change rule for order batch 61,P22
+Q062,Slot change rule for order batch 62,P23
+Q063,Slot change rule for order batch 63,P24
+Q064,Slot change rule for order batch 64,P25
+Q065,Slot change rule for order batch 65,P26
+Q066,Slot change rule for order batch 66,P27
+Q067,Slot change rule for order batch 67,P28
+Q068,Slot change rule for order batch 68,P29
+Q069,Slot change rule for order batch 69,P30
+Q070,Slot change rule for order batch 70,P31
+Q071,Slot change rule for order batch 71,P32
+Q072,Slot change rule for order batch 72,P33
+Q073,Slot change rule for order batch 73,P34
+Q074,Slot change rule for order batch 74,P35
+Q075,Slot change rule for order batch 75,P36
+Q076,Slot change rule for order batch 76,P37
+Q077,Slot change rule for order batch 77,P38
+Q078,Slot change rule for order batch 78,P39
+Q079,Slot change rule for order batch 79,P40
+Q080,Slot change rule for order batch 80,P1
+Q081,Slot change rule for order batch 81,P2
+Q082,Slot change rule for order batch 82,P3
+Q083,Slot change rule for order batch 83,P4
+Q084,Slot change rule for order batch 84,P5
+Q085,Slot change rule for order batch 85,P6
+Q086,Slot change rule for order batch 86,P7
+Q087,Slot change rule for order batch 87,P8
+Q088,Slot change rule for order batch 88,P9
+Q089,Slot change rule for order batch 89,P10
+Q090,Slot change rule for order batch 90,P11
+Q091,Slot change rule for order batch 91,P12
+Q092,Slot change rule for order batch 92,P13
+Q093,Slot change rule for order batch 93,P14
+Q094,Slot change rule for order batch 94,P15
+Q095,Slot change rule for order batch 95,P16
+Q096,Slot change rule for order batch 96,P17
+Q097,Slot change rule for order batch 97,P18
+Q098,Slot change rule for order batch 98,P19
+Q099,Slot change rule for order batch 99,P20
+Q100,Slot change rule for order batch 100,P21
+Q101,Slot change rule for order batch 101,P22
+Q102,Slot change rule for order batch 102,P23
+Q103,Slot change rule for order batch 103,P24
+Q104,Slot change rule for order batch 104,P25
+Q105,Slot change rule for order batch 105,P26
+Q106,Slot change rule for order batch 106,P27
+Q107,Slot change rule for order batch 107,P28
+Q108,Slot change rule for order batch 108,P29
+Q109,Slot change rule for order batch 109,P30
+Q110,Slot change rule for order batch 110,P31
+Q111,Slot change rule for order batch 111,P32
+Q112,Slot change rule for order batch 112,P33
+Q113,Slot change rule for order batch 113,P34
+Q114,Slot change rule for order batch 114,P35
+Q115,Slot change rule for order batch 115,P36
+Q116,Slot change rule for order batch 116,P37
+Q117,Slot change rule for order batch 117,P38
+Q118,Slot change rule for order batch 118,P39
+Q119,Slot change rule for order batch 119,P40
+Q120,Slot change rule for order batch 120,P1

@@ -18,6 +18,13 @@ def chat(model, messages, temperature=0.2, response_schema=None):
         return {"text": '{"city":"delhi","fare_rupees":499}'}
     if "action:" in low:
         return {"text": "ACTION lookup_pnr ARGS AB12CD"}
+    if "tools:" in low or "pick one tool" in low:
+        if "price" in low or "nifty" in low:
+            return {"text": "TOOL price"}
+        if "glossary" in low or "faq" in low:
+            return {"text": "TOOL glossary"}
+        return {"text": "TOOL glossary"}
+
     return {"text": "Short desk answer."}
 
 def embed(text: str) -> list[float]:
