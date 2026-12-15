@@ -77,9 +77,13 @@ flowchart LR
 
 Last session you compared models with **precision, recall, and F1** on a fixed test fold. Trees still output class labels, but the path to each prediction is a sequence of threshold checks you can read aloud to ops.
 
+Each split asks a yes-or-no question about one parcel field like distance or pack time. Rows flow left or right until a leaf assigns late or on-time. The kitchen desk can read that path like a checklist for a Friday rush.
+
 ### <font color='green'>Example: train a shallow tree</font>
 
 > <font color='purple'>**What depth and test accuracy does a capped tree reach?**</font>
+
+We load Seller A parcels, cap tree depth at three, and print depth plus test accuracy.
 
 ```python
 import pandas as pd
@@ -152,9 +156,13 @@ distance_km 18.5
 
 > <font color='purple'>**What changes when we remove the depth cap Rahul used?**</font>
 
+A deep tree can memorize tiny quirks in training parcels. It may score well on train rows but fail on new zones. A depth cap forces simpler rules that generalize better on the held-out fold.
+
 ### <font color='green'>Example: train score versus test score</font>
 
 > <font color='purple'>**How wide is the gap for an unlimited tree?**</font>
+
+We train an uncapped tree and print train versus test accuracy side by side.
 
 ```python
 from sklearn.tree import DecisionTreeClassifier
@@ -212,9 +220,13 @@ deep_train 1.0 deep_test 1.0
 
 > <font color='purple'>**Why average many noisy trees instead of trusting one deep memoriser?**</font>
 
+One deep tree swings hard when the training sample changes. Bagging trains many trees on random row bags and lets them vote. Wrong calls on one bag get outvoted when other trees saw different parcels.
+
 ### <font color='green'>Example: bootstrap sample size</font>
 
 > <font color='purple'>**How many train rows does each bootstrap draw use?**</font>
+
+The next lines draw one bootstrap sample with replacement from train rows.
 
 ```python
 import numpy as np
@@ -266,9 +278,13 @@ Deep trees have **high variance**: they change a lot when the training sample ch
 
 > <font color='purple'>**How do we train an ensemble that votes across trees on parcel features?**</font>
 
+A random forest is bagging plus random feature picks at each split. Many trees vote on late risk for each parcel. The desk gets stabler scores than a single memorising tree.
+
 ### <font color='green'>Example: fit a random forest</font>
 
 > <font color='purple'>**What test accuracy does a 100-tree forest reach?**</font>
+
+We fit a hundred-tree forest on train parcels and score the same test fold.
 
 ```python
 from sklearn.ensemble import RandomForestClassifier

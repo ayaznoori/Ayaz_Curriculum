@@ -78,9 +78,13 @@ flowchart LR
 
 Last session you trained a **random forest** to vote across bagged trees. Boosting keeps the same labels but changes **how** each weak learner is added.
 
+Boosting adds models one after another instead of in parallel. Each new stage focuses on parcels the team still mislabels. The PhonePe desk can chase recall on COD lates the forest plateaued on.
+
 ### <font color='green'>Example: score forest then gradient booster</font>
 
 > <font color='purple'>**Do forest and boosting scores differ on the same test fold?**</font>
+
+We fit the same forest and a gradient booster, then print test accuracy for both.
 
 ```python
 import pandas as pd
@@ -131,9 +135,13 @@ rf 0.833 gb 0.833
 
 > <font color='purple'>**What does AdaBoost change between rounds?**</font>
 
+AdaBoost gives more weight to parcels the team got wrong last round. The next weak tree pays extra attention to those rows. Easy on-time parcels matter less in the next fit.
+
 ### <font color='green'>Example: AdaBoost on parcel data</font>
 
 > <font color='purple'>**How many estimators and what test score?**</font>
+
+We stack sixty depth-one stumps with AdaBoost and score the held-out test fold.
 
 ```python
 from sklearn.ensemble import AdaBoostClassifier
@@ -187,9 +195,13 @@ After each round, AdaBoost **increases the weight** of rows the ensemble got wro
 
 > <font color='purple'>**How do we train a gradient boosting classifier on the parcel table?**</font>
 
+Gradient boosting adds small trees that fix what earlier stages missed. Each stage nudges predictions toward the true late labels. Shallow trees keep each step weak so the stack generalizes.
+
 ### <font color='green'>Example: fit with shallow trees</font>
 
 > <font color='purple'>**What test accuracy does 60-stage GBM print?**</font>
+
+The code fits sixty shallow boosting stages and prints test accuracy.
 
 ```python
 from sklearn.ensemble import GradientBoostingClassifier
@@ -235,9 +247,13 @@ print(gb.n_estimators, round(gb.score(te[feats], te["late_flag"]), 3))
 
 > <font color='purple'>**Why multiply each stage by a small learning rate?**</font>
 
+A learning rate shrinks each new tree’s vote before it joins the sum. Smaller steps take longer but avoid overshooting on noisy parcels. The risk desk compares two rates on the same test fold.
+
 ### <font color='green'>Example: two learning rates</font>
 
 > <font color='purple'>**Do 0.05 and 0.2 give the same test score here?**</font>
+
+We train two boosters that differ only in learning rate and print both test scores.
 
 ```python
 from sklearn.ensemble import GradientBoostingClassifier

@@ -72,9 +72,13 @@ flowchart LR
 
 > <font color='purple'>**How does a run walk from start to end?**</font>
 
+A LangGraph run is a walk through nodes connected by edges. Some edges always fire; others fire only when a condition is true. You draw the map first, then code each node as a small function.
+
 ### <font color='green'>Example: ticket load</font>
 
 > <font color='purple'>**How many ops tickets?**</font>
+
+We load ops tickets from CSV before drawing the graph walk.
 
 ```python
 import csv
@@ -184,9 +188,13 @@ nodes ['courier', 'end', 'route', 'rx', 'start']
 
 > <font color='purple'>**When are two specialists cheaper than one monolith?**</font>
 
+One big agent must learn every skill at once. Two specialists each handle rx or courier work with shorter prompts. Teams cost an extra routing step but make fewer wrong tool picks.
+
 ### <font color='green'>Example: count kinds</font>
 
 > <font color='purple'>**How many rx, courier, and both tickets?**</font>
+
+We tally rx, courier, and both kinds to see when teams help.
 
 ```python
 from collections import Counter
@@ -234,9 +242,13 @@ rx 44 courier 54 both 22
 
 > <font color='purple'>**Which specialist name should run next?**</font>
 
+The supervisor reads the ticket kind and picks rx_parser or courier_bot. That choice is one graph edge, not a long chat. Wrong routing wastes a tool call, so the label must be explicit.
+
 ### <font color='green'>Example: supervisor choice</font>
 
 > <font color='purple'>**Which specialist token prints?**</font>
+
+We ask the mock supervisor which specialist name to route to.
 
 ```python
 import os
@@ -297,9 +309,13 @@ supervisor_for both
 
 > <font color='purple'>**What travels with the subtask?**</font>
 
+A handoff bundle is a tiny dict the supervisor passes downstream. It carries the task name plus any ids the specialist needs. Without it the second agent starts blind.
+
 ### <font color='green'>Example: handoff keys</font>
 
 > <font color='purple'>**Which keys are in the bundle?**</font>
+
+We build a handoff dict with task and context keys.
 
 ```python
 bundle = {"task": "courier", "ctx": "PNR AB12CD"}

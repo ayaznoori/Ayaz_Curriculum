@@ -87,6 +87,8 @@ You already queried vectors with top-k neighbours in the prior session. Today yo
 
 > <font color="red">**🎯 Instructor Note**</font> Expect `policy_lines 120` in the output.
 
+We load the SHOP-A policy file and print how many lines are ready for retrieval.
+
 ```python
 import sys, os
 sys.path.insert(0, "data")
@@ -179,9 +181,13 @@ stored 120
 
 > <font color='purple'>**Why reorder cosine hits before building the prompt?**</font>
 
+Cosine search returns many near matches. A rerank step sorts them again using extra signals like shared keywords. That way the best clause sits at the top before you paste context into the prompt.
+
 ### <font color='green'>Example: keyword bonus helper</font>
 
 > <font color='purple'>**Is the keyword bonus helper defined?**</font>
+
+We define a small keyword bonus helper before reranking cosine hits.
 
 ```python
 def keyword_bonus(question, text):
@@ -283,9 +289,13 @@ rerank_top P1
 
 > <font color='purple'>**How do source markers tie claims to clause ids?**</font>
 
+Buyers trust answers more when each fact points to a source id. Numbered lines in the context block map line one to P1 and line two to P2. The model can quote those markers in its reply.
+
 ### <font color='green'>Example: format the context block</font>
 
 > <font color='purple'>**How many numbered markers appear in the block?**</font>
+
+We build a numbered context block from reranked clause ids.
 
 ```python
 def build_context(block_hits, mem, limit=3):
@@ -408,9 +418,13 @@ first_source_id P1
 
 > <font color='purple'>**How do load, retrieve, rerank, context, and answer run in one call?**</font>
 
+A pipeline ties small steps into one function you can call from Colab. Load text, retrieve chunks, rerank them, build the context string, then ask the model. One entry point keeps the Monday batch repeatable.
+
 ### <font color='green'>Example: define rag_pipeline</font>
 
 > <font color='purple'>**Is the end-to-end pipeline function defined?**</font>
+
+We wire load, retrieve, rerank, and context into one pipeline function.
 
 ```python
 def rag_pipeline(q_text, corpus, k, floor):

@@ -107,6 +107,8 @@ Last session you read `messages` and `temperature` on a **Google Gemini** chat r
 
 > <font color="red">**🎯 Instructor Note**</font> Expect `desk_rows 120` after upload.
 
+We load the desk CSV so every later example uses the same one hundred twenty rows.
+
 ```python
 import csv
 from pathlib import Path
@@ -219,9 +221,13 @@ turns 1
 
 > <font color='purple'>**Which pattern fits when the recipe is already known?**</font>
 
+A one-shot prompt fits when the steps never change. A chain runs fixed steps in order without new choices. An agent loops until a tool says stop, which costs more calls but handles surprises.
+
 ### <font color='green'>Example: count patterns</font>
 
 > <font color='purple'>**How many tickets per pattern label?**</font>
+
+We count how many tickets were tagged prompt, chain, or agent in the teaching batch.
 
 ```python
 from collections import Counter
@@ -328,6 +334,8 @@ prompt_tool_mismatch 0
 
 > <font color='purple'>**How does the model name exactly one tool?**</font>
 
+Tool calling means the model returns a tool name, not final prose. Your code runs that Python function and sends the result back as a new message. The registry lists valid names so the model cannot invent fake tools.
+
 ### <font color='green'>Example: mock tool line</font>
 
 > <font color='purple'>**What tool name does the mock return?**</font>
@@ -335,6 +343,8 @@ prompt_tool_mismatch 0
 **Predict before running: What will happen?**
 
 > <font color="red">**🎯 Instructor Note**</font> Expect the word `glossary` in the tool line.
+
+We ask the mock to return one tool line from a short tools list.
 
 ```python
 import os
@@ -430,9 +440,13 @@ picked glossary
 
 > <font color='purple'>**How do several Python functions share one front door?**</font>
 
+A registry is a dictionary from tool name to function. The agent front door reads the model pick and dispatches to the right callable. Every desk ticket shares the same three tools instead of three separate notebooks.
+
 ### <font color='green'>Example: count agent tickets</font>
 
 > <font color='purple'>**How many rows already expect a loop?**</font>
+
+We count agent-pattern rows that will need the shared registry on Monday.
 
 ```python
 agent_calls = sum(1 for r in rows if r["pattern"] == "agent")

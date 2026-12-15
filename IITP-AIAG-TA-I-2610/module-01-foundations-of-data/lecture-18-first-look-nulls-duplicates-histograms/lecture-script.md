@@ -85,9 +85,13 @@ flowchart LR
 
 > <font color='purple'>**After charts, why state what one row means before you call `.mean()`?**</font>
 
+Dispatch averages go wrong when analysts mix scans, parcels, and days in one mental pile. Saying **one row is one scan** fixes the grain, and **isna().mean()** ranks which columns are blank most often before any fill or drop.
+
 ### <font color='green'>Example: grain sentence and missing rank</font>
 
 > <font color='purple'>**How many rows are in the file, and which column has the highest missingness rate?**</font>
+
+`len(df)` counts scan rows; sorting `df.isna().mean()` puts the column with the highest missing share first.
 
 **Predict before running: What will happen?**
 
@@ -158,9 +162,13 @@ print(int(df["pack_minutes"].isna().sum()), round(float(df["pack_minutes"].isna(
 
 > <font color='purple'>**Three blank pack-minute cells — median or zero?**</font>
 
+Filling with **zero** would drag zone averages down as if those packs took no time. The **median** of non-null pack minutes is a typical middle value that does not chase a few very slow scans.
+
 ### <font color='green'>Example: median fill</font>
 
 > <font color='purple'>**What median replaces the blanks, and how many nulls remain?**</font>
+
+`fillna(med)` writes the same median into every blank **pack_minutes** cell; `.isna().sum()` should print **0** after the fill.
 
 **Predict before running: What will happen?**
 
@@ -227,9 +235,13 @@ print(round(df["pack_minutes"].mean(), 1), round(df["pack_minutes"].median(), 1)
 
 > <font color='purple'>**How many identical rows hide inside 122 scans?**</font>
 
+A pasted export can copy the same scan twice, so north zone totals look twice as busy as the warehouse. **drop_duplicates** keeps the first copy of each identical row across all columns and reports the slimmer table.
+
 ### <font color='green'>Example: drop duplicates</font>
 
 > <font color='purple'>**How many rows drop, and what is the cleaned row count?**</font>
+
+`before - len(df)` is how many duplicate rows vanished; the second printed number is the row count that should drive every later average.
 
 **Predict before running: What will happen?**
 
@@ -297,9 +309,13 @@ print(int(raw.duplicated().sum()))
 
 > <font color='purple'>**One hump or two — and does the tail pull the mean up?**</font>
 
+A **histogram** bins pack minutes so you can see one main hump or a long slow tail. When the mean sits above the median, the tail usually pulls the average upward—**right skew**—before you pick a bin count for the slide.
+
 ### <font color='green'>Example: skew check without plotting twice</font>
 
 > <font color='purple'>**Are mean and median ordered for right skew, and is skew positive?**</font>
+
+Compare **mean** and **median** on the cleaned column; `.skew() > 0` flags right-skew when the mean is the larger number.
 
 **Predict before running: What will happen?**
 

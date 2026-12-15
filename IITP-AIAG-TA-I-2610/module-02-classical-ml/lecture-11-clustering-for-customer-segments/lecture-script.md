@@ -70,6 +70,8 @@ flowchart LR
 
 > <font color='purple'>**You tuned classifiers with a late label last week. What changes when there is no label column for promos?**</font>
 
+Clustering groups buyers by behaviour alone, with no late flag to steer the fit. Priya still wants three promo tracks, so she picks k equals three on scaled columns. Distance math must treat grams and kilometres fairly.
+
 ### <font color='green'>Example: scale then fit k equals three</font>
 
 > <font color='purple'>**What cluster sizes print?**</font>
@@ -77,6 +79,8 @@ flowchart LR
 **Predict before running: What will happen?**
 
 > <font color="red">**🎯 Instructor Note**</font> Expect three cluster sizes near **35**, **50**, and **35**.
+
+We scale behaviour columns, run k-means with three clusters, and print band sizes.
 
 ```python
 import pandas as pd
@@ -149,9 +153,13 @@ assign_to_nearest_centroid recompute_centroid_means
 
 > <font color='purple'>**Are three clusters tight or are points bleeding across bands?**</font>
 
+Silhouette asks whether each parcel sits close to its own cluster mates. High scores mean tight bands that deserve different coupons. Low scores mean Priya should rethink k or scaling before mailing offers.
+
 ### <font color='green'>Example: silhouette at k equals three</font>
 
 > <font color='purple'>**What silhouette score prints?**</font>
+
+We score the k-means labels from Topic 1 on the scaled feature matrix.
 
 ```python
 from sklearn.metrics import silhouette_score
@@ -222,9 +230,13 @@ k 5 sil 0.216
 
 > <font color='purple'>**What if Priya wants hierarchical merges instead of centroid jumps?**</font>
 
+Agglomerative clustering merges the closest pair of groups step by step. Ward linkage picks merges that keep within-group spread small. Priya gets a tree story she can explain to marketing leads.
+
 ### <font color='green'>Example: ward linkage with three clusters</font>
 
 > <font color='purple'>**What cluster sizes print with ward linkage?**</font>
+
+We run ward linkage for three final groups and print how many parcels land in each.
 
 ```python
 from sklearn.cluster import AgglomerativeClustering
@@ -289,9 +301,13 @@ ward minimises_variance_merge
 
 > <font color='purple'>**Which parcels look like outliers that should not receive a mass promo?**</font>
 
+DBSCAN labels dense crowds as clusters and sparse parcels as noise. Noise rows should skip mass promos that assume a big segment. Priya uses density instead of forcing everyone into one of three bands.
+
 ### <font color='green'>Example: DBSCAN with eps and min_samples</font>
 
 > <font color='purple'>**How many noise points print?**</font>
+
+We fit DBSCAN on scaled rows and count noise points versus clusters.
 
 ```python
 from sklearn.cluster import DBSCAN

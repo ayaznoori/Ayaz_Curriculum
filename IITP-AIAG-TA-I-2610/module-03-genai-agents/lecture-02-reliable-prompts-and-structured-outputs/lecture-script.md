@@ -116,6 +116,8 @@ Last session you pulled generated text from one chat call. Multi-piece orders cr
 
 > <font color="red">**🎯 Instructor Note**</font> Expected: `4` and `1840`. Common guess: learners forget the east zone row.
 
+We sum four zone fees in Python first so we have a true total to compare with model output later.
+
 ```python
 zones = [{"zone": "north", "fee_rupees": 420}, {"zone": "west", "fee_rupees": 380},
          {"zone": "south", "fee_rupees": 510}, {"zone": "east", "fee_rupees": 530}]
@@ -250,6 +252,8 @@ Your Dictionaries session turned JSON text into Python dictionaries with `json.l
 
 > <font color="red">**🎯 Instructor Note**</font> Expected sorted keys `city`, `seller_id`, `shipping_fee_rupees`. Common guess: learners expect `text` envelope keys instead.
 
+We ask for JSON only and list the keys the checkout loader expects on every row.
+
 ```python
 import os, json
 from mock_gemini import chat
@@ -382,6 +386,8 @@ Topic 2 named required keys on paper. Topic 3 passes a `response_schema` argumen
 
 > <font color="red">**🎯 Instructor Note**</font> Expected: `express_quote`. Mention COD lane when the user message mentions cash on delivery.
 
+We pass a schema dict into `chat` so the mock returns fields with stable names.
+
 ```python
 import os, json
 from mock_gemini import chat
@@ -502,6 +508,8 @@ print(labels.count("express_quote"), labels.count("cod_hold"))
 
 A contract is the desk agreement between model output and Python loader code: names that must appear, plus safe defaults when a field is blank.
 
+Ops and engineering both sign the same contract before launch. If a field is missing, the loader uses the fallback instead of crashing checkout.
+
 ### <font color='green'>Example: write the contract dictionary</font>
 
 > <font color='purple'>**Which keys are required and what fallback fee is defined?**</font>
@@ -509,6 +517,8 @@ A contract is the desk agreement between model output and Python loader code: na
 **Predict before running: What will happen?**
 
 > <font color="red">**🎯 Instructor Note**</font> Expected required list length `3` and fallback fee `0`.
+
+We write the contract dict that names required keys and safe fallback values.
 
 ```python
 contract = {"required": ["seller_id", "city", "shipping_fee_rupees"],

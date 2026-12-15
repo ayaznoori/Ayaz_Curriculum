@@ -72,6 +72,8 @@ flowchart LR
 
 > <font color='purple'>**You plotted parcel counts by zone last module. Why is calendar order the new wrinkle for bookings?**</font>
 
+Each booking day follows the day before on the Delhi–Chennai route. Ravi cannot shuffle rows like a random sample because Friday peaks belong to a specific week. Time order is the new rule for train and test.
+
 ### <font color='green'>Example: name four components</font>
 
 > <font color='purple'>**What three plain labels print?**</font>
@@ -79,6 +81,8 @@ flowchart LR
 **Predict before running: What will happen?**
 
 > <font color="red">**🎯 Instructor Note**</font> Expect three short phrases for trend, season, and noise.
+
+We store plain names for trend, weekly season, and day-to-day noise on the curve.
 
 ```python
 parts = {"trend": "slow climb", "season": "weekly bump", "noise": "daily wobble"}
@@ -170,9 +174,13 @@ print(len(y), round(float(y.mean()), 1))
 
 > <font color='purple'>**Does the weekly bump grow when bookings rise?**</font>
 
+Decomposition peels trend, weekly season, and noise off the booking curve. Additive means the Friday bump stays a similar size even as totals climb. Ravi reads those parts on train days only before the holdout week.
+
 ### <font color='green'>Example: additive decomposition on **96** train days</font>
 
 > <font color='purple'>**What trend value prints at the tail?**</font>
+
+We decompose the first ninety-six train days with a seven-day season and print trend at the tail.
 
 ```python
 from statsmodels.tsa.seasonal import seasonal_decompose
@@ -241,9 +249,13 @@ multiplicative_ratio 1.075
 
 > <font color='purple'>**What changes when bookings trend upward but season is not in the model yet?**</font>
 
+Simple smoothing tracks a running level from past days. It does not yet model the weekly Friday bump. Alpha says how much yesterday matters compared with older booking counts.
+
 ### <font color='green'>Example: simple exponential smoothing on train days</font>
 
 > <font color='purple'>**Which smoothing level was set?**</font>
+
+We fit simple exponential smoothing on train bookings with alpha fixed at 0.35.
 
 ```python
 from statsmodels.tsa.holtwinters import SimpleExpSmoothing
@@ -309,9 +321,13 @@ next 335.3
 
 > <font color='purple'>**How do you pass a weekly seasonal period?**</font>
 
+Holt-Winters keeps level, trend, and a repeating weekly pattern. Ravi sets seasonal_periods to seven for the counter staffing week ahead. That matches how express bookings rise and fall each week.
+
 ### <font color='green'>Example: triple smoothing on repeating week pattern</font>
 
 > <font color='purple'>**What mean seven-day forecast prints?**</font>
+
+We fit additive Holt-Winters with period seven and print the mean of the next seven forecasts.
 
 ```python
 from statsmodels.tsa.holtwinters import ExponentialSmoothing

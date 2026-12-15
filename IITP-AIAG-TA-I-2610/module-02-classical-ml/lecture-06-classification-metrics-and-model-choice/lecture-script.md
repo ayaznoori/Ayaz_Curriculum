@@ -78,6 +78,8 @@ flowchart LR
 
 Last session you trained **logistic regression** for **late_flag = 1** and read coefficients as log-odds moves. You also fixed a **train/test split** with `random_state=2610`. Today we keep that split and ask what each wrong prediction costs when a late parcel slips through.
 
+A confusion matrix puts true and predicted labels in a small grid. Each cell counts a kind of mistake or success on Seller A parcels. Ops can see false alarms and missed lates in one table instead of one blended percent.
+
 ### <font color='green'>Example: load rows and fix the split</font>
 
 > <font color='purple'>**How many parcels are late in the full file and in the test fold?**</font>
@@ -85,6 +87,8 @@ Last session you trained **logistic regression** for **late_flag = 1** and read 
 **Predict before running: What will happen?**
 
 > <font color="red">**🎯 Instructor Note**</font> Expected: `120`, then `16` late in all rows and `4` late in test. Common guess: equal late counts in train and test without stratify.
+
+We reload the parcel file and rebuild the same stratified split so every metric uses identical test rows.
 
 ```python
 import pandas as pd
@@ -171,9 +175,13 @@ print(confusion_matrix(te["late_flag"], yh).tolist())
 
 > <font color='purple'>**How do we turn the four counts into scores that punish false alarms and misses differently?**</font>
 
+Precision cares how many flagged parcels were truly late. Recall cares how many real lates we caught before they reach the buyer. F1 blends both when Priya’s desk must argue for alerts in one number.
+
 ### <font color='green'>Example: precision, recall and F1 from predictions</font>
 
 > <font color='purple'>**What scores does balanced logistic regression earn on the same test fold?**</font>
+
+We score the same logistic model Priya used, but print precision, recall, and F1 on the held-out fold.
 
 ```python
 from sklearn.linear_model import LogisticRegression
@@ -255,9 +263,13 @@ for th in (0.3, 0.5, 0.7):
 
 > <font color='purple'>**Why did Priya’s 87% accuracy hide the story—and what simple guess must our model beat?**</font>
 
+Most Seller A parcels arrive on time, so a lazy guess can look smart. Accuracy treats every row the same, which flatters that guess when late parcels are rare. The baseline is what any model must beat before ops trusts it.
+
 ### <font color='green'>Example: majority-class baseline accuracy</font>
 
 > <font color='purple'>**What accuracy do we get if we always predict on-time on the test fold?**</font>
+
+The code predicts on-time for every test row and prints accuracy alone.
 
 ```python
 import pandas as pd
@@ -332,9 +344,13 @@ acc 0.9 recall_late 0.5
 
 > <font color='purple'>**If precision and recall both matter for late, which model wins on the same test rows?**</font>
 
+The desk picks one number before comparing models so the bake-off stays fair. Both candidates train on the same parcel features and face the same thirty test rows. The winner is whoever scores higher on agreed F1 for late.
+
 ### <font color='green'>Example: F1 bake-off on the held-out test</font>
 
 > <font color='purple'>**Does the shallow tree beat balanced logistic regression on F1?**</font>
+
+We fit logistic regression and a shallow tree, then compare F1 on the identical test fold.
 
 ```python
 from sklearn.linear_model import LogisticRegression

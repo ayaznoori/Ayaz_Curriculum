@@ -116,6 +116,8 @@ You already store one ticket row as a dictionary with named fields. A chat compl
 
 > <font color="red">**🎯 Instructor Note**</font> Expected: first twelve characters of the mock desk answer. Common guess: learners print the whole dict envelope.
 
+We set the campus key and post one short user message through the same `chat` helper you used last week.
+
 ```python
 import os
 from mock_gemini import chat
@@ -223,6 +225,8 @@ From **How AI, LLMs and Prompts Work**, the hosted model does not remember Colab
 
 > <font color="red">**🎯 Instructor Note**</font> Expected: `4`. Common guess: `3` because learners forget the system policy line.
 
+We build a four-message list in Colab and count how many role records must ride on the next API call.
+
 ```python
 msgs=[{"role":"system","content":"Seller A refund policy"},{"role":"user","content":"Refund SA006"},
       {"role":"assistant","content":"Checking transit status."},{"role":"user","content":"Buyer wants ETA."}]
@@ -326,6 +330,8 @@ Hard-coding `GEMINI_KEY` in a cell turns a teaching notebook into a public passw
 
 > <font color="red">**🎯 Instructor Note**</font> Expected: `True`. Stress that we never log the literal key value in class output.
 
+We break the key on purpose so you can see the error flag without printing the secret string.
+
 ```python
 import os
 from mock_gemini import chat
@@ -424,6 +430,8 @@ Seller A reuses one refund prompt for **29** rows. Named placeholders mirror dic
 **Predict before running: What will happen?**
 
 > <font color="red">**🎯 Instructor Note**</font> Expected: words `template` and `multiline`. Common guess: single-line only.
+
+We define a multiline template string with placeholders before filling any ticket row.
 
 ```python
 template="TASK: refund reply\n<<TICKET>>\n<<POLICY>>\nEND"

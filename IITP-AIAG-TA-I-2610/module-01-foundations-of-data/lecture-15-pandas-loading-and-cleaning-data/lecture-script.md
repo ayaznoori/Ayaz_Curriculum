@@ -82,6 +82,8 @@ Last session you wrapped unit counts in `np.array` and ran math without hand loo
 
 > <font color='purple'>**How many rows load, and what are the column names?**</font>
 
+`read_csv` opens the comma-separated catalogue file and returns a **DataFrame**; `index_col` lifts `listing_id` off the columns so each product keeps one labelled row.
+
 **Predict before running: What will happen?**
 
 > <font color="red">**🎯 Instructor Note**</font> Expect **120** rows and four column names after the index is set.
@@ -147,9 +149,13 @@ SHOP-A Item 1
 
 > <font color='purple'>**Which dtype does `price_rupees` show before cleaning, and how many kurta rows exist?**</font>
 
+Priya inspects the table before she trusts any filter. **dtypes** tell her whether prices are already numbers, and a **boolean mask** marks rows where `category` equals kurta so she can count them without opening Excel.
+
 ### <font color='green'>Example: dtypes and kurta mask</font>
 
 > <font color='purple'>**What three-letter prefix appears for `price_rupees`, and how many rows match kurta?**</font>
+
+`df.dtypes["price_rupees"]` names the storage type, and `(df["category"] == "kurta")` builds a True/False column whose `.sum()` counts matching rows.
 
 **Predict before running: What will happen?**
 
@@ -228,9 +234,13 @@ print(int(hi_kurta.sum()))
 
 > <font color='purple'>**How many rows vanish when blank prices are dropped, and what is the top price left?**</font>
 
+Blank cells in the price column cannot ride along to the marketplace upload. **Coerce** turns unreadable prices into **NaN**, and **dropna** removes any row where title or price is still missing so only complete listings remain.
+
 ### <font color='green'>Example: to_numeric and dropna</font>
 
 > <font color='purple'>**What row loss number should Priya report to her manager?**</font>
+
+The printed first number is `before - len(df)` after dropna; the second is the highest surviving **price_rupees** value.
 
 **Predict before running: What will happen?**
 
@@ -301,9 +311,13 @@ cate
 
 > <font color='purple'>**Which new names does the portal expect on title and category?**</font>
 
+The upload spec spells out header strings that do not match Priya's export. **rename** swaps column labels in place while the row values stay the same, so she fixes names once in Colab instead of hand-editing Excel.
+
 ### <font color='green'>Example: rename columns</font>
 
 > <font color='purple'>**What are the first three column names after rename?**</font>
+
+The `columns={...}` map rewrites keys only; `df.columns[:3]` lists the first three headers left to right.
 
 **Predict before running: What will happen?**
 

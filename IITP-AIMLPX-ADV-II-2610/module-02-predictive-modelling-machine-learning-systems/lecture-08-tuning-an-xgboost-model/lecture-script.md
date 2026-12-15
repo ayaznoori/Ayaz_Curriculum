@@ -78,9 +78,13 @@ flowchart LR
 
 Last session you chained **gradient boosting** stages and set **learning_rate**. Here the same parcel features feed an XGBoost-style API with a validation pair passed to `.fit`.
 
+Early stopping watches a validation fold while trees keep training. Arjun can halt before train loss looks great but test parcels suffer. That pause is what ops needs before shipping alerts.
+
 ### <font color='green'>Example: fit with eval_set</font>
 
 > <font color='purple'>**What held-out score prints after the boosted fit?**</font>
+
+We pass an eval set into fit, then print accuracy on the held-out test fold.
 
 ```python
 import sys; sys.path.insert(0, "data")
@@ -133,9 +137,13 @@ print(round(m.score(te[feats], te["late_flag"]), 3))
 
 > <font color='purple'>**Which knobs randomise rows and columns each stage?**</font>
 
+Subsample draws a random bag of train rows for each tree. Column sample does the same for features. L2 penalty keeps leaf scores from blowing up on odd COD zones.
+
 ### <font color='green'>Example: print regularisation bundle</font>
 
 > <font color='purple'>**What subsample and L2 values does this run use?**</font>
+
+The print line states the row, column, and L2 settings Arjun documents.
 
 ```python
 print("subsample", 0.8, "colsample_bytree", 0.8, "reg_lambda", 1.0)
@@ -204,9 +212,13 @@ print(round(lo.score(te[feats], te["late_flag"]), 3), round(hi.score(te[feats], 
 
 > <font color='purple'>**How do we mark zone text for native categorical splits in Colab?**</font>
 
+Zone names are text, not numbers. XGBoost can split on categories when pandas marks the column correctly. That saves hand-building many dummy columns for north, south, east, and west.
+
 ### <font color='green'>Example: category dtype on zone</font>
 
 > <font color='purple'>**Does pandas report category dtype after we cast zone?**</font>
+
+We reload parcels, cast zone to category, and print the dtype.
 
 ```python
 import pandas as pd
@@ -254,9 +266,13 @@ enable_categorical True
 
 > <font color='purple'>**What pattern in train versus validation curves signals overfit?**</font>
 
+When train score keeps climbing but validation stalls, the model is memorizing train hubs. Arjun saw that shape after round forty on COD-heavy zones. Naming it helps the pod stop before over-promising.
+
 ### <font color='green'>Example: name the divergence pattern</font>
 
 > <font color='purple'>**Which phrase flags overfitting on slides?**</font>
+
+A one-line print pairs the curve pattern with the overfit label from slides.
 
 ```python
 print("train_up_val_flat", "overfit_signal")

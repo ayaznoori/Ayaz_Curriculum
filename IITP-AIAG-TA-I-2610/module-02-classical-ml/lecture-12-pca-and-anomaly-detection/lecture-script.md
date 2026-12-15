@@ -71,6 +71,8 @@ flowchart LR
 
 > <font color='purple'>**You scaled clusters without labels. Can PCA also run with no target column?**</font>
 
+PCA finds new axes that capture the most spread across parcel measurements. Vikram does not need a fraud label to build a two-axis dashboard. Fewer axes make odd weight-distance pairs easier to spot.
+
 ### <font color='green'>Example: two components after scaling</font>
 
 > <font color='purple'>**What shape prints after PCA with two components?**</font>
@@ -78,6 +80,8 @@ flowchart LR
 **Predict before running: What will happen?**
 
 > <font color="red">**🎯 Instructor Note**</font> Expect **119** rows and two component columns after `dropna`.
+
+We scale five numeric columns and project each parcel onto two principal components.
 
 ```python
 import pandas as pd
@@ -150,9 +154,13 @@ print(round(float(pca.explained_variance_ratio_[0]), 3))
 
 > <font color='purple'>**How many components should Vikram keep for a dashboard?**</font>
 
+Each component keeps a slice of total variance in the scaled sheet. Vikram trades detail for a plot leaders can read in one glance. Cumulative variance tells him how much signal two axes still carry.
+
 ### <font color='green'>Example: cumulative variance through two components</font>
 
 > <font color='purple'>**What cumulative share after two components prints?**</font>
+
+We sum explained variance through PC2 and print the cumulative share.
 
 ```python
 import numpy as np
@@ -217,9 +225,13 @@ components_kept 2 variance_kept 0.645
 
 > <font color='purple'>**Why would random splits find rare parcels faster than centroid distance?**</font>
 
+Isolation forest makes random cuts across pack time, weight, and distance. Weird parcels sit far from the dense cloud and need fewer cuts to isolate. Vikram audits short-path rows before scrolling every raw column.
+
 ### <font color='green'>Example: shorter paths for outliers</font>
 
 > <font color='purple'>**What two roles does the forest play in words?**</font>
+
+A short print states the two plain ideas behind isolation forest on slides.
 
 ```python
 idea = ["random_split_axes", "fewer_splits_for_outliers"]
@@ -281,9 +293,13 @@ expected_anom 6
 
 > <font color='purple'>**Which six rows should Vikram audit first?**</font>
 
+The forest scores each parcel for how easy it is to isolate from the pack. Rows flagged as anomalies get a short audit list for trust and safety. Vikram sets contamination near five percent to match leadership’s budget.
+
 ### <font color='green'>Example: fit isolation forest</font>
 
 > <font color='purple'>**How many anomalies and normal rows print?**</font>
+
+We fit isolation forest on scaled features and count anomaly versus normal labels.
 
 ```python
 from sklearn.ensemble import IsolationForest

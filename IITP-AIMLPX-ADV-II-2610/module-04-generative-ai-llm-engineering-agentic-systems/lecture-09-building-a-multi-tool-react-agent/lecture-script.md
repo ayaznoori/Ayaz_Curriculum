@@ -78,6 +78,8 @@ You already call **Google Gemini** with structured prompts. ReAct adds explicit 
 
 > <font color='purple'>**How many splits are logged?**</font>
 
+We load the split ledger CSV to anchor later ReAct examples on real row counts.
+
 ```python
 import csv
 from pathlib import Path
@@ -168,9 +170,13 @@ max_inr 2373
 
 > <font color='purple'>**How does the tool result re-enter the prompt?**</font>
 
+One ReAct loop is thought, then action, then observation. The action line names the tool; your code runs it and writes the observation into memory. The next model call sees that observation as if it were chat history.
+
 ### <font color='green'>Example: parse action</font>
 
 > <font color='purple'>**What prefix does the mock action line use?**</font>
+
+We ask the mock for a thought-action style line and read its first token.
 
 ```python
 import os
@@ -256,6 +262,8 @@ OBS: {'each': 300.0}
 
 > <font color='purple'>**Where do prior observations live between iterations?**</font>
 
+The API still forgets old turns unless you resend them. Store each observation in a list of message dicts. Append after every tool run so the next thought step knows what already happened.
+
 ### <font color='green'>Example: append observations</font>
 
 > <font color='purple'>**How many memory rows after two turns?**</font>
@@ -263,6 +271,8 @@ OBS: {'each': 300.0}
 **Predict before running: What will happen?**
 
 > <font color="red">**🎯 Instructor Note**</font> Expect `memory_len 2`.
+
+We append two fake observations into a memory list like chat history.
 
 ```python
 turn = 0
@@ -328,9 +338,13 @@ splits 120 memory 2
 
 > <font color='purple'>**What strings does LangChain-style config need?**</font>
 
+Framework configs need a role string and a tool name list. The role tells the model its job title on the split desk. Tool names must match the registry keys exactly.
+
 ### <font color='green'>Example: role and tools</font>
 
 > <font color='purple'>**What role name and tool count print?**</font>
+
+We set a role string and tool name list the way a framework config expects.
 
 ```python
 agent_role = "bill_split_helper"

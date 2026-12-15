@@ -79,9 +79,13 @@ flowchart LR
 
 > <font color='purple'>**You already summed `quantity` by city in groupby. Why start charts with one bar per category?**</font>
 
+Riya's manager asks which product type moved the most units, not which city ordered most. A **bar chart** compares one total per **category**, so jeans, kurta, and top sit side by side with bar height showing units sold.
+
 ### <font color='green'>Example: total units per category</font>
 
 > <font color='purple'>**Which category sold the most units across all 120 lines?**</font>
+
+`groupby("category")["units_sold"].sum()` rolls listing lines into three category totals before any drawing code runs.
 
 **Predict before running: What will happen?**
 
@@ -151,9 +155,13 @@ print(int(ax.patches[-1].get_height()))
 
 > <font color='purple'>**Riya missed a kurta dip because weeks were not sorted. How do you read kurta week by week?**</font>
 
+A **line chart** needs time to run left to right in calendar order. Filter to kurta rows with a real **week_label**, group units per week, then sort so the first point is the earliest week and the last is the latest.
+
 ### <font color='green'>Example: first and last kurta week totals</font>
 
 > <font color='purple'>**After dropping blank week labels, what are kurta units in the first and last week on the chart?**</font>
+
+`wk["units_sold"].iloc[0]` and `.iloc[-1]` read the first and last weekly totals after **sort_values("week_label")**.
 
 **Predict before running: What will happen?**
 
@@ -221,9 +229,13 @@ print(len(wk))
 
 > <font color='purple'>**Do higher listing prices link to higher units on the same line export?**</font>
 
+A **scatter plot** pairs two numeric columns so each listing is one dot. Drop rows missing price or units first, then **corr** measures whether dots trend up, down, or barely move together.
+
 ### <font color='green'>Example: scatter-ready rows and correlation</font>
 
 > <font color='purple'>**How many rows have both numeric price and units, and how strong is the linear link?**</font>
+
+`dropna` keeps only complete pairs; `.corr` between **listing_price_inr** and **units_sold** returns one number near zero when the cloud is flat.
 
 **Predict before running: What will happen?**
 
@@ -291,9 +303,13 @@ True
 
 > <font color='purple'>**How do you colour points by category and ask AI for a cleaning plan you can audit?**</font>
 
+Seaborn can paint dots by **category** with **hue** when price and units are both defined. A clear AI prompt lists column names, blank counts, and the chart goal so Riya can re-run cells herself after she checks every row count.
+
 ### <font color='green'>Example: long format and hue-ready rows</font>
 
 > <font color='purple'>**How many rows and categories remain after dropping missing units?**</font>
+
+`plot_df` drops rows without **units_sold** so the y-axis is defined; **nunique** on **category** confirms three colours for **relplot**.
 
 **Predict before running: What will happen?**
 

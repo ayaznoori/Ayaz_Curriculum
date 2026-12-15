@@ -81,9 +81,13 @@ flowchart LR
 
 > <font color='purple'>**You already store counts in lists from Lists and String Handling. Why import NumPy before a promo week?**</font>
 
+Last session you stored counts in Python lists and stepped through them with loops. NumPy turns those same numbers into an **array**: one typed block where `.shape` tells Meera how many days sit in the row before she adds a festival bonus. Importing once in Colab loads that toolkit for every cell in the promo notebook.
+
 ### <font color='green'>Example: alias and first array</font>
 
 > <font color='purple'>**What type and shape does `nparr` return?**</font>
+
+`nparr(...)` wraps the list and returns an **ndarray**; **shape** counts slots along each axis and **dtype** names the stored number type.
 
 **Predict before running: What will happen?**
 
@@ -154,9 +158,13 @@ print(zone_grid.shape)
 
 > <font color='purple'>**Two weeks of five-day totals sit in arrays. How do you see day-by-day lifts without typing five subtractions?**</font>
 
+Meera already has **week_a** and **week_b** as five-number arrays from the same shop. **Elementwise** subtraction pairs day one with day one, day two with day two, and so on, so one line replaces five hand-typed minus signs. The dispatch desk can read lifts for every day without a loop that might skip an index.
+
 ### <font color='green'>Example: elementwise difference</font>
 
 > <font color='purple'>**What are the first difference, last difference, and sum of differences?**</font>
+
+The expression `week_a - week_b` builds a new array of the five day-by-day gaps; index **0** is the first day and **-1** is the last.
 
 **Predict before running: What will happen?**
 
@@ -228,9 +236,13 @@ print(bonus[0], arr_bonus[0], arr_bonus[-1])
 
 > <font color='purple'>**The manager only wants the middle three days and every second day for a chart. Which slices do you publish?**</font>
 
+Seller A's dispatch chart does not always need all five days on one slide. An **index** picks one slot, a **slice** takes a contiguous window with `start:stop`, and a **step** skips positions when the middle part of `[::2]` is left empty. Slicing reads from the same `units` array without copying cells into a second list by hand.
+
 ### <font color='green'>Example: index, slice, and step</font>
 
 > <font color='purple'>**What values appear for day one, days two to four, and every second day?**</font>
+
+`units[0]` reads the first festival day, `units[1:4]` keeps indices 1 through 3, and `units[::2]` walks the array in steps of two.
 
 **Predict before running: What will happen?**
 
@@ -280,9 +292,13 @@ print(units[0], units[1:4], units[::2])
 
 > <font color='purple'>**Zone grid is 3 by 2. A row vector `[1, 2]` must add to every row. What shape prints?**</font>
 
+Zone counts sit in a **3 by 2** grid, but the festival tweak is only two numbers that must apply to every row. **Broadcasting** repeats the shorter shape along the missing axis so addition lines up without rewriting three separate pairs. Meera names the output shape aloud before she runs the cell so the dispatch screen never sees a ragged grid.
+
 ### <font color='green'>Example: broadcast add</font>
 
 > <font color='purple'>**Name both output shapes before running.**</font>
+
+NumPy stretches `adjust` across the three zone rows before it adds; the printed `.shape` should still read **(3, 2)** when the rules match.
 
 **Predict before running: What will happen?**
 

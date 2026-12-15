@@ -78,9 +78,13 @@ flowchart LR
 
 > <font color='purple'>**Which column is the outcome Seller A wants to predict?**</font>
 
+Lateness modelling needs one **target** column the model should predict and separate **features** that might explain it. Row labels such as **parcel_id** and **shop_code** are not repeating signals for new parcels, so they stay off the feature list.
+
 ### <font color='green'>Example: list features</font>
 
 > <font color='purple'>**How many feature columns remain after you drop ids and the target?**</font>
+
+The list comprehension keeps every column except ids and **on_time**; `len(features)` counts how many inputs remain.
 
 **Predict before running: What will happen?**
 
@@ -152,9 +156,13 @@ print(int((df["pack_minutes"] > hi).sum()), round(float(hi), 1))
 
 > <font color='purple'>**Does longer packing link to longer delivery hours on these parcels?**</font>
 
+Ananya suspects slow packing might mean slow delivery. A **scatter** plots one dot per parcel, and **Pearson r** between **pack_minutes** and **delivery_hours** states whether the cloud tilts up, down, or stays flat.
+
 ### <font color='green'>Example: correlation sign</font>
 
 > <font color='purple'>**What is the correlation between pack minutes and delivery hours?**</font>
+
+`.corr` on the two numeric columns returns **r**; the printed word **positive** or **negative** follows the sign of that number.
 
 **Predict before running: What will happen?**
 
@@ -220,9 +228,13 @@ weak
 
 > <font color='purple'>**Which numeric column tracks `on_time` most closely?**</font>
 
+A **correlation matrix** compares every numeric column to every other, including **on_time**. Read the target row to see which feature moves most with on-time flags before you trust scatter hunches alone.
+
 ### <font color='green'>Example: target correlations</font>
 
 > <font color='purple'>**What is corr(delivery_hours, on_time)?**</font>
+
+`num.corr()["on_time"]["delivery_hours"]` pulls the target column's link to delivery hours from the matrix.
 
 **Predict before running: What will happen?**
 
@@ -289,9 +301,13 @@ print(ct.columns.tolist(), round(float(ct[1].max() - ct[1].min()), 3))
 
 > <font color='purple'>**Which zone has the highest mean on-time rate?**</font>
 
+**on_time** is 1 or 0, so the mean within each **zone** is the on-time share for that segment. Grouping and sorting shows which city band leads and where coaching might help first.
+
 ### <font color='green'>Example: group means</font>
 
 > <font color='purple'>**Which zone tops the list and what is its mean on_time?**</font>
+
+`groupby("zone")["on_time"].mean()` averages the flag per zone; sorting descending puts the highest share in `seg.index[0]`.
 
 **Predict before running: What will happen?**
 

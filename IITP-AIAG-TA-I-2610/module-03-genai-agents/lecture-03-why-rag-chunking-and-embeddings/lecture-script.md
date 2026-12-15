@@ -119,6 +119,8 @@ Weights memorize frequent patterns from training. They do not automatically see 
 
 > <font color="red">**🎯 Instructor Note**</font> Expected: `6`. Common guess: learners count only retrieve and answer.
 
+We list the six stage names in order before wiring retrieval code.
+
 ```python
 stages = ["load", "chunk", "embed", "store", "query", "answer"]
 print(len(stages))
@@ -190,6 +192,8 @@ Whole policy files are too long to embed as one vector. Chunking cuts text into 
 ### <font color='green'>Example: small chunks for a lipstick sentence</font>
 
 > <font color='purple'>**How many chunks appear when size is thirty characters and overlap is six?**</font>
+
+We chunk one lipstick sentence with a fixed size and overlap to see how many pieces appear.
 
 ```python
 from mock_gemini import chunk
@@ -265,6 +269,8 @@ An embedding model maps text to a fixed-length list of numbers. Similar meanings
 
 > <font color='purple'>**How many floats return for one lipstick refund phrase?**</font>
 
+We call `embed` on one phrase and check how many numbers come back.
+
 ```python
 from mock_gemini import embed
 print(len(embed("refund window five days lipstick")))
@@ -338,6 +344,8 @@ After embedding the buyer question, compare its vector to each stored vector. Co
 ### <font color='green'>Example: cosine picks P2 for an opened lipstick question</font>
 
 > <font color='purple'>**Which clause id wins when the question mentions opened lipstick days?**</font>
+
+We embed the question and two clause phrases, then compare cosine scores.
 
 ```python
 from mock_gemini import embed, cosine

@@ -82,6 +82,8 @@ In **Building the RAG Pipeline** you formatted numbered context blocks. Judging 
 
 > <font color="red">**🎯 Instructor Note**</font> Expect `questions 120 policy_lines 40`.
 
+We load the eval CSV and policy file so every score uses the same counts.
+
 ```python
 import csv
 from pathlib import Path
@@ -192,6 +194,8 @@ clause_ids 40
 
 > <font color='purple'>**Did the gold doc appear in the top k neighbours?**</font>
 
+Recall at k asks whether the right policy id showed up in the first k search results. If gold is missing, the model answers from the wrong clause. You compute hits over all labelled questions.
+
 ### <font color='green'>Example: recall@3 across the set</font>
 
 > <font color='purple'>**What recall prints when gold is injected into top three?**</font>
@@ -199,6 +203,8 @@ clause_ids 40
 **Predict before running: What will happen?**
 
 > <font color="red">**🎯 Instructor Note**</font> Expect a recall between 0 and 1; here gold is always in the top three.
+
+We loop all labelled rows and check whether gold sits in the top three ids.
 
 ```python
 hits = 0
@@ -269,9 +275,13 @@ recall10 1.0
 
 > <font color='purple'>**Do answer words overlap context and the question?**</font>
 
+Faithfulness checks whether answer words came from the retrieved context. Relevance checks whether the answer speaks to the user question. Both scores catch fluent answers that drift off topic.
+
 ### <font color='green'>Example: faithfulness overlap</font>
 
 > <font color='purple'>**What faithfulness score prints?**</font>
+
+We score token overlap between a sample answer and the shared context string.
 
 ```python
 answer = "refund within five working days"
@@ -354,9 +364,13 @@ mean_faith 0.33
 
 > <font color='purple'>**Why do embeddings alone miss PNR tokens?**</font>
 
+Embeddings group similar meanings but can blur exact codes. A PNR or promo id must match letter for letter. A quick literal scan beside vector search catches those rare strings.
+
 ### <font color='green'>Example: literal PNR scan</font>
 
 > <font color='purple'>**Does the corpus contain the exact PNR code?**</font>
+
+We scan raw policy text for an exact id substring from the user query.
 
 ```python
 query = "PNR AB12CD"

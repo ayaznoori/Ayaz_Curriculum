@@ -72,6 +72,8 @@ flowchart LR
 
 > <font color='purple'>**You compared models on one hold-out split last session. Why might one split lie about rare late parcels?**</font>
 
+K-fold CV trains and scores on several different train slices. With only sixteen late parcels, one lucky split can look great or awful. Kiran needs the average across folds before telling Seller A to turn alerts off.
+
 ### <font color='green'>Example: five-fold F1 on Seller A features</font>
 
 > <font color='purple'>**What mean F1 and fold count print?**</font>
@@ -79,6 +81,8 @@ flowchart LR
 **Predict before running: What will happen?**
 
 > <font color="red">**🎯 Instructor Note**</font> Expect a small mean F1 near **0.08** and five fold scores, not a single lucky zero.
+
+The code runs five stratified folds and prints mean F1 plus how many scores returned.
 
 ```python
 import pandas as pd
@@ -154,9 +158,13 @@ holdout_f1 0.0
 
 > <font color='purple'>**If one fold had zero late parcels, would F1 still be meaningful?**</font>
 
+F1 needs some late parcels in the slice you score. Stratified folds copy the global late rate into each validation piece. That way no fold is empty of the rare class Kiran cares about.
+
 ### <font color='green'>Example: late rate on each validation fold</font>
 
 > <font color='purple'>**What validation late rates print?**</font>
+
+We loop each validation fold and print the late share inside it.
 
 ```python
 y = df["late_flag"]
@@ -228,9 +236,13 @@ print(df.groupby("zone")["late_flag"].mean().round(3).to_dict())
 
 > <font color='purple'>**Which inverse regularisation strength C should the pipeline try?**</font>
 
+Grid search tries a small list of C values instead of one guess. Each value is scored with cross-validation inside train only. The winner is what lifts F1 before anyone peeks at the final test fold.
+
 ### <font color='green'>Example: grid search on a scaler pipeline</font>
 
 > <font color='purple'>**What best C and CV score print?**</font>
+
+We wrap scaler plus logistic regression and let grid search pick C by CV F1.
 
 ```python
 from sklearn.pipeline import Pipeline
@@ -292,9 +304,13 @@ print(g.best_params_["clf__C"], round(g.best_score_, 2))
 
 > <font color='purple'>**How do we lift recall when only sixteen parcels are late?**</font>
 
+Class weights tell the model that missing a late parcel hurts more than a false alarm. Balanced weights up-weight the rare late rows during training. Kiran compares recall with and without that nudge on the same test slice.
+
 ### <font color='green'>Example: balanced class weights in the pipeline</font>
 
 > <font color='purple'>**What recall prints with and without weights?**</font>
+
+We train plain logistic regression and a balanced pipeline, then print recall on test.
 
 ```python
 from sklearn.metrics import recall_score

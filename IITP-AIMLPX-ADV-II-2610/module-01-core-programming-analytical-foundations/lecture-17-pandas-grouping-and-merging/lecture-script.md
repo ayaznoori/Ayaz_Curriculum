@@ -88,6 +88,8 @@ In SQL you already grouped rows with `GROUP BY` when you built order summaries. 
 
 > <font color='purple'>**Which three cities lead on total quantity?**</font>
 
+`groupby("city")` splits order lines by city key, then `.sum()` adds **quantity** inside each group into one total per city.
+
 **Predict before running: What will happen?**
 
 > <font color="red">**🎯 Instructor Note**</font> Expect Mumbai **92**, Pune **70**, Delhi **61**.
@@ -157,9 +159,13 @@ print(orders["city"].nunique(), int(by_city.sum()))
 
 > <font color='purple'>**Can one groupby return both total units and order count per city?**</font>
 
+Anika's slide needs volume and ticket count on the same table. **agg** lets one `groupby` run several named summaries—here a sum on **quantity** and a count on **order_id**—so she does not rebuild the city split twice.
+
 ### <font color='green'>Example: agg quantity and order count</font>
 
 > <font color='purple'>**What are Mumbai's total units and the largest order count across cities?**</font>
+
+Each tuple inside **agg** names an output column and picks the function; `.loc["Mumbai", "total_qty"]` reads one city cell from the combined table.
 
 **Predict before running: What will happen?**
 
@@ -225,9 +231,13 @@ print(round(orders["quantity"].mean(), 2))
 
 > <font color='purple'>**Which join keeps all **120** order rows when attaching product categories?**</font>
 
+Orders and products share **product_id**, but the join **how** rule decides whether unmatched rows survive. A **left** merge keeps every order line from the left table; an **inner** merge keeps only rows that find a match in products.
+
 ### <font color='green'>Example: inner vs left row count</font>
 
 > <font color='purple'>**Do inner and left merges both return **120** rows on this matched file?**</font>
+
+`merge(..., on="product_id", how=...)` stacks product columns beside orders; printing `len(inner)` and `len(left)` shows when keys are missing on messier exports.
 
 **Predict before running: What will happen?**
 
@@ -298,9 +308,13 @@ print(len(right), len(outer))
 
 > <font color='purple'>**How do you place cities on rows and categories on columns for quantity totals?**</font>
 
+Leadership wants a spreadsheet-style grid instead of a long order list. **pivot_table** puts **city** on rows, **category** on columns, and sums **quantity** where each pair meets, with **fill_value** dropping a zero into empty cells.
+
 ### <font color='green'>Example: quantity by city and category</font>
 
 > <font color='purple'>**What grid shape appears, and how many kurta units sold in Delhi?**</font>
+
+`wide.shape` reports rows by columns; `wide.loc["Delhi", "kurta"]` reads one summed cell from the pivot.
 
 **Predict before running: What will happen?**
 
