@@ -8,57 +8,66 @@ The lecture runs as four topics. Each topic ends with a quiz.
 
 | Topic | What we do | Learning objectives covered | Minutes |
 |:-:|:--|:--|:-:|
-| 1 | Import NumPy and build arrays | Apply import, from-import and alias forms to use a module's contents<br>Construct a NumPy array from a Python list or nested list | 28 |
-| 2 | Same-shape arithmetic | Apply elementwise arithmetic between two arrays of the same shape | 26 |
-| 3 | Replace a loop with vectors | Refactor a loop over a Python list into a vectorised array expression | 30 |
-| 4 | Slice and broadcast | Extract elements from a one-dimensional array using indexing, slicing and a step<br>Predict whether two array shapes broadcast, naming the resulting shape | 26 |
+| 1 | Import NumPy and build arrays | Apply import, from-import and alias forms to use a module's contents<br>Construct a NumPy array from a Python list or nested list | 30 |
+| 2 | Subtract week totals and drop the loop | Apply elementwise arithmetic between two arrays of the same shape<br>Refactor a loop over a Python list into a vectorised array expression | 32 |
+| 3 | Slice and step daily units | Extract elements from a one-dimensional array using indexing, slicing and a step | 28 |
+| 4 | Predict broadcast shapes | Predict whether two array shapes broadcast, naming the resulting shape | 20 |
 | — | Closing: Outcome & Summary | | 10 |
 | | **Total** | | **120** |
 
-> <font color="red">**🎯 Instructor Note**</font> Pace: Topic 3 contrasts a Python loop with `arr * 1.08`; Topic 4 ends with a `3×1` plus `1×4` broadcast sketch.
-> Upload `data/seller_a_daily_units.csv` to Colab for charts; cells below use short in-memory samples.
+> <font color="red">**🎯 Instructor Note**</font> Pace: Topic 2 contrasts loop and vector side by side; Topic 4 asks learners to say shapes aloud before every run.
+> Upload `data/shop_a_daily_units.csv` to Colab; cells below use short in-memory lists.
 
 ---
 
 ## <font color='blue'>Scenario</font>
 
-An **Ajio-style** fashion desk tracks Seller A's **SHOP-A** daily unit counts. **`data/seller_a_daily_units.csv`** holds **120** invented rows: `day_id`, `shop_code`, `order_date`, `units_sold`.
+A **Dunzo-style** quick-commerce desk dispatches **Seller A** inventory from **SHOP-A** across city zones. Meera tracks daily units before a five-day festival bonus lands on every zone at once.
 
-> <font color="red">**🎯 Instructor Note**</font> Ajio is only the setting. Colab notebook cells run the code below; error traces show `File "<cell>"`, line N.
+| Piece | Count or role | Why it matters today |
+|:--|:--|:--|
+| **Daily unit file** | **120** rows in `data/shop_a_daily_units.csv` | One row per day with `units_sold` and `city_zone` |
+| **Analyst Meera** | Owns the Colab notebook | She must change every day in one cell, not five loop indices |
+| **Dispatch screen** | Reads summed units | A one-index typo shows **44** on day five while the warehouse packed **45** |
+| **Manager** | Pauses the promo | Mismatched totals block Seller A until arrays replace duplicate loops |
+
+The CSV is invented for teaching. Topic cells use a five-day sample list; the file backs charts and mentor row checks.
+
+> <font color="red">**🎯 Instructor Note**</font> Dunzo is only the setting; do not claim it uses this file. Treat **today** in chat as **18 March 2026**.
 
 ---
 
 ## <font color='blue'>Problem Statement</font>
 
-Seller A's intern summed units with a loop in three cells. She changed the fee percent in cell two but left cell three on the old list, so the slide showed **412** units boosted while the chart still used **380**. She also tried `units + fee` when `units` was a list and `fee` was an array, and Colab raised a shape error.
+Meera kept five daily unit counts in a Python list. She wrote a loop to add a five-unit festival bonus, then duplicated the loop in a second notebook cell with a typo in the last index. The dispatch screen showed 27 units on day one but 44 on day five, while the warehouse packed for 45. The manager paused Seller A's promo until someone could update every day in one step.
 
-> <font color='purple'>**How do we import NumPy, store SHOP-A counts in arrays, replace the loop with vector steps, and predict broadcast shapes?**</font>
+> <font color='purple'>**How do import, arrays, vector steps, slices, and broadcast rules let Seller A change every day in one Colab cell without mismatched totals?**</font>
 
-> <font color="red">**🎯 Instructor Note**</font> Poll: "For twelve daily counts, is `counts * 1.08` faster than a Python loop?" Options: **loop**, **vector**, **same**. Give learners 30 seconds to respond in chat. Reveal in Closing.
+> <font color="red">**🎯 Instructor Note**</font> Poll: "To add five to every list item, is a Python loop faster to maintain than `arr + 5`? Options: **loop**, **vector**, **same**." Give learners 30 seconds to respond in chat. Reveal the answer in the Closing.
 
 ---
 
 ## <font color='blue'>What We Will Use</font>
 
-Runs in **Google Colab** with **NumPy**. Upload **`data/seller_a_daily_units.csv`** for mentors and charts.
+Runs in **Google Colab** with **NumPy** and uploaded `data/shop_a_daily_units.csv`. Last session you closed SQL CASE and NULL work; today you move the same careful "predict before run" habit to numeric arrays in Python.
 
 | Topic | Tools | In one line |
 |:-:|:--|:--|
-| 1 | `import numpy as np`, `np.array` | Load NumPy and pack lists into arrays |
-| 2 | `+`, `-`, `*` on matching shapes | Combine arrays element by element |
-| 3 | loop versus `* 1.08` | One expression updates every element |
-| 4 | slice `[start:stop:step]`, `.shape`, broadcast rules | Pick ranges and align shapes |
+| 1 | `import`, `from … import`, alias `as`, `np.array` | Load NumPy and pack lists into arrays |
+| 2 | `-`, `+` on matching shapes, compare to a `for` loop | Same-shape math without hand loops |
+| 3 | `[i]`, `[start:stop]`, `[::step]` | Read one day, a window, or every second day |
+| 4 | `.shape`, broadcast with row and column vectors | Say the output shape before adding |
 
 ---
 
-## <font color='blue'>How: Walking Through SHOP-A Daily Units</font>
+## <font color='blue'>How: Walking Through Seller A's Five-Day Bonus</font>
 
 ```mermaid
 flowchart LR
-    A["Topic 1<br>Import and<br>build"] --> B["Topic 2<br>Elementwise<br>math"]
-    B --> C["Topic 3<br>Loop to<br>vector"]
-    C --> D["Topic 4<br>Slice and<br>broadcast"]
-    D --> E["Closing<br>One fee<br>percent"]
+    A["Topic 1<br>Import and<br>build"] --> B["Topic 2<br>Subtract and<br>vectorise"]
+    B --> C["Topic 3<br>Slice and<br>step"]
+    C --> D["Topic 4<br>Broadcast<br>shapes"]
+    D --> E["Closing<br>One bonus<br>cell"]
     style A fill:#2563eb,stroke:#1d4ed8,color:#ffffff
     style B fill:#16a34a,stroke:#15803d,color:#ffffff
     style C fill:#d97706,stroke:#b45309,color:#ffffff
@@ -68,229 +77,303 @@ flowchart LR
 
 ---
 
-## <font color='blue'>Topic 1: Import NumPy and Build Arrays</font> `28 min`
+## <font color='blue'>Topic 1: Import NumPy and Build Arrays</font> `30 min`
 
-> <font color='purple'>**You used lists for product codes in Lists and String Handling. Why import NumPy for 120 unit counts?**</font>
+> <font color='purple'>**You already store counts in lists from Lists and String Handling. Why import NumPy before a promo week?**</font>
 
-### <font color='green'>Example: import and alias</font>
+### <font color='green'>Example: alias and first array</font>
+
+> <font color='purple'>**What type and shape does `nparr` return?**</font>
+
+**Predict before running: What will happen?**
+
+> <font color="red">**🎯 Instructor Note**</font> Expect `ndarray`, shape `(5,)`, dtype `int64`.
 
 ```python
 import numpy as np
-from math import sqrt
-units_list = [22, 31, 18, 27]
-units_arr = np.array(units_list)
-print(sqrt(16), units_arr.dtype, units_arr.shape)
+from numpy import array as nparr
+units_list = [22, 31, 28, 35, 40]
+units = nparr(units_list)
+print(type(units).__name__, units.shape, units.dtype)
 ```
 
 **Output**
 
 ```
-4.0 int64 (4,)
+ndarray (5,) int64
 ```
 
 #### <font color='#c2410c'>Code Explanation</font>
 
-- Line 1 loads NumPy as `np` while still importing `sqrt` from `math`.
-- Line 3 wraps the Python list as a one-dimensional array.
-- Line 4 prints a scalar root, the storage dtype, and the `(4,)` shape.
+- Line 1 imports the module under the usual `np` alias.
+- Line 2 shows a from-import with a shorter alias for one function.
+- Line 4 wraps the existing Python list without changing the numbers.
 
-### <font color='green'>Extending it: nested list to 2-D array</font>
+> <font color='green'>**Result**</font> The list becomes one typed block with shape metadata.
+
+<p align="center"><img src="images/01_first_ten_unit_bars.png" alt="Bar chart of first ten daily unit counts for Seller A" width="900"></p>
+
+### <font color='green'>Extending it: nested list to array</font>
+
+> <font color='purple'>**What shape appears for a 3 by 2 table of zone counts?**</font>
 
 ```python
-```python
-block = [[12, 15], [20, 18], [14, 16]]
-grid = np.array(block)
-print(grid.shape, grid[1, 0])
+zone_grid = np.array([[10, 12], [8, 9], [11, 13]])
+print(zone_grid.shape)
 ```
+
 **Output**
 
 ```
-(3, 2) 20
+(3, 2)
 ```
 
-<p align="center"><img src="images/01_servings_by_meal.png" alt="Line chart of sample Seller A daily units for Ajio-style desk" width="900"></p>
+> <font color='green'>**Result**</font> A nested list becomes a two-dimensional array with three rows and two columns.
 
 ### <font color='purple'>Quiz 1</font>
 
-**Question:** What does `import numpy as np` do?
+**Question:** Which line constructs a NumPy array from `units_list`?
 
 **Options:**
-- A) Installs Colab on your phone
-- B) Loads NumPy under the short name `np`
-- C) Converts every list to pandas
-- D) Deletes Python lists from memory
+- A) `list(units_list)`
+- B) `nparr(units_list)`
+- C) `units_list.shape`
+- D) `print(units_list)`
 
 **Correct Answer:** B
 
 **Explanation:**
-- **A)** Wrong: import does not install packages.
-- **B)** Correct: `as np` is an alias for the module.
-- **C)** Wrong: pandas is a separate library.
-- **D)** Wrong: lists still exist.
+- **A)** `list` keeps a plain list.
+- **B)** `nparr` wraps the list as an array.
+- **C)** Lists do not have `.shape`.
+- **D)** `print` only displays values.
 
 ---
 
-## <font color='blue'>Topic 2: Same-Shape Arithmetic</font> `26 min`
+## <font color='blue'>Topic 2: Subtract Week Totals and Drop the Loop</font> `32 min`
 
-> <font color='purple'>**How do we add a delivery fee to every count without `zip` in a loop?**</font>
+> <font color='purple'>**Two weeks of five-day totals sit in arrays. How do you see day-by-day lifts without typing five subtractions?**</font>
 
-### <font color='green'>Example: elementwise add</font>
+### <font color='green'>Example: elementwise difference</font>
+
+> <font color='purple'>**What are the first difference, last difference, and sum of differences?**</font>
+
+**Predict before running: What will happen?**
+
+> <font color="red">**🎯 Instructor Note**</font> Expect `2`, `2`, and total `6`.
 
 ```python
-import numpy as np
-units = np.array([10, 20, 30])
-fee = np.array([2, 2, 2])
-print(units + fee, units * fee)
+week_a = np.array([22, 31, 28, 35, 40])
+week_b = np.array([20, 29, 30, 33, 38])
+diff = week_a - week_b
+print(diff[0], diff[-1], int(diff.sum()))
 ```
 
 **Output**
 
 ```
-[12 22 32] [20 40 60]
+2 2 6
 ```
 
 #### <font color='#c2410c'>Code Explanation</font>
 
-- Lines 2-3 build two one-dimensional arrays of length three.
-- Line 4 adds and multiplies them elementwise in one step each.
+- Line 3 subtracts matching positions because both arrays have shape `(5,)`.
+- Line 4 reads the first and last slots, then sums every difference.
+
+> <font color='green'>**Result**</font> Seller A sees uniform +2 lifts on the ends with total six units gained across the week.
+
+<p align="center"><img src="images/02_thirty_day_unit_line.png" alt="Line chart of thirty daily unit counts for SHOP-A" width="900"></p>
+
+### <font color='green'>Extending it: loop versus vector bonus</font>
+
+> <font color='purple'>**Does the vector line match the loop's first and last bonus values?**</font>
+
+```python
+bonus = []
+for v in units_list:
+    bonus.append(v + 5)
+arr_bonus = np.array(units_list) + 5
+print(bonus[0], arr_bonus[0], arr_bonus[-1])
+```
+
+**Output**
+
+```
+27 27 45
+```
+
+> <font color='green'>**Result**</font> One expression `+ 5` replaces the loop and lands on 27 and 45, fixing Meera's mismatched fifth day.
 
 ### <font color='purple'>Quiz 2</font>
 
-**Question:** `np.array([1,2]) + np.array([3,4])` returns what shape?
+**Question:** Why must `week_a` and `week_b` share the same shape before `week_a - week_b`?
 
 **Options:**
-- A) `(2,)`
-- B) `(4,)`
-- C) `(2, 2)`
-- D) Error always
+- A) NumPy always returns strings
+- B) SQL requires joins first
+- C) Positions must pair one to one
+- D) CSV files must be sorted
 
-**Correct Answer:** A
+**Correct Answer:** C
 
 **Explanation:**
-- **A)** Correct: same-length 1-D arrays stay length 2.
-- **B)** Wrong: elements are not concatenated.
-- **C)** Wrong: no second dimension appears.
-- **D)** Wrong: matching shapes add fine.
+- **A)** Subtraction returns numbers, not strings.
+- **B)** SQL is unrelated inside this cell.
+- **C)** Elementwise ops need matching positions.
+- **D)** File order does not define array shape.
 
 ---
 
-## <font color='blue'>Topic 3: Replace a Loop with Vectors</font> `30 min`
+## <font color='blue'>Topic 3: Slice and Step Daily Units</font> `28 min`
 
-> <font color='purple'>**Can one line apply an 8% platform fee to every unit count?**</font>
+> <font color='purple'>**The manager only wants the middle three days and every second day for a chart. Which slices do you publish?**</font>
 
-### <font color='green'>Example: loop then vector</font>
+### <font color='green'>Example: index, slice, and step</font>
+
+> <font color='purple'>**What values appear for day one, days two to four, and every second day?**</font>
+
+**Predict before running: What will happen?**
+
+> <font color="red">**🎯 Instructor Note**</font> Expect `22`, `[31 28 35]`, and `[22 28 40]`.
 
 ```python
-import numpy as np
-counts = [40, 35, 50]
-boosted = []
-for c in counts:
-    boosted.append(round(c * 1.08))
-arr = np.array(counts)
-vector = np.round(arr * 1.08).astype(int)
-print(boosted, vector.tolist())
+print(units[0], units[1:4], units[::2])
 ```
 
 **Output**
 
 ```
-[43, 38, 54] [43, 38, 54]
+22 [31 28 35] [22 28 40]
 ```
 
-<p align="center"><img src="images/05_broadcast_demo.png" alt="Seller A units before and after eight percent fee using vector multiply" width="900"></p>
+#### <font color='#c2410c'>Code Explanation</font>
+
+- `units[0]` is the first day.
+- `units[1:4]` stops before index 4.
+- `units[::2]` takes every second element.
+
+> <font color='green'>**Result**</font> Three views come from one array without copying cells by hand.
+
+<p align="center"><img src="images/03_zone_row_counts.png" alt="Bar chart of row counts per city zone in the sample file" width="900"></p>
 
 ### <font color='purple'>Quiz 3</font>
 
-**Question:** Why refactor the loop to `arr * 1.08`?
+**Question:** Which slice returns every second element of `units`?
 
 **Options:**
-- A) One operator updates every element in C speed
-- B) It removes the need for arrays
-- C) It only works on strings
-- D) Colab cannot run loops
+- A) `units[::2]`
+- B) `units[2]`
+- C) `units[:2]`
+- D) `units.shape`
 
 **Correct Answer:** A
 
 **Explanation:**
-- **A)** Correct: vectorised ops run in compiled code.
-- **B)** Wrong: you still need an array.
-- **C)** Wrong: numeric arrays are required.
-- **D)** Wrong: loops work but are slower at scale.
+- **A)** Step two walks every second slot.
+- **B)** Index `2` is one element.
+- **C)** `:2` is only the first two.
+- **D)** `shape` reports size, not values.
 
 ---
 
-## <font color='blue'>Topic 4: Slice and Broadcast</font> `26 min`
+## <font color='blue'>Topic 4: Predict Broadcast Shapes</font> `20 min`
 
-> <font color='purple'>**How do we pick every second day and add a row of four fees?**</font>
+> <font color='purple'>**Zone grid is 3 by 2. A row vector `[1, 2]` must add to every row. What shape prints?**</font>
 
-### <font color='green'>Example: slice with step</font>
+### <font color='green'>Example: broadcast add</font>
+
+> <font color='purple'>**Name both output shapes before running.**</font>
+
+**Predict before running: What will happen?**
+
+> <font color="red">**🎯 Instructor Note**</font> Both lines should print `(3, 2)`.
 
 ```python
-import numpy as np
-days = np.array([12, 14, 16, 18, 20, 22])
-print(days[1:5:2], days[-1])
+zones = np.array([[10, 12], [8, 9], [11, 13]])
+adjust = np.array([1, 2])
+print((zones + adjust).shape)
+print((zones[:, 0:1] + adjust.reshape(1, 2)).shape)
 ```
 
 **Output**
 
 ```
-[14 18] 22
+(3, 2)
+(3, 2)
 ```
 
-### <font color='green'>Extending it: broadcast shapes</font>
+#### <font color='#c2410c'>Code Explanation</font>
 
-```python
-import numpy as np
-col = np.array([[1], [2], [3]])
-row = np.array([10, 20, 30, 40])
-print((col + row).shape)
-```
+- Line 3 stretches the length-two vector across three rows.
+- Line 4 keeps a column slice and reshapes the adjust vector to `(1, 2)` before add.
 
-**Output**
+> <font color='green'>**Result**</font> Learners can predict `(3, 2)` once they see which axis repeats.
 
-```
-(3, 4)
-```
-
-<p align="center"><img src="images/04_array_vs_list.png" alt="Seller A list versus NumPy array memory layout sketch" width="900"></p>
+<p align="center"><img src="images/04_units_histogram.png" alt="Histogram of daily units across one hundred twenty days" width="900"></p>
 
 ### <font color='purple'>Quiz 4</font>
 
-**Question:** `col` shape `(3,1)` plus `row` shape `(1,4)` gives what result shape?
+**Question:** `(3, 2)` plus `(1, 2)` broadcasts to which shape?
 
 **Options:**
-- A) `(3, 4)`
-- B) `(4, 3)`
-- C) `(3, 1)`
-- D) Cannot broadcast
+- A) `(2, 3)`
+- B) `(6,)`
+- C) `(3, 6)`
+- D) `(3, 2)`
 
-**Correct Answer:** A
+**Correct Answer:** D
 
 **Explanation:**
-- **A)** Correct: lengths 3 and 4 align to `3×4`.
-- **B)** Wrong: row/column order is not swapped.
-- **C)** Wrong: the row dimension expands.
-- **D)** Wrong: 1-sized axes broadcast.
+- **A)** Rows and columns do not swap.
+- **B)** Broadcast does not flatten to six.
+- **C)** Columns do not triple.
+- **D)** The row vector repeats across three rows.
 
 ---
 
 ## <font color='blue'>Closing: Outcome & Summary</font> `10 min`
 
-> <font color='green'>**Therefore,**</font> Seller A should keep units in `np.array`, use elementwise math for fees, and read `.shape` before adding a column to a row.
+> <font color='purple'>**Can Meera ship one bonus cell for every day?**</font>
+
+Yes. Arrays carry shape, subtraction and `+ 5` run without a hand loop, slices pick windows, and broadcast rules keep zone grids aligned.
 
 > <font color="red">**🎯 Instructor Note**</font> Poll answer: **vector**.
+
+```python
+ten = np.array(units_list * 2)
+print(round(float(ten.mean()), 1))
+```
+
+**Output**
+
+```
+31.2
+```
+
+#### <font color='#c2410c'>Code Explanation</font>
+
+- Doubles the five-day list in one array and reports the mean for the slide footer.
+
+### <font color='green'>Outcome</font>
+
+| | Lists with loops | NumPy vectors |
+|:--|:-:|:-:|
+| One change updates every day | Easy to miss one index | One `+ 5` line |
+| Shape visible before run | No | `.shape` prints first |
+
+> <font color='green'>**Therefore,**</font> Seller A should store promo-week units in `np.array`, refactor bonuses to vector steps, and name broadcast shapes before adding zone adjustments.
 
 ### <font color='green'>Summary</font>
 
 | Learning objective | Takeaway |
 |:--|:--|
-| Apply import, from-import and alias forms to use a module's contents | `import numpy as np` and `from math import sqrt` coexist in one notebook |
-| Construct a NumPy array from a Python list or nested list | Lists and nested lists become `ndarray` with `.shape` |
-| Apply elementwise arithmetic between two arrays of the same shape | `+` and `*` work position by position |
-| Refactor a loop over a Python list into a vectorised array expression | `arr * 1.08` replaces append-in-loop |
-| Extract elements from a one-dimensional array using indexing, slicing and a step | `[1:5:2]` and `-1` pick elements |
-| Predict whether two array shapes broadcast, naming the resulting shape | `(3,1) + (1,4)` becomes `(3,4)` |
-| **Practical value** | One Colab cell updates every SHOP-A day when the fee percent changes |
+| Apply import, from-import and alias forms to use a module's contents | `import numpy as np` and `from numpy import array as nparr` both load the toolkit. |
+| Construct a NumPy array from a Python list or nested list | Lists and nested lists become `ndarray` values with `.shape`. |
+| Apply elementwise arithmetic between two arrays of the same shape | `week_a - week_b` pairs positions without a loop. |
+| Refactor a loop over a Python list into a vectorised array expression | `np.array(units_list) + 5` replaces the append loop. |
+| Extract elements from a one-dimensional array using indexing, slicing and a step | `[0]`, `[1:4]`, and `[::2]` pick one day, a window, or alternating days. |
+| Predict whether two array shapes broadcast, naming the resulting shape | `(3, 2)` with `(1, 2)` repeats rows to stay `(3, 2)`. |
+| **Practical value** | Dispatch desks can refresh every city zone in one Colab run before the promo goes live. |
 
 ---
 

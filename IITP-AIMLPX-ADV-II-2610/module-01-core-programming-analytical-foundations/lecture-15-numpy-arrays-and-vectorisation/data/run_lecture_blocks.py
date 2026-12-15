@@ -5,34 +5,35 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
 import numpy as np
+from numpy import array as nparr
 
-servings_list = [140, 185, 160, 172, 198]
-servings_arr = np.array(servings_list)
-print("=== T1 list vs array type ===")
-print(type(servings_list[-1]).__name__, type(servings_arr[-1]).__name__)
-print("shape", servings_arr.shape, "dtype", servings_arr.dtype)
+units_list = [22, 31, 28, 35, 40]
+units = nparr(units_list)
+print("=== T1 import and array ===")
+print(type(units).__name__, units.shape, units.dtype)
 
-print("=== T1 index slice ===")
-print(servings_arr[0], servings_arr[1:3])
+week_a = np.array([22, 31, 28, 35, 40])
+week_b = np.array([20, 29, 30, 33, 38])
+diff = week_a - week_b
+print("=== T2 elementwise ===")
+print(diff[0], diff[-1], int(diff.sum()))
 
-all_servings = np.array([140, 185, 160, 172, 198, 205, 190, 210, 188, 176])
-print("=== T2 from list ===")
-print(len(all_servings), all_servings[2], all_servings[-1])
+bonus = []
+for v in units_list:
+    bonus.append(v + 5)
+arr_bonus = np.array(units_list) + 5
+print("=== T3 loop vs vector ===")
+print(bonus[0], arr_bonus[0], arr_bonus[-1])
 
-print("=== T3 vector add ten ===")
-bonus = all_servings + 10
-print(bonus[0], bonus[-1], bonus.mean())
+print("=== T4 slice step ===")
+print(units[0], units[1:4], units[::2])
 
-print("=== T3 broadcast scalar ===")
-scaled = all_servings * 1.05
-print(round(float(scaled[0]), 1), round(float(scaled.mean()), 1))
+zones = np.array([[10, 12], [8, 9], [11, 13]])
+adjust = np.array([1, 2])
+print("=== T5 broadcast ===")
+print((zones + adjust).shape)
+print((zones[:, 0:1] + adjust.reshape(1, 2)).shape)
 
-blocks = np.array([140, 150, 160])
-adjust = np.array([[0], [5], [10]])
-print("=== T3 broadcast columns ===")
-print((blocks.reshape(3, 1) + adjust).ravel()[:5])
-
-full = np.array([120, 132, 145, 150, 160, 158, 170, 180, 175, 190, 200, 210])
-print("=== T4 mean metric ===")
-print("mean", round(float(full.mean()), 1))
-print("max", int(full.max()), "above_170", int((full > 170).sum()))
+ten = np.array(units_list * 2)
+print("=== closing mean ===")
+print(round(float(ten.mean()), 1))

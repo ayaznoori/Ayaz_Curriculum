@@ -7,8 +7,8 @@
 flowchart TB
   CUR["<b>Current Session</b><br/>Pandas: Grouping and Merging"]
   Q["<b>The Big Question</b><br/><i>How do you total orders per city without double counting?</i>"]
-  CV["<b>Course use case</b><br/>Group and merge SHOP-A orders with product facts"]
-  RL["<b>Real-world example</b><br/>You merge two club attendance sheets by member id for an event report"]
+  CV["<b>Course use case</b><br/>Group 120 SHOP-A orders and attach 30 product rows"]
+  RL["<b>Real-world example</b><br/>You merge two event attendance sheets by member id for a report"]
 
   CUR ==> Q
   Q ==>|&nbsp;Used in the course&nbsp;| CV
@@ -29,14 +29,14 @@ flowchart TB
 
 ### <span style="color:#2F7DDE">What You'll Learn</span>
 
-Have you ever stared at a messy table and wondered what to fix first?
+Have you ever pasted a city total that was twice the real warehouse count?
 
 By the end of this session, you will be able to:
 
 - <span style="color:#D9660B">**Group**</span> City totals with split-apply-combine.
-- <span style="color:#D9660B">**Aggregate**</span> More than one metric per city.
-- <span style="color:#D9660B">**Merge**</span> Orders to products on a shared key.
-- <span style="color:#D9660B">**Compare**</span> Inner versus left join row counts.
+- <span style="color:#D9660B">**Aggregate**</span> More than one metric per city with `.agg`.
+- <span style="color:#D9660B">**Merge**</span> Orders to products on `product_id`.
+- <span style="color:#D9660B">**Reshape**</span> A city-by-category grid with `pivot_table`.
 
 > <span style="color:#2F7DDE">**Topics you will meet:**</span> Split-apply-combine; groupby; Several aggregations; Merge; Join types; pivot_table.
 >
@@ -46,23 +46,21 @@ By the end of this session, you will be able to:
 
 ### <span style="color:#2F7DDE">Why You Are Learning This Topic</span>
 
-Seller A ships many small parcels each week. One missing note or duplicate row can change a zone summary.
+Anika on an Ajio-style marketplace desk showed Mumbai at **184** units because Excel double-counted a subtotal. Cleaned orders need **92** from `groupby`, and product categories must attach without dropping order rows on messier files.
 
-This session gives you a checklist before any chart or model.
-
-> <span style="color:#2F7DDE">**Think about it:**</span> Would you trust a average computed on duplicate rows?
+> <span style="color:#2F7DDE">**Think about it:**</span> Which join keeps every order row when a product id might be missing?
 
 ---
 
-### <span style="color:#2F7DDE">Seller A desk puzzle</span>
+### <span style="color:#2F7DDE">Before and after the fix</span>
 
-| Step | You want |
-|:--|:--|
-| 1 | Know what one row means |
-| 2 | See which columns have blanks |
-| 3 | Send a clean table forward |
+| City | Wrong slide | After `groupby` |
+|:--|:-:|:-:|
+| Mumbai | 184 | 92 |
+| Pune | 70 | 70 |
+| Delhi | 61 | 61 |
 
 <span style="color:#D9660B">**Wonder about this:**</span>
 
-- How many rows disappear when duplicates leave?
-- Which fill value keeps typical pack times honest?
+- How does `pivot_table` differ from copying cells in Excel?
+- When would `inner` merge drop orders that `left` keeps?

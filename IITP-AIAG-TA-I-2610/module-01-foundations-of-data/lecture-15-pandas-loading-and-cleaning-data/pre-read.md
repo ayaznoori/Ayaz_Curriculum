@@ -6,9 +6,9 @@
 %%{init: {'flowchart': {'nodeSpacing': 45, 'rankSpacing': 55, 'padding': 20}}}%%
 flowchart TB
   CUR["<b>Current Session</b><br/>Pandas: Loading and Cleaning Data"]
-  Q["<b>The Big Question</b><br/><i>How do you open a messy product file without breaking filters?</i>"]
-  CV["<b>Course use case</b><br/>Load and clean 120 SHOP-A catalogue rows before upload"]
-  RL["<b>Real-world example</b><br/>You fix a downloaded marks sheet before sharing it with your study group"]
+  Q["<b>The Big Question</b><br/><i>How do you open a messy SHOP-A catalogue without breaking filters?</i>"]
+  CV["<b>Course use case</b><br/>Load and clean 120 listing rows before portal upload"]
+  RL["<b>Real-world example</b><br/>You fix a club membership sheet before sharing dues totals"]
 
   CUR ==> Q
   Q ==>|&nbsp;Used in the course&nbsp;| CV
@@ -29,14 +29,14 @@ flowchart TB
 
 ### <span style="color:#2F7DDE">What You'll Learn</span>
 
-Have you ever stared at a messy table and wondered what to fix first?
+Have you ever filtered a price column and gotten rows that do not match the spreadsheet?
 
 By the end of this session, you will be able to:
 
-- <span style="color:#D9660B">**Load**</span> A comma-separated seller file into a Colab table.
-- <span style="color:#D9660B">**Inspect**</span> Row count, names, and types before filtering.
-- <span style="color:#D9660B">**Filter**</span> Rows with a true-false mask on one column.
-- <span style="color:#D9660B">**Convert**</span> Price text into numbers safely.
+- <span style="color:#D9660B">**Load**</span> A comma-separated file into a Colab DataFrame.
+- <span style="color:#D9660B">**Inspect**</span> Row count, names, and dtypes before filtering.
+- <span style="color:#D9660B">**Filter**</span> Rows with a boolean mask on one column.
+- <span style="color:#D9660B">**Report**</span> How many rows `dropna` removes after coercion.
 
 > <span style="color:#2F7DDE">**Topics you will meet:**</span> Load a CSV; Inspect a DataFrame; Filter rows; Change column types; Drop missing values; Rename columns.
 >
@@ -46,23 +46,19 @@ By the end of this session, you will be able to:
 
 ### <span style="color:#2F7DDE">Why You Are Learning This Topic</span>
 
-Seller A ships many small parcels each week. One missing note or duplicate row can change a zone summary.
+Priya on a Myntra-style seller desk received **120** SHOP-A listings with **45** blank prices. She filtered before converting types and the upload portal rejected her file during a live sale.
 
-This session gives you a checklist before any chart or model.
+This session is the checklist: load, inspect, coerce, filter, drop blanks, rename.
 
-> <span style="color:#2F7DDE">**Think about it:**</span> Would you trust a average computed on duplicate rows?
+> <span style="color:#2F7DDE">**Think about it:**</span> Would you trust a premium kurta count computed before blank prices become NaN?
 
 ---
 
 ### <span style="color:#2F7DDE">Seller A desk puzzle</span>
 
-| Step | You want |
-|:--|:--|
-| 1 | Know what one row means |
-| 2 | See which columns have blanks |
-| 3 | Send a clean table forward |
+Priya's Friday export has kurta, dupatta, top, and jeans rows. Leadership wants kurtas priced at **500** rupees or more, but only after prices are numeric.
 
 <span style="color:#D9660B">**Wonder about this:**</span>
 
-- How many rows disappear when duplicates leave?
-- Which fill value keeps typical pack times honest?
+- How many rows remain after blank prices are dropped?
+- Which call shows dtypes fastest: `head` or `dtypes`?

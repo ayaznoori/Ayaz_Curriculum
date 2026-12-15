@@ -22,13 +22,16 @@ The lecture runs as four topics. Each topic ends with a quiz.
 
 ## <font color='blue'>Scenario</font>
 
-| Desk | What breaks if numbers stay in plain lists |
-|:--|:--|
-| **Dunzo-style** quick-commerce dispatch for Seller A **SHOP-A** | A five-day bonus must hit every zone row at once |
-| Analyst Meera | She edits one loop cell but not the copy-paste twin |
-| Manager | Monday slide shows two different unit totals |
+A **Dunzo-style** quick-commerce desk dispatches **Seller A** inventory from **SHOP-A** across city zones. Meera tracks daily units before a five-day festival bonus lands on every zone at once.
 
-The **120** daily unit rows in `data/shop_a_daily_units.csv` are invented for teaching. Topic cells use five-day samples; the CSV backs charts and mentor checks.
+| Piece | Count or role | Why it matters today |
+|:--|:--|:--|
+| **Daily unit file** | **120** rows in `data/shop_a_daily_units.csv` | One row per day with `units_sold` and `city_zone` |
+| **Analyst Meera** | Owns the Colab notebook | She must change every day in one cell, not five loop indices |
+| **Dispatch screen** | Reads summed units | A one-index typo shows **44** on day five while the warehouse packed **45** |
+| **Manager** | Pauses the promo | Mismatched totals block Seller A until arrays replace duplicate loops |
+
+The CSV is invented for teaching. Topic cells use a five-day sample list; the file backs charts and mentor row checks.
 
 > <font color="red">**🎯 Instructor Note**</font> Dunzo is only the setting; do not claim it uses this file. Treat **today** in chat as **18 March 2026**.
 
