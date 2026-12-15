@@ -6,9 +6,9 @@
         %%{init: {'flowchart': {'nodeSpacing': 45, 'rankSpacing': 55, 'padding': 20}}}%%
         flowchart TB
           CUR["<b>Current Session</b><br/>Cross-Validation, Tuning, Pipelines and Rare Classes"]
-          Q["<b>The Big Question</b><br/><i>Why cross-validate?</i>"]
-          CV["<b>Course use case</b><br/>Run stratified CV and a pipeline grid on SHOP-A rows"]
-          RL["<b>Real-world example</b><br/>Five short quizzes instead of one lucky guess"]
+          Q["<b>The Big Question</b><br/><i>Why does one offline test score lie when late parcels are rare?</i>"]
+          CV["<b>Course use case</b><br/>Run stratified five-fold CV and a pipeline grid on **120** SHOP-A parcel rows"]
+          RL["<b>Real-world example</b><br/>A data lead reports mean CV F1 instead of one lucky split before shipping alerts"]
 
           CUR ==> Q
           Q ==>|&nbsp;Used in the course&nbsp;| CV
@@ -27,16 +27,17 @@
 
         ### <span style="color:#2F7DDE">What You'll Learn</span>
 
-        Have you ever trusted one practice test score?
+        Why does one offline test score lie when late parcels are rare?
 
         By the end of this session, you will be able to:
 
-        - <span style="color:#D9660B">**practice**</span> one skill from the topic list.
-- <span style="color:#D9660B">**read**</span> outputs before trusting a score.
-- <span style="color:#D9660B">**explain**</span> the idea in plain words.
-- <span style="color:#D9660B">**apply**</span> the step on Seller A rows.
+        - <span style="color:#D9660B">**Average**</span> five fold F1 scores on Seller A parcel features
+- <span style="color:#D9660B">**Check**</span> late rate on every validation fold
+- <span style="color:#D9660B">**Tune**</span> inverse regularisation C with `GridSearchCV`
+- <span style="color:#D9660B">**Chain**</span> scaling and logistic regression in one `Pipeline`
+- <span style="color:#D9660B">**Balance**</span> recall on sixteen rare late parcels with class weights
 
-        > <span style="color:#2F7DDE">**Topics you will meet:**</span> k-fold cross-validation; Stratified splitting; Grid search tuning; Scikit-learn Pipeline; Class weights and resampling.
+        > <span style="color:#2F7DDE">**Topics you will meet:**</span> k-fold cross-validation; stratified splitting; grid search tuning; scikit-learn Pipeline; class weights
         >
         > Join the session to learn each of these in detail.
 
@@ -44,20 +45,13 @@
 
         ### <span style="color:#2F7DDE">Why You Are Learning This Topic</span>
 
-        One split overstated quality.
-
-        A <span style="color:#D9660B">**pipeline**</span> chains scaler and model steps.
+        When only one in eight parcels is late, a single train-test split can read F1 **0.0** even when the model still helps. Cross-validation, stratified folds, pipelines, and class weights are how Flipkart-style desks report honest scores before turning alerts on or off.
 
         ---
 
-        ### <span style="color:#2F7DDE">CV Puzzle</span>
+        ### <span style="color:#2F7DDE">Parcel Alert Puzzle</span>
 
-        | folds | 5 |
-        |:--|:--|
+        Seller A ships from shop code **SHOP-A**. The desk works on invented parcel rows for teaching only.
 
+        > <span style="color:#D9660B">**Wonder about this:**</span> What would you check before trusting one offline score?
 
-        ---
-
-        ### <span style="color:#2F7DDE">One Question to Carry Into the Session</span>
-
-        Where does the scaler fit in CV?
