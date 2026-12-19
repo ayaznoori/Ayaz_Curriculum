@@ -8,61 +8,77 @@ The lecture runs as four topics. Each topic ends with a quiz.
 
 | Topic | What we do | Learning objectives covered | Minutes |
 |:-:|:--|:--|:-:|
-| 1 | Keep every order and show the city total beside it | Explain what the OVER clause gives that GROUP BY cannot<br>Compute an aggregate alongside each detail row using a window function | 28 |
-| 2 | Number orders within each category | Apply ROW_NUMBER, RANK and DENSE_RANK to rank rows within a partition | 26 |
-| 3 | Handle ties and pick the top 2 orders per category | Compare ROW_NUMBER, RANK and DENSE_RANK on tied values<br>Retrieve the top N rows per group using a ranked subquery | 30 |
-| 4 | Fix totals that are wrong on every row | Debug a window query returning wrong totals because PARTITION BY is missing | 26 |
+| 1 | Keep the rows, add the total | Explain what the OVER clause gives that GROUP BY cannot<br>Compute an aggregate alongside each detail row using a window function | 30 |
+| 2 | Rank rows inside a group | Apply ROW_NUMBER, RANK and DENSE_RANK to rank rows within a partition | 24 |
+| 3 | Ties and the top sellers | Compare ROW_NUMBER, RANK and DENSE_RANK on tied values<br>Retrieve the top N rows per group using a ranked subquery | 32 |
+| 4 | Find the missing PARTITION BY | Debug a window query returning wrong totals because PARTITION BY is missing | 24 |
 | — | Closing: Outcome & Summary | | 10 |
 | | **Total** | | **120** |
 
-> <font color="red">**🎯 Instructor Note**</font> Pace: spend the time in Topic 3 on the bag orders, where three functions give three different columns for the same values.
-> Keep the plain `ROW_NUMBER` example in Topic 2 brisk, because the numbers restart for each category in a way learners see at once.
+> <font color="red">**🎯 Instructor Note**</font> Pace: Topic 1 sets the idea, so let learners compare the GROUP BY result and the OVER result side by side. Topic 3 carries the most new syntax; take time on the tied rows.
+> In Topic 4, ask learners to spot the wrong total before you show the fix.
 
 ---
 
 ## <font color='blue'>Scenario</font>
 
-A **Snapdeal-style marketplace** gives Seller A one flat order export, `seller_a_sales`, with 111 rows: one row per order that has a listed product and a known buyer. Each row holds the city, the category, the product title and `order_value_rs`, which is quantity times price. The 111 rows add up to ₹151,505.
+A **Nykaa-style** fashion app asks Seller A's **SHOP-A** analyst for a "best sellers by category" page. This is the conversation on Wednesday:
 
-**The one risk:** a window total with a missing `PARTITION BY` still runs, and the same wrong number appears on every row, so the report looks tidy while every figure is wrong.
+> **Owner:** I want each product with its category total, and the top 2 products in every category.
+>
+> **Analyst:** The report runs. The category total is the same number on every row, and only one product has rank 1.
+>
+> **Owner:** And Kurta has two products tied for second place. Why is only one of them on the page?
 
-> <font color="red">**🎯 Instructor Note**</font> The marketplace is only the setting; do not claim any company uses this data. It is invented for teaching, and `data/seller_a_sales.sql` is the Joins session's order, product and buyer tables joined once. Use **MySQL Workbench** with **MySQL 8.0** or later, or **SQLite** 3.39 or later. Treat **today** in chat as **15 March 2026**.
+The sales table is invented for teaching: 24 products with units sold and revenue, summed from the 120 orders you already know.
+
+> <font color="red">**🎯 Instructor Note**</font> Nykaa is only the setting; do not claim it uses this data. Use **SQLite** (3.25 or later) or **MySQL Workbench** (MySQL 8.0 or later); load `data/shop_a_windows.sql` first.
+> Treat **today** in chat as **15 March 2026**.
 
 ---
 
 ## <font color='blue'>Problem Statement</font>
 
-Seller A's analyst needed each order next to its city total. She used `GROUP BY`, and the 111 order rows collapsed into 8 city rows. She then ranked bag orders with `ROW_NUMBER`, and two orders of ₹2,097 got different positions, 2 and 3, so one of them looked worse for no reason. For the top 2 orders per category she put the rank in `WHERE`, and the query stopped with an error. When she swapped to `RANK` she got 20 rows instead of 12. Her last "category total" column showed ₹151,505 on every row, even for a category worth ₹14,382.
+Seller A's analyst built the best-sellers report with queries that ran cleanly. The category total showed 173 on every row, so each share looked tiny: Cotton Kurta Red showed 20.8% instead of 50.7%. All 24 products were ranked in one list, so only one product held rank 1. The "top 2 per category" list kept 12 rows, and a Kurta product tied for second place quietly disappeared. The owner almost cut the stock of a product that is a joint second-best seller.
 
-> <font color='purple'>**How do we keep every order row and still show a group total or a rank, and pick the top 2 per category without errors or surprises?**</font>
+> <font color='purple'>**How do you show each row next to its group's total, rank rows inside each group, handle tied values, and keep the top rows of every group?**</font>
 
-> <font color="red">**🎯 Instructor Note**</font> Poll: "Two bag orders tie for second place at ₹2,097. Under RANK, what rank does the next bag order, ₹1,497, get: 3, 4 or 5?" Give learners 30 seconds to respond in chat. Reveal the answer in the Closing.
+> <font color="red">**🎯 Instructor Note**</font> Poll: "Kurta units sold are 36, 12, 12, 5. Under RANK, what rank does the product with 5 units get: 3, 4 or 5?" Give learners 30 seconds to respond in chat. Reveal the answer in the Closing.
 
 ---
 
 ## <font color='blue'>What We Will Use</font>
 
-You grouped rows in Aggregation and GROUP BY, put a `SELECT` in the `FROM` clause in Subqueries Contd and CASE WHEN, and put a query in the `SELECT` list in Self and Cross Joins with Subqueries. This session adds the `OVER` clause, which lets an aggregate or a rank sit beside every row.
+In Aggregation and GROUP BY you collapsed rows into one row per group. In Subqueries Contd and CASE WHEN you put a query in the `FROM` clause as a derived table. Today you run every query in **SQLite** or **MySQL Workbench**.
 
 | Topic | Tools | In one line |
 |:-:|:--|:--|
-| 1 | `SUM(...) OVER (PARTITION BY ...)`, `COUNT`, `MAX` | Put a group figure next to each order row |
-| 2 | `ROW_NUMBER()`, `RANK()`, `DENSE_RANK()`, `ORDER BY` inside `OVER` | Number rows, restarting for each group |
-| 3 | Tie-breaker in `ORDER BY`, ranked subquery in `FROM`, `WHERE rn <= N` | Compare tie handling and keep the top rows per group |
-| 4 | `GROUP BY` as a cross-check | Spot a missing `PARTITION BY` by comparing totals |
+| 1 | `OVER ( )`, `PARTITION BY`, `SUM` as a window function | Put a group total next to every detail row |
+| 2 | `ROW_NUMBER()`, `RANK()`, `DENSE_RANK()`, `ORDER BY` inside `OVER` | Number the rows of each group from the best to the worst |
+| 3 | Tie behaviour, a ranked derived table, `WHERE rank <= N` | Keep the top N rows of every group |
+| 4 | `PARTITION BY` check against a `GROUP BY` total | Catch a window total that ignores the groups |
 
-Open `data/seller_a_sales.sql` in Workbench or SQLite and run it once. It builds one table with 111 rows.
+Load the tables once: open `data/shop_a_windows.sql` in your tool and execute it.
+
+| Table | Rows | Columns | Note |
+|:--|:-:|:--|:--|
+| `shop_a_product_sales` | 24 | `product_id`, `title`, `category_name`, `units_sold`, `revenue_rs` | New: orders, catalog and categories summed per product, saved as one table |
+| `shop_a_orders` | 120 | `order_id`, `shop_code`, `product_id`, `buyer_id`, `qty`, `order_date`, `coupon_code`, `discount_rupees` | Source of the units; same as the last session |
+| `shop_a_catalog`, `shop_a_categories`, `shop_a_buyers` | 30, 8, 36 | as before | Loaded for reference |
+
+> <font color="red">**🎯 Instructor Note**</font> `shop_a_product_sales` has no never-sold products and no retired product ids, so its 173 units and ₹124498 match the INNER JOIN total from Self and Cross Joins with Subqueries.
+> Run `SELECT sqlite_version();` first: window functions need SQLite 3.25 or later.
 
 ---
 
-## <font color='blue'>How: Walking Through Seller A's Order Export</font>
+## <font color='blue'>How: Walking Through the Best-Sellers Page</font>
 
 ```mermaid
 flowchart LR
-    A["Topic 1<br>OVER keeps<br>every row"] --> B["Topic 2<br>Rank within<br>a category"]
-    B --> C["Topic 3<br>Ties and<br>top 2 per group"]
+    A["Topic 1<br>OVER keeps rows,<br>adds the total"] --> B["Topic 2<br>ROW_NUMBER, RANK,<br>DENSE_RANK"]
+    B --> C["Topic 3<br>Ties and<br>top N per group"]
     C --> D["Topic 4<br>Missing<br>PARTITION BY"]
-    D --> E["Closing<br>Top 2 with<br>category share"]
+    D --> E["Closing<br>Best sellers<br>the owner can use"]
     style A fill:#2563eb,stroke:#1d4ed8,color:#ffffff
     style B fill:#16a34a,stroke:#15803d,color:#ffffff
     style C fill:#d97706,stroke:#b45309,color:#ffffff
@@ -72,790 +88,743 @@ flowchart LR
 
 ---
 
-## <font color='blue'>Topic 1: Keep Every Order and Show the City Total Beside It</font> `28 min`
+## <font color='blue'>Topic 1: Keep the Rows, Add the Total</font> `30 min`
 
-> <font color='purple'>**GROUP BY gave one row per city and lost the orders. How do we keep every order and still show its city total?**</font>
+> <font color='purple'>**GROUP BY gave one row per category and hid the products. How do you keep every product row and still show the category total beside it?**</font>
 
-In Aggregation and GROUP BY, `SUM` with `GROUP BY` squashed many rows into one per group. A **window function** writes the same `SUM`, but adds `OVER (...)`, and the rows stay. `PARTITION BY city` inside `OVER` splits the rows into city groups for the calculation, as `GROUP BY city` would, without collapsing them.
+In Aggregation and GROUP BY, `GROUP BY` collapsed many rows into one row per group. A **window function** computes an aggregate over a group of rows, but keeps every row. The `OVER` clause says which rows belong to the window, and `PARTITION BY` splits them into groups.
 
-### <font color='green'>Example: GROUP BY against OVER for two cities</font>
+### <font color='green'>Example: GROUP BY first</font>
 
-> <font color='purple'>**What do Ahmedabad and Chennai look like with GROUP BY, and then with OVER?**</font>
+> <font color='purple'>**What are the units sold per category?**</font>
 
 **Predict before running: What will happen?**
 
-> <font color="red">**🎯 Instructor Note**</font> Expect **2** rows from `GROUP BY` and **18** rows from `OVER`: 8 Ahmedabad orders and 10 Chennai orders. A common wrong guess is that both return 2 rows.
+> <font color="red">**🎯 Instructor Note**</font> Expect 7 rows, one per category, and no product names. Tee, Dupatta and Shoes tie at 19 units, so the query needs `category_name` as a tie-breaker.
 
 ```sql
-SELECT city, COUNT(*) AS orders, SUM(order_value_rs) AS city_total
-FROM seller_a_sales
-WHERE city IN ('Ahmedabad', 'Chennai')
-GROUP BY city
-ORDER BY city;
+SELECT category_name,
+  SUM(units_sold) AS category_units
+FROM shop_a_product_sales
+GROUP BY category_name
+ORDER BY category_units DESC, category_name;
 ```
 
 **Output**
 
 ```
-+-----------+--------+------------+
-| city      | orders | city_total |
-+-----------+--------+------------+
-| Ahmedabad | 8      | 7840       |
-| Chennai   | 10     | 16881      |
-+-----------+--------+------------+
++---------------+----------------+
+| category_name | category_units |
++---------------+----------------+
+| Kurta         | 71             |
+| Jeans         | 30             |
+| Dupatta       | 19             |
+| Shoes         | 19             |
+| Tee           | 19             |
+| Bag           | 9              |
+| Saree         | 6              |
++---------------+----------------+
 ```
 
+> <font color='green'>**Result**</font> Seven rows and 173 units in all. The product rows are gone: you cannot see which product sold the 19 Tee units.
+
+### <font color='green'>Example: the same total with OVER</font>
+
+> <font color='purple'>**Can Tee and Jeans products keep their own rows and also show their category total?**</font>
+
+**Predict before running: What will happen?**
+
+> <font color="red">**🎯 Instructor Note**</font> Expect 7 rows (4 Tee products and 3 Jeans products). The category total repeats on each row: 19 for Tee and 30 for Jeans.
+
 ```sql
-SELECT order_id, city, order_value_rs,
-  SUM(order_value_rs) OVER (PARTITION BY city) AS city_total
-FROM seller_a_sales
-WHERE city IN ('Ahmedabad', 'Chennai')
-ORDER BY city, order_id;
+SELECT category_name, title, units_sold,
+  SUM(units_sold) OVER (PARTITION BY category_name)
+    AS category_units
+FROM shop_a_product_sales
+WHERE category_name IN ('Tee', 'Jeans')
+ORDER BY category_name, units_sold DESC, product_id;
 ```
 
 **Output**
 
 ```
-+----------+-----------+----------------+------------+
-| order_id | city      | order_value_rs | city_total |
-+----------+-----------+----------------+------------+
-| 1010     | Ahmedabad | 249            | 7840       |
-| 1044     | Ahmedabad | 899            | 7840       |
-| 1074     | Ahmedabad | 1950           | 7840       |
-| 1083     | Ahmedabad | 897            | 7840       |
-| 1093     | Ahmedabad | 2397           | 7840       |
-| 1102     | Ahmedabad | 450            | 7840       |
-| 1115     | Ahmedabad | 499            | 7840       |
-| 1120     | Ahmedabad | 499            | 7840       |
-| 1007     | Chennai   | 1498           | 16881      |
-| 1019     | Chennai   | 1299           | 16881      |
-| 1020     | Chennai   | 1199           | 16881      |
-| 1022     | Chennai   | 3597           | 16881      |
-| 1041     | Chennai   | 1598           | 16881      |
-| 1071     | Chennai   | 2398           | 16881      |
-| 1073     | Chennai   | 1047           | 16881      |
-| 1086     | Chennai   | 598            | 16881      |
-| 1098     | Chennai   | 650            | 16881      |
-| 1112     | Chennai   | 2997           | 16881      |
-+----------+-----------+----------------+------------+
++---------------+----------------------+------------+----------------+
+| category_name |        title         | units_sold | category_units |
++---------------+----------------------+------------+----------------+
+| Jeans         | Slim Fit Jeans Blue  | 21         | 30             |
+| Jeans         | Straight Jeans Black | 5          | 30             |
+| Jeans         | Denim Jeans Grey     | 4          | 30             |
+| Tee           | Round Neck Tee White | 12         | 19             |
+| Tee           | Graphic Tee Black    | 3          | 19             |
+| Tee           | Polo T-Shirt Green   | 2          | 19             |
+| Tee           | Striped Tee Navy     | 2          | 19             |
++---------------+----------------------+------------+----------------+
 ```
 
 #### <font color='#c2410c'>Code Explanation</font>
 
-- **Line 2 (second query)** `SUM(order_value_rs) OVER (PARTITION BY city)` adds the order values of each city and writes the total on every row of that city.
-- **Line 4** `WHERE` keeps the two cities. It runs first, so the window sees only these rows.
-- **Line 5** `ORDER BY city, order_id` fixes the output order.
+- **Line 2** `SUM(units_sold)` is the same function as before, but followed by `OVER`, so it does not collapse rows.
+- **Line 2** `OVER (PARTITION BY category_name)` splits the rows into one window per category. Each row sees the total of its own window.
+- **Lines 5–6** `WHERE` keeps two categories, and `ORDER BY` lists each category's products from best to worst.
 
-> <font color='green'>**Result**</font> `GROUP BY` returns **2** rows, and `OVER` returns **18**. Every Ahmedabad order shows ₹7,840 and every Chennai order shows ₹16,881. **OVER keeps the detail rows and adds the group figure; GROUP BY cannot do both.**
+> <font color='green'>**Result**</font> All 7 product rows stay, and each carries its category total: 19 for Tee, 30 for Jeans. These match the GROUP BY totals above.
 
-<p align="center"><img src="images/01_group_by_vs_over.png" alt="Left panel: GROUP BY gives 2 bars, Ahmedabad 7,840 and Chennai 16,881 rupees. Right panel: OVER gives 18 order bars, 8 for Ahmedabad and 10 for Chennai, each labelled with its city total" width="900"></p>
+<p align="center"><img src="images/01_group_by_versus_over.png" alt="Two bar charts: GROUP BY gives 7 category totals, while OVER keeps all 8 Kurta product rows and shows the Kurta total of 71 on each" width="900"></p>
 
-> <font color='#b45309'>**Common mistake**</font> `WHERE` runs before the window, so a filter that removes some of a city's orders also shrinks `city_total`. Filter on whole groups, or filter after the window as in Topic 3.
+### <font color='green'>Extending it: each row as a share of its group</font>
 
-### <font color='green'>Extending it: each order's share of its city</font>
+> <font color='purple'>**What share of the Kurta category does each Kurta product hold?**</font>
 
-> <font color='purple'>**What percentage of Ahmedabad's total does each order make up?**</font>
-
-**Predict before running: What will happen?**
-
-> <font color="red">**🎯 Instructor Note**</font> Expect 8 rows with the same 7,840 beside each and percentages that add up to about 100. The biggest share should be order 1093.
+> <font color="red">**🎯 Instructor Note**</font> Ask learners to predict Cotton Kurta Red's share: 36 of 71 is about half. This division is only possible because the detail row and the total sit on one row.
 
 ```sql
-SELECT order_id, order_value_rs,
-  SUM(order_value_rs) OVER (PARTITION BY city) AS city_total,
-  ROUND(100.0 * order_value_rs / SUM(order_value_rs) OVER (PARTITION BY city), 1) AS pct_of_city
-FROM seller_a_sales
-WHERE city = 'Ahmedabad'
-ORDER BY order_id;
+SELECT title, units_sold,
+  SUM(units_sold) OVER (PARTITION BY category_name)
+    AS category_units,
+  ROUND(100.0 * units_sold /
+    SUM(units_sold) OVER (PARTITION BY category_name), 1)
+    AS pct_of_category
+FROM shop_a_product_sales
+WHERE category_name = 'Kurta'
+ORDER BY units_sold DESC, product_id;
 ```
 
 **Output**
 
 ```
-+----------+----------------+------------+-------------+
-| order_id | order_value_rs | city_total | pct_of_city |
-+----------+----------------+------------+-------------+
-| 1010     | 249            | 7840       | 3.2         |
-| 1044     | 899            | 7840       | 11.5        |
-| 1074     | 1950           | 7840       | 24.9        |
-| 1083     | 897            | 7840       | 11.4        |
-| 1093     | 2397           | 7840       | 30.6        |
-| 1102     | 450            | 7840       | 5.7         |
-| 1115     | 499            | 7840       | 6.4         |
-| 1120     | 499            | 7840       | 6.4         |
-+----------+----------------+------------+-------------+
++-----------------------+------------+----------------+-----------------+
+|         title         | units_sold | category_units | pct_of_category |
++-----------------------+------------+----------------+-----------------+
+| Cotton Kurta Red      | 36         | 71             | 50.7            |
+| Linen Kurta Blue      | 12         | 71             | 16.9            |
+| Festival Kurta Green  | 12         | 71             | 16.9            |
+| Festival Kurta Orange | 5          | 71             | 7.0             |
+| Printed Kurti Yellow  | 2          | 71             | 2.8             |
+| Linen Kurta Beige     | 2          | 71             | 2.8             |
+| Straight Kurta Black  | 1          | 71             | 1.4             |
+| Cotton Kurta White    | 1          | 71             | 1.4             |
++-----------------------+------------+----------------+-----------------+
 ```
 
-> <font color='green'>**Result**</font> Order 1093 is **30.6%** of Ahmedabad's ₹7,840, and order 1010 is **3.2%**. The window total sits in the same row as the order, so one division gives the share.
+> <font color='green'>**Result**</font> Cotton Kurta Red holds 50.7% of the 71 Kurta units, and the eight shares add up to 100%. With GROUP BY alone you would need a second query and a join to get this.
 
-<p align="center"><img src="images/02_share_of_ahmedabad_total.png" alt="Bars of each Ahmedabad order's share of the city total of 7,840 rupees: order 1093 at 30.6 percent, 1074 at 24.9, 1044 at 11.5, 1083 at 11.4, 1115 and 1120 at 6.4, 1102 at 5.7 and 1010 at 3.2" width="900"></p>
+### <font color='green'>Extending it: an empty OVER treats all rows as one group</font>
 
-### <font color='green'>Extending it: other aggregates in a window</font>
+> <font color='purple'>**What does the total look like with no PARTITION BY?**</font>
 
-> <font color='purple'>**How many orders does Ahmedabad have, and what is its biggest order, shown on every row?**</font>
-
-**Predict before running: What will happen?**
-
-> <font color="red">**🎯 Instructor Note**</font> Expect 8 and 2397 on every row. `COUNT`, `MAX`, `MIN` and `AVG` all work with `OVER`.
+> <font color="red">**🎯 Instructor Note**</font> Ask learners what the total will be. The rows that reach the window are only Tee and Jeans, so the total is 19 + 30 = 49, not 173.
 
 ```sql
-SELECT order_id, order_value_rs,
-  COUNT(*) OVER (PARTITION BY city) AS orders_in_city,
-  MAX(order_value_rs) OVER (PARTITION BY city) AS city_best
-FROM seller_a_sales
-WHERE city = 'Ahmedabad'
-ORDER BY order_id;
+SELECT category_name, title, units_sold,
+  SUM(units_sold) OVER () AS shown_units
+FROM shop_a_product_sales
+WHERE category_name IN ('Tee', 'Jeans')
+ORDER BY category_name, units_sold DESC, product_id;
 ```
 
 **Output**
 
 ```
-+----------+----------------+----------------+-----------+
-| order_id | order_value_rs | orders_in_city | city_best |
-+----------+----------------+----------------+-----------+
-| 1010     | 249            | 8              | 2397      |
-| 1044     | 899            | 8              | 2397      |
-| 1074     | 1950           | 8              | 2397      |
-| 1083     | 897            | 8              | 2397      |
-| 1093     | 2397           | 8              | 2397      |
-| 1102     | 450            | 8              | 2397      |
-| 1115     | 499            | 8              | 2397      |
-| 1120     | 499            | 8              | 2397      |
-+----------+----------------+----------------+-----------+
++---------------+----------------------+------------+-------------+
+| category_name |        title         | units_sold | shown_units |
++---------------+----------------------+------------+-------------+
+| Jeans         | Slim Fit Jeans Blue  | 21         | 49          |
+| Jeans         | Straight Jeans Black | 5          | 49          |
+| Jeans         | Denim Jeans Grey     | 4          | 49          |
+| Tee           | Round Neck Tee White | 12         | 49          |
+| Tee           | Graphic Tee Black    | 3          | 49          |
+| Tee           | Polo T-Shirt Green   | 2          | 49          |
+| Tee           | Striped Tee Navy     | 2          | 49          |
++---------------+----------------------+------------+-------------+
 ```
 
-> <font color='green'>**Result**</font> Every row shows **8** orders and a best order of **₹2,397**. The same `OVER (PARTITION BY city)` can carry any aggregate.
+> <font color='green'>**Result**</font> `OVER ()` makes every row that survives `WHERE` one big window, so each row shows 49. Window functions run after `WHERE`, so the filtered-out categories are not counted.
+
+### <font color='green'>Extending it: a window function cannot sit in WHERE</font>
+
+> <font color='purple'>**Can you keep only the products above their category average by writing the window function in WHERE?**</font>
+
+> <font color="red">**🎯 Instructor Note**</font> SQLite prints the message below; MySQL Workbench shows Error Code 3593, "You cannot use the window function 'avg' in this context."
+
+```sql
+SELECT title, units_sold
+FROM shop_a_product_sales
+WHERE units_sold >
+  AVG(units_sold) OVER (PARTITION BY category_name);
+```
+
+**Output**
+
+```
+Parse error near line 1: misuse of window function AVG()
+  ld FROM shop_a_product_sales WHERE units_sold >   AVG(units_sold) OVER (PARTIT
+                                      error here ---^
+```
+
+> <font color='#b45309'>**Common mistake**</font> `WHERE` runs before the window is computed, so it cannot use a window result. To filter on a window column, compute it first in a bracketed query, then filter in the outer query.
 
 ### <font color='purple'>Quiz 1</font>
 
-**Question:** Which `SELECT` list item returns one row per order, with the order's city total beside it?
+**Question:** What does `SUM(units_sold) OVER (PARTITION BY category_name)` give that `GROUP BY category_name` cannot?
 
 **Options:**
-- A) `SUM(order_value_rs) OVER (PARTITION BY city)`
-- B) `SUM(order_value_rs)` with `GROUP BY city`
-- C) `SUM(order_value_rs)` with no `GROUP BY` and no `OVER`
-- D) `COUNT(*) OVER (PARTITION BY city)`
-
-**Correct Answer:** A
-
-**Explanation:**
-- **A)** Correct: `OVER` keeps every order row, and `PARTITION BY city` makes the sum restart for each city.
-- **B)** Wrong: `GROUP BY city` collapses the orders into one row per city.
-- **C)** Wrong: a bare `SUM` collapses the table to one row, or triggers the GROUP BY error from Aggregation and GROUP BY.
-- **D)** Wrong: it keeps every row, but it shows how many orders the city has, not the city's total.
-
----
-
-## <font color='blue'>Topic 2: Number Orders Within Each Category</font> `26 min`
-
-> <font color='purple'>**Each city total sits beside its orders. How do we number the orders from biggest to smallest inside each category?**</font>
-
-`ROW_NUMBER()` gives 1, 2, 3 and so on down the rows. Inside `OVER`, `ORDER BY order_value_rs DESC` sets which order comes first, and `PARTITION BY category` restarts the numbering for each category.
-
-### <font color='green'>Example: ROW_NUMBER inside each category</font>
-
-> <font color='purple'>**How do orders 1001 to 1012 rank by value within their own category?**</font>
-
-**Predict before running: What will happen?**
-
-> <font color="red">**🎯 Instructor Note**</font> Expect numbers to restart at 1 for each category: dupatta, jeans, kurta, shoes and top. Orders sorted by category then rank.
-
-```sql
-SELECT order_id, category, order_value_rs,
-  ROW_NUMBER() OVER (PARTITION BY category ORDER BY order_value_rs DESC) AS rn
-FROM seller_a_sales
-WHERE order_id BETWEEN 1001 AND 1012
-ORDER BY category, rn;
-```
-
-**Output**
-
-```
-+----------+----------+----------------+----+
-| order_id | category | order_value_rs | rn |
-+----------+----------+----------------+----+
-| 1002     | dupatta  | 598            | 1  |
-| 1010     | dupatta  | 249            | 2  |
-| 1003     | jeans    | 3897           | 1  |
-| 1004     | jeans    | 999            | 2  |
-| 1005     | kurta    | 3598           | 1  |
-| 1007     | kurta    | 1498           | 2  |
-| 1011     | kurta    | 1300           | 3  |
-| 1012     | shoes    | 2397           | 1  |
-| 1001     | shoes    | 1199           | 2  |
-| 1006     | shoes    | 649            | 3  |
-| 1008     | top      | 897            | 1  |
-+----------+----------+----------------+----+
-```
-
-#### <font color='#c2410c'>Code Explanation</font>
-
-- **Line 2** `ROW_NUMBER() OVER (...)` numbers the rows. `PARTITION BY category` starts a new count in each category.
-- **Line 2** `ORDER BY order_value_rs DESC` inside `OVER` puts the biggest order at number 1.
-- **Line 4** `WHERE` limits the export to orders 1001 to 1012, so the ranks are among these 11 orders.
-- **Line 5** the outer `ORDER BY category, rn` reads the result by category and rank.
-
-> <font color='green'>**Result**</font> The ranks restart at 1 in every category. Order 1003 is number 1 in jeans, and order 1012 is number 1 in shoes.
-
-### <font color='green'>Extending it: RANK and DENSE_RANK beside ROW_NUMBER</font>
-
-> <font color='purple'>**Do RANK and DENSE_RANK number these orders any differently?**</font>
-
-**Predict before running: What will happen?**
-
-> <font color="red">**🎯 Instructor Note**</font> Give learners 30 seconds to respond in chat. Expect all three columns to match, because no two orders in a category have the same value here.
-
-```sql
-SELECT order_id, category, order_value_rs,
-  ROW_NUMBER() OVER (PARTITION BY category ORDER BY order_value_rs DESC) AS rn,
-  RANK() OVER (PARTITION BY category ORDER BY order_value_rs DESC) AS rk,
-  DENSE_RANK() OVER (PARTITION BY category ORDER BY order_value_rs DESC) AS dr
-FROM seller_a_sales
-WHERE order_id BETWEEN 1001 AND 1012
-ORDER BY category, rn;
-```
-
-**Output**
-
-```
-+----------+----------+----------------+----+----+----+
-| order_id | category | order_value_rs | rn | rk | dr |
-+----------+----------+----------------+----+----+----+
-| 1002     | dupatta  | 598            | 1  | 1  | 1  |
-| 1010     | dupatta  | 249            | 2  | 2  | 2  |
-| 1003     | jeans    | 3897           | 1  | 1  | 1  |
-| 1004     | jeans    | 999            | 2  | 2  | 2  |
-| 1005     | kurta    | 3598           | 1  | 1  | 1  |
-| 1007     | kurta    | 1498           | 2  | 2  | 2  |
-| 1011     | kurta    | 1300           | 3  | 3  | 3  |
-| 1012     | shoes    | 2397           | 1  | 1  | 1  |
-| 1001     | shoes    | 1199           | 2  | 2  | 2  |
-| 1006     | shoes    | 649            | 3  | 3  | 3  |
-| 1008     | top      | 897            | 1  | 1  | 1  |
-+----------+----------+----------------+----+----+----+
-```
-
-> <font color='green'>**Result**</font> The three columns are identical in all 11 rows. The functions differ only when values tie, and these orders have no ties.
-
-### <font color='green'>Extending it: ranking without PARTITION BY</font>
-
-> <font color='purple'>**What if we drop PARTITION BY from ROW_NUMBER?**</font>
-
-**Predict before running: What will happen?**
-
-> <font color="red">**🎯 Instructor Note**</font> Expect one list numbered 1 to 11, with no restart at category changes.
-
-```sql
-SELECT order_id, category, order_value_rs,
-  ROW_NUMBER() OVER (ORDER BY order_value_rs DESC) AS rn
-FROM seller_a_sales
-WHERE order_id BETWEEN 1001 AND 1012
-ORDER BY rn;
-```
-
-**Output**
-
-```
-+----------+----------+----------------+----+
-| order_id | category | order_value_rs | rn |
-+----------+----------+----------------+----+
-| 1003     | jeans    | 3897           | 1  |
-| 1005     | kurta    | 3598           | 2  |
-| 1012     | shoes    | 2397           | 3  |
-| 1007     | kurta    | 1498           | 4  |
-| 1011     | kurta    | 1300           | 5  |
-| 1001     | shoes    | 1199           | 6  |
-| 1004     | jeans    | 999            | 7  |
-| 1008     | top      | 897            | 8  |
-| 1006     | shoes    | 649            | 9  |
-| 1002     | dupatta  | 598            | 10 |
-| 1010     | dupatta  | 249            | 11 |
-+----------+----------+----------------+----+
-```
-
-> <font color='green'>**Result**</font> One list numbered **1 to 11**. Without `PARTITION BY`, the whole result is a single group.
-
-### <font color='green'>Extending it: rank the groups themselves</font>
-
-> <font color='purple'>**Which city is first, second and last by total order value?**</font>
-
-A window function can also rank the output of `GROUP BY`, because the window runs after the grouping.
-
-**Predict before running: What will happen?**
-
-> <font color="red">**🎯 Instructor Note**</font> Expect Bengaluru first with ₹28,829 and Ahmedabad eighth with ₹7,840. No two city totals match, so there are no ties.
-
-```sql
-SELECT city, SUM(order_value_rs) AS city_total,
-  RANK() OVER (ORDER BY SUM(order_value_rs) DESC) AS city_rank
-FROM seller_a_sales
-GROUP BY city
-ORDER BY city_rank;
-```
-
-**Output**
-
-```
-+-----------+------------+-----------+
-| city      | city_total | city_rank |
-+-----------+------------+-----------+
-| Bengaluru | 28829      | 1         |
-| Delhi     | 25262      | 2         |
-| Pune      | 20275      | 3         |
-| Kolkata   | 19664      | 4         |
-| Hyderabad | 17278      | 5         |
-| Chennai   | 16881      | 6         |
-| Mumbai    | 15476      | 7         |
-| Ahmedabad | 7840       | 8         |
-+-----------+------------+-----------+
-```
-
-> <font color='green'>**Result**</font> Bengaluru is **1** and Ahmedabad is **8**. `RANK() OVER (ORDER BY SUM(order_value_rs) DESC)` ranks each city by its grouped total.
-
-### <font color='purple'>Quiz 2</font>
-
-**Question:** What does `PARTITION BY category` do inside `ROW_NUMBER() OVER (...)`?
-
-**Options:**
-- A) It numbers all rows from 1 to the end of the table
-- B) It removes repeated categories from the result
-- C) It restarts the numbering at 1 for each category
-- D) It sorts the rows by category and nothing else
-
-**Correct Answer:** C
-
-**Explanation:**
-- **A)** Wrong: that is what `ROW_NUMBER` does with no `PARTITION BY`, as in the 1 to 11 list.
-- **B)** Wrong: every order row stays in the result.
-- **C)** Correct: each category is its own group, and the count starts again at 1 in each.
-- **D)** Wrong: sorting inside a group is done by `ORDER BY` inside `OVER`, and the output order needs the outer `ORDER BY`.
-
----
-
-## <font color='blue'>Topic 3: Handle Ties and Pick the Top 2 Orders per Category</font> `30 min`
-
-> <font color='purple'>**Bag orders of the same value must not be ranked unfairly. How do the three functions treat a tie, and how do we keep the top 2 per category?**</font>
-
-Two orders tie when their `order_value_rs` is equal. `ROW_NUMBER` still gives different numbers, so the tie needs a tie-breaker such as `order_id`. `RANK` gives tied rows the same number and then skips. `DENSE_RANK` gives tied rows the same number and does not skip.
-
-### <font color='green'>Example: three functions on the same bag orders</font>
-
-> <font color='purple'>**How do ROW_NUMBER, RANK and DENSE_RANK rank the 9 bag orders?**</font>
-
-**Predict before running: What will happen?**
-
-> <font color="red">**🎯 Instructor Note**</font> Give learners 30 seconds to respond in chat. Expect `rn` to run 1 to 9, `rk` to repeat and skip, and `dr` to repeat without skipping.
-
-```sql
-SELECT order_id, order_value_rs,
-  ROW_NUMBER() OVER (ORDER BY order_value_rs DESC, order_id) AS rn,
-  RANK() OVER (ORDER BY order_value_rs DESC) AS rk,
-  DENSE_RANK() OVER (ORDER BY order_value_rs DESC) AS dr
-FROM seller_a_sales
-WHERE category = 'bag'
-ORDER BY rn;
-```
-
-**Output**
-
-```
-+----------+----------------+----+----+----+
-| order_id | order_value_rs | rn | rk | dr |
-+----------+----------------+----+----+----+
-| 1107     | 2598           | 1  | 1  | 1  |
-| 1036     | 2097           | 2  | 2  | 2  |
-| 1088     | 2097           | 3  | 2  | 2  |
-| 1065     | 1497           | 4  | 4  | 3  |
-| 1026     | 1398           | 5  | 5  | 4  |
-| 1082     | 1398           | 6  | 5  | 4  |
-| 1076     | 1299           | 7  | 7  | 5  |
-| 1079     | 1299           | 8  | 7  | 5  |
-| 1051     | 699            | 9  | 9  | 6  |
-+----------+----------------+----+----+----+
-```
-
-#### <font color='#c2410c'>Code Explanation</font>
-
-- **Line 2** `ROW_NUMBER` uses `order_id` as a tie-breaker, so tied orders get different numbers, 2 and 3.
-- **Line 3** `RANK` gives both ₹2,097 orders rank 2 and skips rank 3, so the next order is 4.
-- **Line 4** `DENSE_RANK` gives both rank 2 and goes on to 3.
-
-> <font color='green'>**Result**</font> The ₹2,097 orders are 2 and 3 under `ROW_NUMBER`, 2 and 2 under `RANK`, and 2 and 2 under `DENSE_RANK`. The ₹1,497 order is **4** under `RANK` and **3** under `DENSE_RANK`.
-
-<p align="center"><img src="images/03_bag_rank_functions.png" alt="Table-style chart of nine bag orders by value with ROW_NUMBER 1 to 9, RANK 1, 2, 2, 4, 5, 5, 7, 7, 9 and DENSE_RANK 1, 2, 2, 3, 4, 4, 5, 5, 6" width="900"></p>
-
-| Function | Tied values | Next value after a tie |
-|:--|:--|:--|
-| `ROW_NUMBER` | Different numbers, ordered by the tie-breaker | Next number, no gap |
-| `RANK` | Same number | Skips ahead by the number of tied rows |
-| `DENSE_RANK` | Same number | Next number, no gap |
-
-### <font color='green'>Extending it: the top 2 orders per category</font>
-
-> <font color='purple'>**Which two orders are biggest in each category?**</font>
-
-The rank is made in an inner query. The outer query then keeps rows with `rn <= 2`. This is the same derived table you wrote in Subqueries Contd and CASE WHEN.
-
-**Predict before running: What will happen?**
-
-> <font color="red">**🎯 Instructor Note**</font> Expect **12** rows, two for each of the 6 categories. In jeans, orders 1003 and 1068 tie at ₹3,897, and the tie-breaker keeps both.
-
-```sql
-SELECT category, order_id, order_value_rs, rn
-FROM (SELECT category, order_id, order_value_rs,
-        ROW_NUMBER() OVER (PARTITION BY category ORDER BY order_value_rs DESC, order_id) AS rn
-      FROM seller_a_sales) AS ranked
-WHERE rn <= 2
-ORDER BY category, rn;
-```
-
-**Output**
-
-```
-+----------+----------+----------------+----+
-| category | order_id | order_value_rs | rn |
-+----------+----------+----------------+----+
-| bag      | 1107     | 2598           | 1  |
-| bag      | 1036     | 2097           | 2  |
-| dupatta  | 1111     | 1350           | 1  |
-| dupatta  | 1042     | 1197           | 2  |
-| jeans    | 1003     | 3897           | 1  |
-| jeans    | 1068     | 3897           | 2  |
-| kurta    | 1005     | 3598           | 1  |
-| kurta    | 1016     | 3597           | 2  |
-| shoes    | 1071     | 2398           | 1  |
-| shoes    | 1012     | 2397           | 2  |
-| top      | 1050     | 1647           | 1  |
-| top      | 1027     | 1098           | 2  |
-+----------+----------+----------------+----+
-```
-
-> <font color='green'>**Result**</font> **12** rows, two per category. `ROW_NUMBER` always keeps exactly N rows per group.
-
-### <font color='green'>Extending it: the rank in WHERE directly</font>
-
-> <font color='purple'>**Why can't we write WHERE ROW_NUMBER() ... <= 2 in the same query?**</font>
-
-**Predict before running: What will happen?**
-
-> <font color="red">**🎯 Instructor Note**</font> Expect an error. `WHERE` runs before window functions, so the rank does not exist yet. Workbench says the window function cannot be used in this context.
-
-```sql
-SELECT category, order_id, order_value_rs
-FROM seller_a_sales
-WHERE ROW_NUMBER() OVER (PARTITION BY category ORDER BY order_value_rs DESC) <= 2;
-```
-
-**Output**
-
-```
-Error: misuse of window function ROW_NUMBER()
-```
-
-> <font color='green'>**Result**</font> The server refuses. Make the rank in an inner `SELECT`, then filter it in the outer `WHERE`.
-
-### <font color='green'>Extending it: top 2 with RANK keeps ties</font>
-
-> <font color='purple'>**How many rows does each category keep if we use RANK <= 2 instead of ROW_NUMBER <= 2?**</font>
-
-**Predict before running: What will happen?**
-
-> <font color="red">**🎯 Instructor Note**</font> Expect more than 12 rows in total. Ask learners which category would keep the most, given four orders tie in kurta at ₹3,597.
-
-```sql
-SELECT category, COUNT(*) AS rows_kept
-FROM (SELECT category,
-        RANK() OVER (PARTITION BY category ORDER BY order_value_rs DESC) AS rk
-      FROM seller_a_sales) AS ranked
-WHERE rk <= 2
-GROUP BY category
-ORDER BY category;
-```
-
-**Output**
-
-```
-+----------+-----------+
-| category | rows_kept |
-+----------+-----------+
-| bag      | 3         |
-| dupatta  | 3         |
-| jeans    | 4         |
-| kurta    | 5         |
-| shoes    | 2         |
-| top      | 3         |
-+----------+-----------+
-```
-
-> <font color='green'>**Result**</font> Rows kept: bag 3, dupatta 3, jeans 4, kurta 5, shoes 2 and top 3, which adds up to **20**. `RANK` keeps every tied row, so a "top 2" can return more than 2 rows.
-
-<p align="center"><img src="images/04_top2_row_number_vs_rank.png" alt="Grouped bars of rows kept per category for the top 2 with ROW_NUMBER (2 each, 12 in all) and with RANK (bag 3, dupatta 3, jeans 4, kurta 5, shoes 2, top 3, 20 in all)" width="900"></p>
-
-### <font color='purple'>Quiz 3</font>
-
-**Question:** Four bag orders have values 2598, 2097, 2097 and 1497. Which column shows the result of `DENSE_RANK() OVER (ORDER BY value DESC)`?
-
-**Options:**
-- A) 1, 2, 3, 4
-- B) 1, 2, 2, 3
-- C) 1, 2, 2, 4
-- D) 1, 1, 2, 3
-
-**Correct Answer:** B
-
-**Explanation:**
-- **A)** Wrong: that is `ROW_NUMBER`, which gives tied orders different numbers.
-- **B)** Correct: the tied orders share rank 2, and the next order gets 3 with no gap.
-- **C)** Wrong: that is `RANK`, which leaves a gap and gives the next order 4.
-- **D)** Wrong: it makes the first two orders tie, but 2598 is the largest by itself.
-
----
-
-## <font color='blue'>Topic 4: Fix Totals That Are Wrong on Every Row</font> `26 min`
-
-> <font color='purple'>**A category total shows ₹151,505 on every row. How do we find what is missing and prove the fix is right?**</font>
-
-A missing `PARTITION BY` does not cause an error. The whole result becomes one group, so every row gets the same total. The check is to compare the window column with a `GROUP BY` total for one category.
-
-### <font color='green'>Example: the same total on every row</font>
-
-> <font color='purple'>**What does category_total show for orders 1001 to 1005 when OVER is empty?**</font>
-
-The window runs in the inner query on all 111 rows. The outer query then picks five orders, so `WHERE` cannot shrink the totals.
-
-**Predict before running: What will happen?**
-
-> <font color="red">**🎯 Instructor Note**</font> Give learners 30 seconds to respond in chat. Expect **151505** on all five rows, the total of the whole table.
-
-```sql
-SELECT order_id, category, order_value_rs, category_total
-FROM (SELECT order_id, category, order_value_rs,
-        SUM(order_value_rs) OVER () AS category_total
-      FROM seller_a_sales) AS t
-WHERE order_id BETWEEN 1001 AND 1005
-ORDER BY order_id;
-```
-
-**Output**
-
-```
-+----------+----------+----------------+----------------+
-| order_id | category | order_value_rs | category_total |
-+----------+----------+----------------+----------------+
-| 1001     | shoes    | 1199           | 151505         |
-| 1002     | dupatta  | 598            | 151505         |
-| 1003     | jeans    | 3897           | 151505         |
-| 1004     | jeans    | 999            | 151505         |
-| 1005     | kurta    | 3598           | 151505         |
-+----------+----------+----------------+----------------+
-```
-
-#### <font color='#c2410c'>Code Explanation</font>
-
-- **Line 3** `SUM(order_value_rs) OVER ()` has no `PARTITION BY`, so it adds all 111 orders and writes ₹151,505 on every row.
-- **Line 4** `AS t` names the derived table, so the outer `WHERE` can pick five orders without changing the totals.
-
-> <font color='green'>**Result**</font> Every row shows **₹151,505**, whatever the category. The query ran with no error, which is why the total must be checked.
-
-### <font color='green'>Extending it: add PARTITION BY and check</font>
-
-> <font color='purple'>**What does the column show once the window is split by category, and does it match GROUP BY?**</font>
-
-**Predict before running: What will happen?**
-
-> <font color="red">**🎯 Instructor Note**</font> Expect shoes 17,829, dupatta 14,417, jeans 39,466 on both jeans rows and kurta 53,644. Then run the `GROUP BY` check for the same figures.
-
-```sql
-SELECT order_id, category, order_value_rs, category_total
-FROM (SELECT order_id, category, order_value_rs,
-        SUM(order_value_rs) OVER (PARTITION BY category) AS category_total
-      FROM seller_a_sales) AS t
-WHERE order_id BETWEEN 1001 AND 1005
-ORDER BY order_id;
-```
-
-**Output**
-
-```
-+----------+----------+----------------+----------------+
-| order_id | category | order_value_rs | category_total |
-+----------+----------+----------------+----------------+
-| 1001     | shoes    | 1199           | 17829          |
-| 1002     | dupatta  | 598            | 14417          |
-| 1003     | jeans    | 3897           | 39466          |
-| 1004     | jeans    | 999            | 39466          |
-| 1005     | kurta    | 3598           | 53644          |
-+----------+----------+----------------+----------------+
-```
-
-```sql
-SELECT category, SUM(order_value_rs) AS category_total
-FROM seller_a_sales
-GROUP BY category
-ORDER BY category;
-```
-
-**Output**
-
-```
-+----------+----------------+
-| category | category_total |
-+----------+----------------+
-| bag      | 14382          |
-| dupatta  | 14417          |
-| jeans    | 39466          |
-| kurta    | 53644          |
-| shoes    | 17829          |
-| top      | 11767          |
-+----------+----------------+
-```
-
-> <font color='green'>**Result**</font> The fixed column shows 17,829, 14,417, 39,466 and 53,644, which match the `GROUP BY` totals row by row. The six category totals add up to ₹151,505.
-
-<p align="center"><img src="images/05_wrong_vs_right_category_total.png" alt="Grouped bars for orders 1001 to 1005: the missing PARTITION BY total is 151,505 rupees for every order, and the fixed category total is 17,829 for shoes, 14,417 for dupatta, 39,466 for the two jeans orders and 53,644 for kurta" width="900"></p>
-
-### <font color='green'>Extending it: ranking without PARTITION BY</font>
-
-> <font color='purple'>**How many rows does "top 2 per category" return if PARTITION BY is missing from ROW_NUMBER?**</font>
-
-**Predict before running: What will happen?**
-
-> <font color="red">**🎯 Instructor Note**</font> Expect **2** rows, because the whole table is one group, against **12** with `PARTITION BY category`.
-
-```sql
-SELECT COUNT(*) AS rows_kept
-FROM (SELECT ROW_NUMBER() OVER (ORDER BY order_value_rs DESC, order_id) AS rn
-      FROM seller_a_sales) AS ranked
-WHERE rn <= 2;
-```
-
-**Output**
-
-```
-+-----------+
-| rows_kept |
-+-----------+
-| 2         |
-+-----------+
-```
-
-```sql
-SELECT COUNT(*) AS rows_kept
-FROM (SELECT ROW_NUMBER() OVER (PARTITION BY category
-                                ORDER BY order_value_rs DESC, order_id) AS rn
-      FROM seller_a_sales) AS ranked
-WHERE rn <= 2;
-```
-
-**Output**
-
-```
-+-----------+
-| rows_kept |
-+-----------+
-| 12        |
-+-----------+
-```
-
-> <font color='green'>**Result**</font> Without `PARTITION BY`, the report keeps **2** rows for the whole table. With it, the report keeps **12**, two per category.
-
-> <font color='#b45309'>**Common mistake**</font> A window total or rank that looks plausible can still be wrong. Pick one group, add it up with `GROUP BY`, and compare it with the window column.
-
-### <font color='purple'>Quiz 4</font>
-
-**Question:** A query shows `category_total` as 151505 on every row, but the `GROUP BY` totals differ by category. What is missing?
-
-**Options:**
-- A) `GROUP BY category` after the `FROM` clause
-- B) `WHERE category = 'bag'` in the inner query
-- C) `DISTINCT` before `SUM`
-- D) `PARTITION BY category` inside `OVER (...)`
+- A) A total that ignores the category
+- B) One row per category instead of one row per product
+- C) A faster query, because the rows are sorted first
+- D) The category total on every product row, with the product rows kept
 
 **Correct Answer:** D
 
 **Explanation:**
-- **A)** Wrong: `GROUP BY` would collapse the order rows, and the window column is the one that needs splitting.
-- **B)** Wrong: it would hide the other categories, and the number would only look right for bags.
-- **C)** Wrong: `DISTINCT` would drop repeated values, which changes the sum in a new way.
-- **D)** Correct: an empty `OVER ()` treats all rows as one group, and `PARTITION BY category` splits them.
+- **A)** Wrong — `PARTITION BY category_name` makes the total depend on the category.
+- **B)** Wrong — that is what `GROUP BY` does; the window function keeps every row.
+- **C)** Wrong — a window function does not change speed; it changes the shape of the result.
+- **D)** Correct — each product row stays, and the group total is repeated beside it.
+
+---
+
+## <font color='blue'>Topic 2: Rank Rows Inside a Group</font> `24 min`
+
+> <font color='purple'>**The owner wants the best product in every category, not one list for the whole shop. How do you number the rows of each category from best to worst?**</font>
+
+Ranking functions are window functions. `OVER (PARTITION BY … ORDER BY …)` gives each row a position inside its group. `ROW_NUMBER()` counts 1, 2, 3 without gaps. `RANK()` and `DENSE_RANK()` also give 1, 2, 3, and they differ from `ROW_NUMBER()` only when two rows tie.
+
+### <font color='green'>Example: three ranking functions on revenue</font>
+
+> <font color='purple'>**How are the Tee and Jeans products ranked by revenue inside their own category?**</font>
+
+**Predict before running: What will happen?**
+
+> <font color="red">**🎯 Instructor Note**</font> No two products in a category share a revenue figure, so the three columns agree. Common wrong guess: they already differ.
+
+```sql
+SELECT category_name, title, revenue_rs,
+  ROW_NUMBER() OVER (PARTITION BY category_name ORDER BY revenue_rs DESC) AS row_no,
+  RANK() OVER (PARTITION BY category_name ORDER BY revenue_rs DESC) AS rank_no,
+  DENSE_RANK() OVER (PARTITION BY category_name ORDER BY revenue_rs DESC) AS dense_no
+FROM shop_a_product_sales
+WHERE category_name IN ('Tee', 'Jeans')
+ORDER BY category_name, row_no;
+```
+
+**Output**
+
+```
++---------------+----------------------+------------+--------+---------+----------+
+| category_name |        title         | revenue_rs | row_no | rank_no | dense_no |
++---------------+----------------------+------------+--------+---------+----------+
+| Jeans         | Slim Fit Jeans Blue  | 18879      | 1      | 1       | 1        |
+| Jeans         | Straight Jeans Black | 4745       | 2      | 2       | 2        |
+| Jeans         | Denim Jeans Grey     | 3996       | 3      | 3       | 3        |
+| Tee           | Round Neck Tee White | 3588       | 1      | 1       | 1        |
+| Tee           | Graphic Tee Black    | 1047       | 2      | 2       | 2        |
+| Tee           | Polo T-Shirt Green   | 898        | 3      | 3       | 3        |
+| Tee           | Striped Tee Navy     | 758        | 4      | 4       | 4        |
++---------------+----------------------+------------+--------+---------+----------+
+```
+
+#### <font color='#c2410c'>Code Explanation</font>
+
+- **Lines 2–4** The three functions take no argument; the brackets stay empty. All three use the same window.
+- **Lines 2–4** `PARTITION BY category_name` restarts the numbering in each category.
+- **Lines 2–4** `ORDER BY revenue_rs DESC` inside `OVER` decides who is first: the highest revenue.
+- **Line 7** The final `ORDER BY` only sorts the printed rows; it does not change the ranks.
+
+> <font color='green'>**Result**</font> Slim Fit Jeans Blue (₹18879) is first in Jeans and Round Neck Tee White (₹3588) is first in Tee. With no ties, all three functions give the same number.
+
+### <font color='green'>Extending it: with and without PARTITION BY</font>
+
+> <font color='purple'>**What changes if the rank covers all 7 rows together?**</font>
+
+> <font color="red">**🎯 Instructor Note**</font> Ask who gets rank 1 in each version. In the second column only one product holds rank 1, which is the analyst's mistake.
+
+```sql
+SELECT category_name, title, revenue_rs,
+  RANK() OVER (PARTITION BY category_name
+               ORDER BY revenue_rs DESC) AS rank_in_category,
+  RANK() OVER (ORDER BY revenue_rs DESC) AS rank_in_result
+FROM shop_a_product_sales
+WHERE category_name IN ('Tee', 'Jeans')
+ORDER BY category_name, rank_in_category;
+```
+
+**Output**
+
+```
++---------------+----------------------+------------+------------------+----------------+
+| category_name |        title         | revenue_rs | rank_in_category | rank_in_result |
++---------------+----------------------+------------+------------------+----------------+
+| Jeans         | Slim Fit Jeans Blue  | 18879      | 1                | 1              |
+| Jeans         | Straight Jeans Black | 4745       | 2                | 2              |
+| Jeans         | Denim Jeans Grey     | 3996       | 3                | 3              |
+| Tee           | Round Neck Tee White | 3588       | 1                | 4              |
+| Tee           | Graphic Tee Black    | 1047       | 2                | 5              |
+| Tee           | Polo T-Shirt Green   | 898        | 3                | 6              |
+| Tee           | Striped Tee Navy     | 758        | 4                | 7              |
++---------------+----------------------+------------+------------------+----------------+
+```
+
+> <font color='green'>**Result**</font> `rank_in_category` restarts at 1 for Tee and for Jeans. `rank_in_result` runs 1 to 7 across both, so Round Neck Tee White drops to 4.
+
+<p align="center"><img src="images/02_rank_in_category_versus_result.png" alt="Horizontal bar chart of revenue for 7 Tee and Jeans products with rank in category and rank in result written beside each bar" width="900"></p>
+
+### <font color='green'>Extending it: the direction of ORDER BY</font>
+
+> <font color='purple'>**Which product earns the least in each category?**</font>
+
+> <font color="red">**🎯 Instructor Note**</font> `ORDER BY revenue_rs` without `DESC` sorts low to high, so rank 1 is the smallest. Ask learners which two products they expect first.
+
+```sql
+SELECT category_name, title, revenue_rs,
+  ROW_NUMBER() OVER (PARTITION BY category_name
+                     ORDER BY revenue_rs) AS weakest_first
+FROM shop_a_product_sales
+WHERE category_name IN ('Tee', 'Jeans')
+ORDER BY category_name, weakest_first;
+```
+
+**Output**
+
+```
++---------------+----------------------+------------+---------------+
+| category_name |        title         | revenue_rs | weakest_first |
++---------------+----------------------+------------+---------------+
+| Jeans         | Denim Jeans Grey     | 3996       | 1             |
+| Jeans         | Straight Jeans Black | 4745       | 2             |
+| Jeans         | Slim Fit Jeans Blue  | 18879      | 3             |
+| Tee           | Striped Tee Navy     | 758        | 1             |
+| Tee           | Polo T-Shirt Green   | 898        | 2             |
+| Tee           | Graphic Tee Black    | 1047       | 3             |
+| Tee           | Round Neck Tee White | 3588       | 4             |
++---------------+----------------------+------------+---------------+
+```
+
+> <font color='green'>**Result**</font> Striped Tee Navy (₹758) is the weakest Tee and Denim Jeans Grey (₹3996) the weakest Jeans. The direction inside `OVER` decides who is number 1.
+
+### <font color='purple'>Quiz 2</font>
+
+**Question:** Which `OVER` clause numbers the products of each category from highest to lowest `revenue_rs`, restarting at 1 in every category?
+
+**Options:**
+- A) `OVER (ORDER BY revenue_rs DESC)`
+- B) `OVER (PARTITION BY category_name)`
+- C) `OVER (PARTITION BY category_name ORDER BY revenue_rs DESC)`
+- D) `OVER (PARTITION BY revenue_rs ORDER BY category_name)`
+
+**Correct Answer:** C
+
+**Explanation:**
+- **A)** Wrong — with no `PARTITION BY` there is one window, so the numbering never restarts.
+- **B)** Wrong — it has groups but no order, so nothing says who is first.
+- **C)** Correct — `PARTITION BY` restarts the count per category, and `ORDER BY … DESC` puts the highest revenue first.
+- **D)** Wrong — it partitions by revenue and orders by name, which is the reverse of what is needed.
+
+---
+
+## <font color='blue'>Topic 3: Ties and the Top Sellers</font> `32 min`
+
+> <font color='purple'>**Two Kurta products sold exactly 12 units. What rank does each get, and what rank comes next?**</font>
+
+Revenue had no ties, so the three functions agreed. Units sold do have ties. The three functions treat tied rows differently:
+
+| Function | Tied rows | The row after the tie |
+|:--|:--|:--|
+| `ROW_NUMBER()` | Different numbers; the order inside the tie is arbitrary unless you add a tie-breaker | Next number, no gap |
+| `RANK()` | Same number | Skips: 1, 2, 2, 4 |
+| `DENSE_RANK()` | Same number | No skip: 1, 2, 2, 3 |
+
+### <font color='green'>Example: the three functions on tied units</font>
+
+> <font color='purple'>**How do the Kurta products rank by units sold?**</font>
+
+**Predict before running: What will happen?**
+
+> <font color="red">**🎯 Instructor Note**</font> Linen Kurta Blue and Festival Kurta Green both sold 12. Ask for the rank of the 5-unit product under each function. Poll answer: RANK gives 4, DENSE_RANK gives 3.
+
+```sql
+SELECT title, units_sold,
+  ROW_NUMBER() OVER (PARTITION BY category_name
+                     ORDER BY units_sold DESC, product_id) AS row_no,
+  RANK() OVER (PARTITION BY category_name
+               ORDER BY units_sold DESC) AS rank_no,
+  DENSE_RANK() OVER (PARTITION BY category_name
+                     ORDER BY units_sold DESC) AS dense_no
+FROM shop_a_product_sales
+WHERE category_name = 'Kurta'
+ORDER BY row_no;
+```
+
+**Output**
+
+```
++-----------------------+------------+--------+---------+----------+
+|         title         | units_sold | row_no | rank_no | dense_no |
++-----------------------+------------+--------+---------+----------+
+| Cotton Kurta Red      | 36         | 1      | 1       | 1        |
+| Linen Kurta Blue      | 12         | 2      | 2       | 2        |
+| Festival Kurta Green  | 12         | 3      | 2       | 2        |
+| Festival Kurta Orange | 5          | 4      | 4       | 3        |
+| Printed Kurti Yellow  | 2          | 5      | 5       | 4        |
+| Linen Kurta Beige     | 2          | 6      | 5       | 4        |
+| Straight Kurta Black  | 1          | 7      | 7       | 5        |
+| Cotton Kurta White    | 1          | 8      | 7       | 5        |
++-----------------------+------------+--------+---------+----------+
+```
+
+#### <font color='#c2410c'>Code Explanation</font>
+
+- **Lines 2–3** `ROW_NUMBER` has `product_id` after `units_sold`, so a tie is broken the same way every run.
+- **Lines 4–5** `RANK` orders by `units_sold` only, so tied rows share a number.
+- **Lines 6–7** `DENSE_RANK` does the same and does not skip a number after the tie.
+- **Line 10** The final `ORDER BY row_no` prints the rows in the same order every time.
+
+> <font color='green'>**Result**</font> The two 12-unit products get rows 2 and 3, but both are rank 2. The 5-unit product is rank 4 under `RANK` and rank 3 under `DENSE_RANK`. Units 2 and 2, and 1 and 1, tie again further down.
+
+<p align="center"><img src="images/03_kurta_ties_three_rank_functions.png" alt="Bar chart of 8 Kurta products by units sold with ROW_NUMBER, RANK and DENSE_RANK values written under each bar; the 12-unit tie has rank 2 twice" width="900"></p>
+
+### <font color='green'>Extending it: top 2 per category with ROW_NUMBER</font>
+
+> <font color='purple'>**How do you keep only the best 2 products of every category?**</font>
+
+> <font color="red">**🎯 Instructor Note**</font> Remind learners of Topic 1: `WHERE` cannot use a window column. The window runs inside a derived table, and the outer `WHERE` filters it. Expect 12 rows.
+
+```sql
+SELECT category_name, title, units_sold, rn
+FROM (SELECT category_name, title, units_sold,
+        ROW_NUMBER() OVER (PARTITION BY category_name
+          ORDER BY units_sold DESC, product_id) AS rn
+      FROM shop_a_product_sales) AS ranked
+WHERE rn <= 2
+ORDER BY category_name, rn;
+```
+
+**Output**
+
+```
++---------------+------------------------+------------+----+
+| category_name |         title          | units_sold | rn |
++---------------+------------------------+------------+----+
+| Bag           | Canvas Backpack Navy   | 9          | 1  |
+| Dupatta       | Silk Dupatta Gold      | 13         | 1  |
+| Dupatta       | Cotton Dupatta Pink    | 3          | 2  |
+| Jeans         | Slim Fit Jeans Blue    | 21         | 1  |
+| Jeans         | Straight Jeans Black   | 5          | 2  |
+| Kurta         | Cotton Kurta Red       | 36         | 1  |
+| Kurta         | Linen Kurta Blue       | 12         | 2  |
+| Saree         | Zari Silk Saree Maroon | 6          | 1  |
+| Shoes         | Casual Sneakers Black  | 16         | 1  |
+| Shoes         | Running Shoes White    | 2          | 2  |
+| Tee           | Round Neck Tee White   | 12         | 1  |
+| Tee           | Graphic Tee Black      | 3          | 2  |
++---------------+------------------------+------------+----+
+```
+
+> <font color='green'>**Result**</font> 12 rows: two per category, and one each for Saree and Bag, which have only one product. Festival Kurta Green, tied with Linen Kurta Blue at 12 units, is missing.
+
+### <font color='green'>Extending it: the same top 2 with RANK</font>
+
+> <font color='purple'>**What changes if the rank is RANK instead of ROW_NUMBER?**</font>
+
+> <font color="red">**🎯 Instructor Note**</font> Ask learners to guess the row count. Expect 13: the tied Kurta product returns.
+
+```sql
+SELECT category_name, title, units_sold, rnk
+FROM (SELECT category_name, title, units_sold,
+        RANK() OVER (PARTITION BY category_name
+          ORDER BY units_sold DESC) AS rnk
+      FROM shop_a_product_sales) AS ranked
+WHERE rnk <= 2
+ORDER BY category_name, rnk, title;
+```
+
+**Output**
+
+```
++---------------+------------------------+------------+-----+
+| category_name |         title          | units_sold | rnk |
++---------------+------------------------+------------+-----+
+| Bag           | Canvas Backpack Navy   | 9          | 1   |
+| Dupatta       | Silk Dupatta Gold      | 13         | 1   |
+| Dupatta       | Cotton Dupatta Pink    | 3          | 2   |
+| Jeans         | Slim Fit Jeans Blue    | 21         | 1   |
+| Jeans         | Straight Jeans Black   | 5          | 2   |
+| Kurta         | Cotton Kurta Red       | 36         | 1   |
+| Kurta         | Festival Kurta Green   | 12         | 2   |
+| Kurta         | Linen Kurta Blue       | 12         | 2   |
+| Saree         | Zari Silk Saree Maroon | 6          | 1   |
+| Shoes         | Casual Sneakers Black  | 16         | 1   |
+| Shoes         | Running Shoes White    | 2          | 2   |
+| Tee           | Round Neck Tee White   | 12         | 1   |
+| Tee           | Graphic Tee Black      | 3          | 2   |
++---------------+------------------------+------------+-----+
+```
+
+> <font color='green'>**Result**</font> 13 rows. Both 12-unit Kurta products have rank 2, so both stay. `ROW_NUMBER` cuts at exactly N rows; `RANK` keeps every row tied at or above the cut.
+
+### <font color='green'>Extending it: how many rows for the top 3?</font>
+
+> <font color='purple'>**How many rows does each function keep for the top 3 of every category?**</font>
+
+> <font color="red">**🎯 Instructor Note**</font> Poll: 17, 18 or 19? The answer is all three, one for each function.
+
+```sql
+SELECT SUM(rn <= 3) AS by_row_number,
+  SUM(rk <= 3) AS by_rank,
+  SUM(dr <= 3) AS by_dense_rank
+FROM (SELECT
+  ROW_NUMBER() OVER (PARTITION BY category_name ORDER BY units_sold DESC, product_id) AS rn,
+  RANK() OVER (PARTITION BY category_name ORDER BY units_sold DESC) AS rk,
+  DENSE_RANK() OVER (PARTITION BY category_name ORDER BY units_sold DESC) AS dr
+  FROM shop_a_product_sales) AS ranked;
+```
+
+**Output**
+
+```
++---------------+---------+---------------+
+| by_row_number | by_rank | by_dense_rank |
++---------------+---------+---------------+
+| 17            | 18      | 19            |
++---------------+---------+---------------+
+```
+
+> <font color='green'>**Result**</font> 17, 18 and 19 rows. `ROW_NUMBER` gives exactly 3 per category (Saree and Bag have fewer products). `RANK` also keeps the 4th Tee product tied for third. `DENSE_RANK` adds the 4th Kurta product too, because ranks 1, 2, 2 and 3 are all at or under 3.
+
+<p align="center"><img src="images/04_top_3_rows_by_function.png" alt="Bar chart of rows kept for the top 3 of every category: 17 with ROW_NUMBER, 18 with RANK and 19 with DENSE_RANK" width="900"></p>
+
+### <font color='purple'>Quiz 3</font>
+
+**Question:** Four products sold 36, 12, 12 and 5 units. Which function gives the 5-unit product the rank 3 and keeps the two 12-unit products at rank 2?
+
+**Options:**
+- A) `ROW_NUMBER()`
+- B) `DENSE_RANK()`
+- C) `RANK()`
+- D) None; the tied products always get different ranks
+
+**Correct Answer:** B
+
+**Explanation:**
+- **A)** Wrong — `ROW_NUMBER` would number the four rows 1, 2, 3, 4, so the tied products are not both rank 2.
+- **B)** Correct — `DENSE_RANK` gives 1, 2, 2, 3, with no skipped number after the tie.
+- **C)** Wrong — `RANK` gives 1, 2, 2, 4; it skips 3.
+- **D)** Wrong — `RANK` and `DENSE_RANK` give tied rows the same rank; only `ROW_NUMBER` separates them.
+
+---
+
+## <font color='blue'>Topic 4: Find the Missing PARTITION BY</font> `24 min`
+
+> <font color='purple'>**The analyst's category total was the same on every row. What did her window function forget to say?**</font>
+
+You have met a `GROUP BY` total as a control. A window total with the right `PARTITION BY` must match it: 19 for Tee and 30 for Jeans. When the window has no `PARTITION BY`, or the wrong one, the query still runs and gives wrong totals.
+
+### <font color='green'>Example: the analyst's query</font>
+
+> <font color='purple'>**What does the category total show when PARTITION BY is missing?**</font>
+
+**Predict before running: What will happen?**
+
+> <font color="red">**🎯 Instructor Note**</font> Ask learners to compare with 19 and 30. Expect 49 on every row and shares near 24.5% for Round Neck Tee White (12 of 49).
+
+```sql
+SELECT category_name, title, units_sold,
+  SUM(units_sold) OVER () AS category_units,
+  ROUND(100.0 * units_sold / SUM(units_sold) OVER (), 1)
+    AS pct_of_category
+FROM shop_a_product_sales
+WHERE category_name IN ('Tee', 'Jeans')
+ORDER BY category_name, units_sold DESC, product_id;
+```
+
+**Output**
+
+```
++---------------+----------------------+------------+----------------+-----------------+
+| category_name |        title         | units_sold | category_units | pct_of_category |
++---------------+----------------------+------------+----------------+-----------------+
+| Jeans         | Slim Fit Jeans Blue  | 21         | 49             | 42.9            |
+| Jeans         | Straight Jeans Black | 5          | 49             | 10.2            |
+| Jeans         | Denim Jeans Grey     | 4          | 49             | 8.2             |
+| Tee           | Round Neck Tee White | 12         | 49             | 24.5            |
+| Tee           | Graphic Tee Black    | 3          | 49             | 6.1             |
+| Tee           | Polo T-Shirt Green   | 2          | 49             | 4.1             |
+| Tee           | Striped Tee Navy     | 2          | 49             | 4.1             |
++---------------+----------------------+------------+----------------+-----------------+
+```
+
+#### <font color='#c2410c'>Code Explanation</font>
+
+- **Line 2** `SUM(units_sold) OVER ()` has no `PARTITION BY`, so all 7 rows form one window.
+- **Lines 3–4** The share divides each row by 49, so it measures the share of Tee and Jeans together, not of its own category.
+- **Line 6** The `WHERE` leaves two categories. With all 24 products the same query would show 173 on every row.
+
+> <font color='green'>**Result**</font> Every row shows 49, not 19 or 30. Round Neck Tee White shows 24.5%, but its true share of Tee is 63.2% ($12 \div 19$). The query ran without an error.
+
+### <font color='green'>Extending it: the fix</font>
+
+> <font color='purple'>**What does the same query give with PARTITION BY category_name?**</font>
+
+> <font color="red">**🎯 Instructor Note**</font> Only the two `OVER` clauses change. Check the new column against the GROUP BY totals from Topic 1.
+
+```sql
+SELECT category_name, title, units_sold,
+  SUM(units_sold) OVER (PARTITION BY category_name)
+    AS category_units,
+  ROUND(100.0 * units_sold / SUM(units_sold)
+    OVER (PARTITION BY category_name), 1) AS pct_of_category
+FROM shop_a_product_sales
+WHERE category_name IN ('Tee', 'Jeans')
+ORDER BY category_name, units_sold DESC, product_id;
+```
+
+**Output**
+
+```
++---------------+----------------------+------------+----------------+-----------------+
+| category_name |        title         | units_sold | category_units | pct_of_category |
++---------------+----------------------+------------+----------------+-----------------+
+| Jeans         | Slim Fit Jeans Blue  | 21         | 30             | 70.0            |
+| Jeans         | Straight Jeans Black | 5          | 30             | 16.7            |
+| Jeans         | Denim Jeans Grey     | 4          | 30             | 13.3            |
+| Tee           | Round Neck Tee White | 12         | 19             | 63.2            |
+| Tee           | Graphic Tee Black    | 3          | 19             | 15.8            |
+| Tee           | Polo T-Shirt Green   | 2          | 19             | 10.5            |
+| Tee           | Striped Tee Navy     | 2          | 19             | 10.5            |
++---------------+----------------------+------------+----------------+-----------------+
+```
+
+> <font color='green'>**Result**</font> 19 for Tee, 30 for Jeans, and the shares inside each category add up to 100%. These match the GROUP BY totals, which is the control.
+
+<p align="center"><img src="images/05_category_total_missing_vs_present_partition.png" alt="Bar chart of category totals for Tee and Jeans: 49 on every row without PARTITION BY, against 19 for Tee and 30 for Jeans with it" width="900"></p>
+
+### <font color='green'>Extending it: the wrong PARTITION BY column</font>
+
+> <font color='purple'>**What if the window is partitioned by title instead of category_name?**</font>
+
+> <font color="red">**🎯 Instructor Note**</font> Each title is its own group of one row. Ask learners what the share must be.
+
+```sql
+SELECT category_name, title, units_sold,
+  SUM(units_sold) OVER (PARTITION BY title) AS category_units,
+  ROUND(100.0 * units_sold /
+    SUM(units_sold) OVER (PARTITION BY title), 1) AS pct_of_category
+FROM shop_a_product_sales
+WHERE category_name = 'Tee'
+ORDER BY units_sold DESC, product_id;
+```
+
+**Output**
+
+```
++---------------+----------------------+------------+----------------+-----------------+
+| category_name |        title         | units_sold | category_units | pct_of_category |
++---------------+----------------------+------------+----------------+-----------------+
+| Tee           | Round Neck Tee White | 12         | 12             | 100.0           |
+| Tee           | Graphic Tee Black    | 3          | 3              | 100.0           |
+| Tee           | Polo T-Shirt Green   | 2          | 2              | 100.0           |
+| Tee           | Striped Tee Navy     | 2          | 2              | 100.0           |
++---------------+----------------------+------------+----------------+-----------------+
+```
+
+> <font color='#b45309'>**Common mistake**</font> Every product is 100% of itself, and each "category total" equals its own units. `PARTITION BY` must name the column that defines the group you want to compare against. Check one group's total against a GROUP BY total before you trust the report.
+
+### <font color='purple'>Quiz 4</font>
+
+**Question:** A report shows `SUM(units_sold) OVER ()` as the "category total", and every row shows 173. What is the fix?
+
+**Options:**
+- A) Add `PARTITION BY category_name` inside the `OVER` brackets
+- B) Change `SUM` to `COUNT`
+- C) Add `WHERE category_name = 'Tee'` and keep `OVER ()`
+- D) Add `DISTINCT` before `units_sold`
+
+**Correct Answer:** A
+
+**Explanation:**
+- **A)** Correct — `PARTITION BY category_name` makes one window per category, so each row sees its own category's total.
+- **B)** Wrong — `COUNT` returns the number of rows, not units.
+- **C)** Wrong — that shows one category's total only for the filtered rows and loses the other categories.
+- **D)** Wrong — `DISTINCT` removes repeated values and still leaves one window for all rows.
 
 ---
 
 ## <font color='blue'>Closing: Outcome & Summary</font> `10 min`
 
-The analyst's report went wrong in four places: `GROUP BY` collapsed the orders, `ROW_NUMBER` split tied orders, the rank was filtered in the wrong place, and a missing `PARTITION BY` copied one total to every row.
+Back to Wednesday: the owner wanted each product beside its category total and the top 2 of every category. Each topic fixes part of the page.
 
-> <font color='purple'>**1. How do we show the group figure and the rank without losing orders, and what do ties do?**</font>
+> <font color='purple'>**1. How do you keep the product rows and show the category total?**</font>
 
-`OVER (PARTITION BY ...)` (Topic 1) keeps all 111 rows and writes the group figure beside each. `ROW_NUMBER`, `RANK` and `DENSE_RANK` (Topic 2) number rows inside each category. On the two tied ₹2,097 bag orders, the next bag order of ₹1,497 gets rank **4** under `RANK` and **3** under `DENSE_RANK` (Topic 3).
+`SUM(units_sold) OVER (PARTITION BY category_name)` keeps every product row and repeats the category total beside it (Topic 1).
 
-> <font color='purple'>**2. What are the top 2 orders per category, with each one's share of its category?**</font>
+> <font color='purple'>**2. How do you rank inside each category, and what happens on ties?**</font>
+
+`PARTITION BY` restarts the rank per category (Topic 2). With ties, `RANK` keeps both Kurta products at rank 2, so the top-2 list has 13 rows, while `ROW_NUMBER` has 12 (Topic 3).
+
+> <font color='purple'>**3. What does the final page look like?**</font>
+
+One ranked subquery shows the best seller of every category, with its category total and its share (Topics 1 to 3). The `PARTITION BY` is in both windows, so the totals pass the check from Topic 4:
 
 ```sql
-SELECT category, order_id, order_value_rs, rn,
-  ROUND(100.0 * order_value_rs / category_total, 1) AS pct_of_category
-FROM (SELECT category, order_id, order_value_rs,
-        ROW_NUMBER() OVER (PARTITION BY category ORDER BY order_value_rs DESC, order_id) AS rn,
-        SUM(order_value_rs) OVER (PARTITION BY category) AS category_total
-      FROM seller_a_sales) AS ranked
-WHERE rn <= 2
-ORDER BY category, rn;
+SELECT category_name, title, units_sold, category_units,
+  ROUND(100.0 * units_sold / category_units, 1) AS pct_of_category
+FROM (SELECT category_name, title, units_sold,
+        SUM(units_sold) OVER (PARTITION BY category_name) AS category_units,
+        ROW_NUMBER() OVER (PARTITION BY category_name
+          ORDER BY units_sold DESC, product_id) AS rn
+      FROM shop_a_product_sales) AS ranked
+WHERE rn = 1
+ORDER BY category_name;
 ```
 
 **Output**
 
 ```
-+----------+----------+----------------+----+-----------------+
-| category | order_id | order_value_rs | rn | pct_of_category |
-+----------+----------+----------------+----+-----------------+
-| bag      | 1107     | 2598           | 1  | 18.1            |
-| bag      | 1036     | 2097           | 2  | 14.6            |
-| dupatta  | 1111     | 1350           | 1  | 9.4             |
-| dupatta  | 1042     | 1197           | 2  | 8.3             |
-| jeans    | 1003     | 3897           | 1  | 9.9             |
-| jeans    | 1068     | 3897           | 2  | 9.9             |
-| kurta    | 1005     | 3598           | 1  | 6.7             |
-| kurta    | 1016     | 3597           | 2  | 6.7             |
-| shoes    | 1071     | 2398           | 1  | 13.4            |
-| shoes    | 1012     | 2397           | 2  | 13.4            |
-| top      | 1050     | 1647           | 1  | 14.0            |
-| top      | 1027     | 1098           | 2  | 9.3             |
-+----------+----------+----------------+----+-----------------+
++---------------+------------------------+------------+----------------+-----------------+
+| category_name |         title          | units_sold | category_units | pct_of_category |
++---------------+------------------------+------------+----------------+-----------------+
+| Bag           | Canvas Backpack Navy   | 9          | 9              | 100.0           |
+| Dupatta       | Silk Dupatta Gold      | 13         | 19             | 68.4            |
+| Jeans         | Slim Fit Jeans Blue    | 21         | 30             | 70.0            |
+| Kurta         | Cotton Kurta Red       | 36         | 71             | 50.7            |
+| Saree         | Zari Silk Saree Maroon | 6          | 6              | 100.0           |
+| Shoes         | Casual Sneakers Black  | 16         | 19             | 84.2            |
+| Tee           | Round Neck Tee White   | 12         | 19             | 63.2            |
++---------------+------------------------+------------+----------------+-----------------+
 ```
 
 #### <font color='#c2410c'>Code Explanation</font>
 
-- **Line 4** `ROW_NUMBER() OVER (PARTITION BY category ...)` numbers each category's orders, with `order_id` as the tie-breaker (Topics 2 and 3).
-- **Line 5** `SUM(...) OVER (PARTITION BY category)` is the category total, with `PARTITION BY` present (Topics 1 and 4).
-- **Line 6** `AS ranked` names the derived table, and **Line 7** `WHERE rn <= 2` keeps the top 2 (Topic 3).
-- **Line 2** the share divides each order by its category total, as in Topic 1.
+- **Line 4** `SUM … OVER (PARTITION BY category_name)` is the window total (Topics 1 and 4).
+- **Lines 5–6** `ROW_NUMBER` ranks products inside each category (Topic 2).
+- **Line 8** `WHERE rn = 1` in the outer query keeps the first row of each group, a ranked subquery (Topic 3).
+- **Line 2** The share divides the product's units by the category total on the same row (Topic 1).
 
-<p align="center"><img src="images/06_top2_share_by_category.png" alt="Bars of the top 2 orders in each of 6 categories with their share of the category total, for example bag 18.1 and 14.6 percent, jeans 9.9 and 9.9, kurta 6.7 and 6.7" width="900"></p>
+<p align="center"><img src="images/06_best_seller_share_by_category.png" alt="Bar chart of the best seller's share of its category units: Kurta 50.7, Tee 63.2, Dupatta 68.4, Saree 100, Jeans 70, Shoes 84.2 and Bag 100 percent" width="900"></p>
 
 ### <font color='green'>Outcome</font>
 
-| | Careless version | Careful version |
+| | Analyst's page | Fixed page |
 |:--|:-:|:-:|
-| Rows after adding a city total | 8 (`GROUP BY` collapsed the orders) | 111 (`OVER` keeps them) |
-| Rank of the ₹1,497 bag order after two ties | 3 or 4, depending on the function | 4 under `RANK`, 3 under `DENSE_RANK` |
-| Top 2 per category | Error, or 20 rows with `RANK` | 12 rows with `ROW_NUMBER` in a ranked subquery |
-| `category_total` on a bag order | ₹151,505 (missing `PARTITION BY`) | ₹14,382 |
+| Category total on every row | 173 | its own category's total (for example 71 for Kurta) |
+| Cotton Kurta Red share | 20.8% | 50.7% |
+| Products with rank 1 | 1 | 7, one per category |
+| Rows in the top 2 per category | 12 (a tied Kurta product lost) | 13 with `RANK` |
 
-> <font color='green'>**Therefore,**</font> Use `OVER` when every detail row must stay beside a group figure, and `PARTITION BY` to name the group. Pick `ROW_NUMBER` for exactly N rows, `RANK` when ties share a place and leave a gap, and `DENSE_RANK` when ties share a place with no gap. Rank in an inner query, filter in the outer query, and check one group's total against `GROUP BY`.
+> <font color='green'>**Therefore,**</font> Use `OVER (PARTITION BY …)` to put a group's total beside each row, rank with `PARTITION BY … ORDER BY …`, choose `ROW_NUMBER`, `RANK` or `DENSE_RANK` by how ties should behave, filter a ranked subquery for the top N, and check each window total against a `GROUP BY` total.
 
-> <font color="red">**🎯 Instructor Note**</font> Reveal the poll: **4**, because two orders share rank 2 and `RANK` skips rank 3. Give learners 30 seconds to respond in chat.
+> <font color="red">**🎯 Instructor Note**</font> Reveal the poll: under RANK, the product with 5 units is rank 4. DENSE_RANK would give it 3.
 
 ### <font color='green'>Summary</font>
 
 | Learning objective | Takeaway |
 |:--|:--|
-| Explain what the OVER clause gives that GROUP BY cannot | `OVER` keeps every detail row and adds the group figure; `GROUP BY` collapses the rows |
-| Compute an aggregate alongside each detail row using a window function | Write `SUM`, `COUNT` or `MAX` with `OVER (PARTITION BY ...)` and divide for a share |
-| Apply ROW_NUMBER, RANK and DENSE_RANK to rank rows within a partition | `ORDER BY` inside `OVER` sets the order, and `PARTITION BY` restarts the numbers for each group |
-| Compare ROW_NUMBER, RANK and DENSE_RANK on tied values | `ROW_NUMBER` splits ties, `RANK` shares a place then skips, `DENSE_RANK` shares a place with no skip |
-| Retrieve the top N rows per group using a ranked subquery | Rank in an inner query, then `WHERE rn <= N` in the outer query |
-| Debug a window query returning wrong totals because PARTITION BY is missing | An empty `OVER ()` makes one group; add `PARTITION BY` and check one group against `GROUP BY` |
-| **Practical value** | Reports for a shop, a canteen or a delivery desk can rank and compare rows within a group without losing any detail |
+| OVER versus GROUP BY | `GROUP BY` collapses rows to one per group; `OVER` keeps every row and repeats the group result beside it |
+| Window aggregate | `SUM(x) OVER (PARTITION BY g)` gives a group total on each detail row, so shares are one division away |
+| ROW_NUMBER, RANK, DENSE_RANK | `PARTITION BY` restarts the rank per group and `ORDER BY` inside `OVER` decides who is first |
+| Ties | `ROW_NUMBER` always separates ties, `RANK` repeats and skips (1, 2, 2, 4), `DENSE_RANK` repeats without skipping (1, 2, 2, 3) |
+| Top N per group | Rank in a derived table, then filter `rank <= N` outside; `RANK` can return more than N rows when ties sit at the cut |
+| Missing PARTITION BY | The query runs but every row shows the whole-result total; compare with a `GROUP BY` total |
+| **Practical value** | "Best seller per category" pages, group shares and top-N lists come from one query with correct totals and honest ties |
 
 ---
 

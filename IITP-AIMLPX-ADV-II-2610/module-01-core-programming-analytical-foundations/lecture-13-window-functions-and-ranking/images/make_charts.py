@@ -1,157 +1,159 @@
-"""Draw the lecture charts from the same SQLite queries used in lecture-script.md.
+#!/usr/bin/env python3
+"""Draw the six lecture charts from the SAME tables the SQL runs on (mentor tool, not for learners).
 
-Run (needs matplotlib): python3 make_charts.py
+Run from this folder:  /tmp/lecvenv2/bin/python3 make_charts.py
+Needs SQLite 3.25 or later inside Python (window functions).
 """
-import sys
+import sqlite3
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle
 
-HERE = Path(__file__).parent
-DATA = HERE.parent / "data"
-sys.path.insert(0, str(DATA))
-from run_lecture_queries import QUERIES, connect  # noqa: E402
+HERE = Path(__file__).resolve().parent
+SQL_FILE = HERE.parent / "data" / "shop_a_windows.sql"
 
-BLUE, GREEN, AMBER, RED, PURPLE, GREY = "#2563eb", "#16a34a", "#d97706", "#dc2626", "#7c3aed", "#94a3b8"
-DPI = 200
-con = connect()
+BLUE, GREEN, AMBER, PURPLE, RED, GREY = "#2563eb", "#16a34a", "#d97706", "#7c3aed", "#dc2626", "#94a3b8"
+
+db = sqlite3.connect(":memory:")
+db.executescript(SQL_FILE.read_text(encoding="utf-8"))
 
 
-def rows(name):
-    return con.execute(QUERIES[name]).fetchall()
+def one(sql):
+    return db.execute(sql).fetchone()[0]
+
+
+def rows(sql):
+    return db.execute(sql).fetchall()
 
 
 def save(fig, name):
     fig.tight_layout()
-    fig.savefig(HERE / name, dpi=DPI)
+    fig.savefig(HERE / name, dpi=200)
     plt.close(fig)
-    print("saved", name)
 
 
-def chart_group_vs_over(name):
-    g = rows("t1_group_two")
-    o = rows("t1_over_two")
-    colors = {"Ahmedabad": BLUE, "Chennai": GREEN}
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 5), gridspec_kw={"width_ratios": [1, 2.4]})
-    a1.bar([r[0] for r in g], [r[2] for r in g], color=[colors[r[0]] for r in g])
-    for i, r in enumerate(g):
-        a1.text(i, r[2] + 300, f"₹{r[2]:,}", ha="center", fontweight="bold")
-    a1.set_ylim(0, 21000)
-    a1.set_title(f"GROUP BY: {len(g)} rows", fontsize=11)
-    a1.set_ylabel("rupees")
-    a2.bar(range(len(o)), [r[2] for r in o], color=[colors[r[1]] for r in o])
-    a2.set_xticks(range(len(o)))
-    a2.set_xticklabels([str(r[0]) for r in o], rotation=90, fontsize=8)
-    a2.set_ylim(0, 5000)
-    a2.set_ylabel("order_value_rs")
-    a2.set_title(f"OVER: {len(o)} rows, each carrying its city total", fontsize=11)
-    for city, c in colors.items():
-        idx = [i for i, r in enumerate(o) if r[1] == city]
-        total = [r[3] for r in o if r[1] == city][0]
-        a2.text((idx[0] + idx[-1]) / 2, 4300, f"{city}\ncity_total ₹{total:,}", ha="center", color=c, fontweight="bold", fontsize=9)
-    save(fig, name)
+def label_bars(ax, bars, fmt="{:.0f}", dy=0.0, size=11):
+    for b in bars:
+        ax.text(b.get_x() + b.get_width() / 2, b.get_height() + dy, fmt.format(b.get_height()),
+                ha="center", va="bottom", fontsize=size, fontweight="bold")
 
 
-def chart_share(name):
-    data = sorted(rows("t1_share"), key=lambda r: -r[3])
-    total = data[0][2]
-    fig, ax = plt.subplots(figsize=(9, 5))
-    ax.bar([str(r[0]) for r in data], [r[3] for r in data], color=BLUE)
-    for i, r in enumerate(data):
-        ax.text(i, r[3] + 0.6, f"{r[3]}%", ha="center", fontweight="bold")
-    ax.set_xlabel("order_id (Ahmedabad)")
-    ax.set_ylabel("percent of city total")
-    ax.set_ylim(0, 36)
-    ax.set_title(f"Each Ahmedabad order as a share of the city total of ₹{total:,}")
-    save(fig, name)
+# 1 GROUP BY versus OVER
+cat = rows("SELECT category_name, SUM(units_sold) FROM shop_a_product_sales GROUP BY 1 ORDER BY 2 DESC, 1")
+kurta = rows("SELECT title, units_sold FROM shop_a_product_sales WHERE category_name = 'Kurta' ORDER BY units_sold DESC, product_id")
+kurta_total = one("SELECT SUM(units_sold) FROM shop_a_product_sales WHERE category_name = 'Kurta'")
+assert len(cat) == 7 and sum(n for _, n in cat) == 173 and kurta_total == 71 and len(kurta) == 8
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 5), gridspec_kw={"width_ratios": [1, 1.2]})
+b = a1.bar([c for c, _ in cat], [n for _, n in cat], color=BLUE)
+label_bars(a1, b, dy=1)
+a1.set_title("GROUP BY: 7 rows, one per category", fontsize=11)
+a1.set_ylabel("Units sold")
+a1.set_ylim(0, 82)
+a1.tick_params(axis="x", labelrotation=30)
+b = a2.bar(range(8), [n for _, n in kurta], color=GREEN)
+label_bars(a2, b, dy=0.6)
+a2.set_xticks(range(8))
+a2.set_xticklabels([t.replace(" ", "\n", 1) for t, _ in kurta], fontsize=6.5)
+a2.set_ylim(0, 44)
+a2.text(7.4, 41, "category_units = 71 on every row", ha="right", fontsize=11, color=RED, fontweight="bold")
+a2.set_title("OVER (PARTITION BY category_name): 8 Kurta rows kept", fontsize=11)
+fig.suptitle("Seller A SHOP-A: GROUP BY collapses the rows, OVER keeps them", fontsize=13)
+save(fig, "01_group_by_versus_over.png")
 
+# 2 rank in category versus rank in result (Tee and Jeans)
+r = rows("""SELECT title, revenue_rs,
+  RANK() OVER (PARTITION BY category_name ORDER BY revenue_rs DESC),
+  RANK() OVER (ORDER BY revenue_rs DESC), category_name
+  FROM shop_a_product_sales WHERE category_name IN ('Tee', 'Jeans') ORDER BY revenue_rs DESC""")
+assert len(r) == 7
+fig, ax = plt.subplots(figsize=(10, 5.2))
+ys = list(range(len(r)))[::-1]
+bars = ax.barh(ys, [x[1] for x in r], color=[BLUE if x[4] == "Jeans" else AMBER for x in r])
+for y, x in zip(ys, r):
+    ax.text(x[1] + 250, y, f"rank in category {x[2]}  |  rank in result {x[3]}", va="center", fontsize=9.5)
+ax.set_yticks(ys)
+ax.set_yticklabels([x[0] for x in r], fontsize=9)
+ax.set_xlim(0, 30000)
+ax.set_xlabel("Revenue in rupees (blue = Jeans, amber = Tee)")
+ax.set_title("Seller A SHOP-A: the same 7 products ranked with and without PARTITION BY")
+save(fig, "02_rank_in_category_versus_result.png")
 
-def chart_bag_ranks(name):
-    data = rows("t3_ties_bag")
-    n = len(data)
-    fig, ax = plt.subplots(figsize=(11, 4.6))
-    labels = ["order_value_rs", "ROW_NUMBER", "RANK", "DENSE_RANK"]
-    ties = {r[1] for r in data if sum(1 for x in data if x[1] == r[1]) > 1}
-    for j, r in enumerate(data):
-        ax.text(j + 0.5, 4.35, f"order {r[0]}", ha="center", va="center", fontsize=8, fontweight="bold")
-        for i, v in enumerate([r[1], r[2], r[3], r[4]]):
-            tied = r[1] in ties
-            color = AMBER if tied else "#e2e8f0"
-            ax.add_patch(Rectangle((j, 3 - i), 0.94, 0.9, color=color))
-            ax.text(j + 0.47, 3 - i + 0.45, str(v), ha="center", va="center", fontsize=11, fontweight="bold")
-    for i, lab in enumerate(labels):
-        ax.text(-0.15, 3 - i + 0.45, lab, ha="right", va="center", fontsize=10, fontweight="bold")
-    ax.set_xlim(-0.2, n)
-    ax.set_ylim(-0.1, 4.7)
-    ax.axis("off")
-    ax.set_title("Nine bag orders: amber cells are tied values, and each function numbers them differently", fontsize=11)
-    save(fig, name)
+# 3 Kurta ties and the three rank functions
+k = rows("""SELECT title, units_sold,
+  ROW_NUMBER() OVER (PARTITION BY category_name ORDER BY units_sold DESC, product_id),
+  RANK() OVER (PARTITION BY category_name ORDER BY units_sold DESC),
+  DENSE_RANK() OVER (PARTITION BY category_name ORDER BY units_sold DESC)
+  FROM shop_a_product_sales WHERE category_name = 'Kurta' ORDER BY 3""")
+assert [x[3] for x in k] == [1, 2, 2, 4, 5, 5, 7, 7] and [x[4] for x in k] == [1, 2, 2, 3, 4, 4, 5, 5]
+fig, ax = plt.subplots(figsize=(11, 6))
+ax.bar(range(8), [x[1] for x in k], color=[GREEN if sum(1 for y in k if y[1] == x[1]) > 1 else BLUE for x in k], width=0.6)
+for i, x in enumerate(k):
+    ax.text(i, x[1] + 0.6, str(x[1]), ha="center", fontsize=11, fontweight="bold")
+ax.set_xticks(range(8))
+ax.set_xticklabels([x[0].replace(" ", "\n", 1) for x in k], fontsize=8)
+ax.set_ylim(-14, 42)
+ax.set_ylabel("Units sold")
+for j, (name, idx) in enumerate([("ROW_NUMBER", 2), ("RANK", 3), ("DENSE_RANK", 4)]):
+    y = -4.5 - 3.2 * j
+    ax.text(-0.75, y, name, ha="right", va="center", fontsize=9, fontweight="bold")
+    for i, x in enumerate(k):
+        ax.text(i, y, str(x[idx]), ha="center", va="center", fontsize=11,
+                color=RED if sum(1 for y in k if y[1] == x[1]) > 1 else "black", fontweight="bold")
+ax.axhline(0, color="black", linewidth=1)
+ax.set_xlim(-1.9, 7.6)
+ax.set_title("Seller A SHOP-A: Kurta ties at 12, 2 and 1 units get the same RANK and DENSE_RANK")
+save(fig, "03_kurta_ties_three_rank_functions.png")
 
+# 4 rows kept for top 3
+q = one("""SELECT SUM(rn <= 3) FROM (SELECT ROW_NUMBER() OVER (PARTITION BY category_name ORDER BY units_sold DESC, product_id) AS rn FROM shop_a_product_sales)""")
+q2 = one("""SELECT SUM(rk <= 3) FROM (SELECT RANK() OVER (PARTITION BY category_name ORDER BY units_sold DESC) AS rk FROM shop_a_product_sales)""")
+q3 = one("""SELECT SUM(dr <= 3) FROM (SELECT DENSE_RANK() OVER (PARTITION BY category_name ORDER BY units_sold DESC) AS dr FROM shop_a_product_sales)""")
+assert (q, q2, q3) == (17, 18, 19)
+fig, ax = plt.subplots(figsize=(9, 5))
+bars = ax.bar(["ROW_NUMBER\n<= 3", "RANK\n<= 3", "DENSE_RANK\n<= 3"], [q, q2, q3], color=[BLUE, GREEN, AMBER], width=0.55)
+label_bars(ax, bars, dy=0.2, size=12)
+ax.set_ylim(0, 22)
+ax.set_ylabel("Rows kept (24 products, 7 categories)")
+ax.set_title("Seller A SHOP-A: the top 3 of every category keeps 17, 18 or 19 rows")
+save(fig, "04_top_3_rows_by_function.png")
 
-def chart_top2(name):
-    rn = {r[0]: r[1] for r in rows("t3_top2_rank_counts")}
-    cats = list(rn)
-    fig, ax = plt.subplots(figsize=(9, 5))
-    x = range(len(cats))
-    w = 0.38
-    ax.bar([i - w / 2 for i in x], [2] * len(cats), w, color=BLUE, label=f"ROW_NUMBER <= 2 ({2 * len(cats)} rows)")
-    ax.bar([i + w / 2 for i in x], [rn[c] for c in cats], w, color=AMBER, label=f"RANK <= 2 ({sum(rn.values())} rows)")
-    for i, c in enumerate(cats):
-        ax.text(i - w / 2, 2.08, "2", ha="center", fontweight="bold")
-        ax.text(i + w / 2, rn[c] + 0.08, str(rn[c]), ha="center", fontweight="bold")
-    ax.set_xticks(list(x))
-    ax.set_xticklabels(cats)
-    ax.set_ylim(0, 6.2)
-    ax.set_ylabel("rows kept")
-    ax.set_title("Top 2 per category: RANK keeps every tied row")
-    ax.legend(loc="upper left", fontsize=9)
-    save(fig, name)
+# 5 category totals with and without PARTITION BY (Tee and Jeans)
+r5 = rows("""SELECT title, category_name, SUM(units_sold) OVER (), SUM(units_sold) OVER (PARTITION BY category_name)
+  FROM shop_a_product_sales WHERE category_name IN ('Tee', 'Jeans') ORDER BY category_name, units_sold DESC, product_id""")
+assert {x[2] for x in r5} == {49} and {x[3] for x in r5} == {19, 30}
+fig, ax = plt.subplots(figsize=(11, 5.4))
+x = range(len(r5))
+w = 0.38
+b1 = ax.bar([i - w / 2 for i in x], [t[2] for t in r5], w, color=RED, label="OVER () : missing PARTITION BY")
+b2 = ax.bar([i + w / 2 for i in x], [t[3] for t in r5], w, color=GREEN, label="OVER (PARTITION BY category_name)")
+label_bars(ax, b1, dy=0.6, size=10)
+label_bars(ax, b2, dy=0.6, size=10)
+ax.set_xticks(list(x))
+ax.set_xticklabels([t[0].replace(" ", "\n", 1) for t in r5], fontsize=7.5)
+ax.set_ylim(0, 62)
+ax.set_ylabel("category_units shown on the row")
+ax.legend(loc="upper right")
+ax.set_title("Seller A SHOP-A: Tee and Jeans rows show 49 without PARTITION BY, 19 and 30 with it")
+save(fig, "05_category_total_missing_vs_present_partition.png")
 
-
-def chart_wrong_right(name):
-    wrong = rows("t4_wrong_total")
-    right = rows("t4_fixed_total")
-    ids = [str(r[0]) + "\n" + r[1] for r in wrong]
-    fig, ax = plt.subplots(figsize=(10, 5))
-    x = range(len(wrong))
-    w = 0.38
-    ax.bar([i - w / 2 for i in x], [r[3] for r in wrong], w, color=RED, label="OVER () : no PARTITION BY")
-    ax.bar([i + w / 2 for i in x], [r[3] for r in right], w, color=GREEN, label="OVER (PARTITION BY category)")
-    for i in x:
-        ax.text(i - w / 2, wrong[i][3] + 2500, f"{wrong[i][3]:,}", ha="center", fontsize=8, fontweight="bold")
-        ax.text(i + w / 2, right[i][3] + 2500, f"{right[i][3]:,}", ha="center", fontsize=8, fontweight="bold")
-    ax.set_xticks(list(x))
-    ax.set_xticklabels(ids)
-    ax.set_ylim(0, 175000)
-    ax.set_ylabel("category_total (rupees)")
-    ax.set_title("Orders 1001 to 1005: the same total on every row against the real category total")
-    ax.legend(loc="upper right", fontsize=9)
-    save(fig, name)
-
-
-def chart_close(name):
-    data = rows("close_report")
-    colors = {"bag": BLUE, "dupatta": GREEN, "jeans": AMBER, "kurta": PURPLE, "shoes": RED, "top": GREY}
-    fig, ax = plt.subplots(figsize=(11, 5))
-    ax.bar(range(len(data)), [r[2] for r in data], color=[colors[r[0]] for r in data])
-    for i, r in enumerate(data):
-        ax.text(i, r[2] + 60, f"₹{r[2]:,}\n{r[4]}%", ha="center", fontsize=8, fontweight="bold")
-    ax.set_xticks(range(len(data)))
-    ax.set_xticklabels([f"{r[0]}\n#{r[3]} ({r[1]})" for r in data], fontsize=8)
-    ax.set_ylim(0, 4800)
-    ax.set_ylabel("order_value_rs")
-    ax.set_title("Top 2 orders in each category, with each order's share of its category total")
-    save(fig, name)
-
-
-if __name__ == "__main__":
-    chart_group_vs_over("01_group_by_vs_over.png")
-    chart_share("02_share_of_ahmedabad_total.png")
-    chart_bag_ranks("03_bag_rank_functions.png")
-    chart_top2("04_top2_row_number_vs_rank.png")
-    chart_wrong_right("05_wrong_vs_right_category_total.png")
-    chart_close("06_top2_share_by_category.png")
+# 6 best seller share by category
+best = rows("""SELECT category_name, title, units_sold, category_units, ROUND(100.0 * units_sold / category_units, 1)
+  FROM (SELECT category_name, title, units_sold,
+          SUM(units_sold) OVER (PARTITION BY category_name) AS category_units,
+          ROW_NUMBER() OVER (PARTITION BY category_name ORDER BY units_sold DESC, product_id) AS rn
+        FROM shop_a_product_sales) WHERE rn = 1 ORDER BY category_name""")
+assert len(best) == 7
+shares = {b[0]: b[4] for b in best}
+assert shares == {"Bag": 100.0, "Dupatta": 68.4, "Jeans": 70.0, "Kurta": 50.7, "Saree": 100.0, "Shoes": 84.2, "Tee": 63.2}
+order = ["Kurta", "Tee", "Dupatta", "Saree", "Jeans", "Shoes", "Bag"]
+fig, ax = plt.subplots(figsize=(10, 5))
+bars = ax.bar(order, [shares[c] for c in order], color=BLUE)
+label_bars(ax, bars, fmt="{:.1f}", dy=1, size=11)
+ax.set_ylim(0, 118)
+ax.set_ylabel("Best seller's share of its category units (%)")
+ax.set_title("Seller A SHOP-A: the best seller of every category and its share of the category")
+save(fig, "06_best_seller_share_by_category.png")
+print("charts written")
