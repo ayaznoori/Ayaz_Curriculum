@@ -8,12 +8,12 @@ The lecture runs as four topics. Each topic ends with a quiz.
 
 | Topic | What we do | Learning objectives covered | Minutes |
 |:-:|:--|:--|:-:|
-| 1 | Follow data from gate to screen | Describe the information lifecycle: how data is generated, stored, processed, and consumed | 32 |
-| 2 | Sort shapes of data | Distinguish structured, semi-structured, and unstructured data and where each is used | 28 |
-| 3 | Map who sits where | Map the modern AI and analytics ecosystem and where a data analyst sits within it | 30 |
-| 4 | Why learning-from-data matters | Explain, at a high level, how machine learning emerged and why it matters for analytics | 20 |
-| — | Closing: Outcome & Summary | | 10 |
-| | **Total** | | **120** |
+| 1 | Follow data from gate to screen | Describe the information lifecycle: how data is generated, stored, processed, and consumed | 24 |
+| 2 | Sort shapes of data | Distinguish structured, semi-structured, and unstructured data and where each is used | 21 |
+| 3 | Map who sits where | Map the modern AI and analytics ecosystem and where a data analyst sits within it | 22 |
+| 4 | Why learning-from-data matters | Explain, at a high level, how machine learning emerged and why it matters for analytics | 15 |
+| — | Closing: Outcome & Summary | | 8 |
+| | **Total** | | **90** |
 
 > <font color="red">**🎯 Instructor Note**</font> Professor-paced masterclass: stay conceptual. Use the Colab cells as live sketches, not file loads. No SQL in this session.
 > Spend Topic 1 walking one ticket from the gate to the phone. Spend Topic 2 sorting the three fest files before anyone opens a tool.
@@ -78,7 +78,7 @@ flowchart LR
 
 ---
 
-## <font color='blue'>Topic 1: Follow Data from Gate to Screen</font> `32 min`
+## <font color='blue'>Topic 1: Follow Data from Gate to Screen</font> `24 min`
 
 > <font color='purple'>**When a ticket is scanned, what happens before a mentor sees "seats left" on a phone?**</font>
 
@@ -173,7 +173,7 @@ consume 92 of 120
 
 ---
 
-## <font color='blue'>Topic 2: Sort Shapes of Data</font> `28 min`
+## <font color='blue'>Topic 2: Sort Shapes of Data</font> `21 min`
 
 > <font color='purple'>**Which fest artifact is structured, which is semi-structured, which is unstructured?**</font>
 
@@ -253,7 +253,7 @@ She files them by the question each file can answer, not by which app created th
 
 ---
 
-## <font color='blue'>Topic 3: Map Who Sits Where</font> `30 min`
+## <font color='blue'>Topic 3: Map Who Sits Where</font> `22 min`
 
 > <font color='purple'>**Between raw gate scans and a sponsor slide, where does a data analyst work?**</font>
 
@@ -319,7 +319,7 @@ A gate volunteer answers a now question: "Is this ticket valid, and which seat d
 
 ---
 
-## <font color='blue'>Topic 4: Why Learning-from-Data Matters</font> `20 min`
+## <font color='blue'>Topic 4: Why Learning-from-Data Matters</font> `15 min`
 
 > <font color='purple'>**Why did teams move from hand-written rules to patterns learned from many past shows?**</font>
 
@@ -387,7 +387,7 @@ The seating rows must have been created and stored. Someone must be able to say 
 
 ---
 
-## <font color='blue'>Closing: Outcome & Summary</font> `10 min`
+## <font color='blue'>Closing: Outcome & Summary</font> `8 min`
 
 Naina can now name the path from the gate to the phone, place each fest file in a shape, point to the analyst on the map, and explain why learning-from-data joined the fest story. The Sunday failure was not a missing chat bot. The seat table was never walked through store, process, and consume, and the three file shapes were never sorted.
 
