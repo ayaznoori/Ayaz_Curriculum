@@ -45,7 +45,7 @@ Block captain Ravi opened last week's full snack paste again and shipped samosas
 
 ## <font color='blue'>What We Will Use</font>
 
-Last session you read **campus_snack_orders** with **SELECT** and saw line totals in the grid. Today **WHERE** trims which rows reach the screen.
+**SELECT** already picks which columns appear on **campus_snack_orders** and can show line totals in the grid. **WHERE** goes further and drops whole rows that fail a rule before they reach the screen.
 
 | Topic | Tools | In one line |
 |:-:|:--|:--|
@@ -77,13 +77,15 @@ flowchart LR
 
 ## <font color='blue'>Topic 1: Keep One Block on Screen</font> `30 min`
 
-> <font color='purple'>**Last session you listed columns from campus_snack_orders. How do we return only BLOCK-A rows?**</font>
+> <font color='purple'>**The captain needs only BLOCK-A lines on her screen. How does SQL hide every other block?**</font>
 
-A **WHERE** clause runs after **FROM**. Only rows that pass the test stay in the **result set**.
+**WHERE** sits after **FROM** and tests each row before you see it. You write a rule such as **block_code = 'BLOCK-A'**. Rows from **BLOCK-B** or **BLOCK-C** fail that test and never appear in the **result set**. The table on disk still holds all **120** orders.
 
 ### <font color='green'>Example: BLOCK-A rows with key columns</font>
 
 > <font color='purple'>**What do the first six BLOCK-A orders show?**</font>
+
+The query selects four columns, keeps only **BLOCK-A** rows, sorts by **order_id**, and shows six of them.
 
 **Predict before running: What will happen?**
 
@@ -167,9 +169,13 @@ big_orders
 
 > <font color='purple'>**The desk asks for two snack names, a price band, chai names, and blank notes. Can one toolkit cover all four?**</font>
 
+One comparison is not always enough. **IN** checks whether a value is in a short list of snack names. **BETWEEN** keeps unit prices inside a low-to-high band. **LIKE** matches part of a name when you only know a word such as chai. **IS NULL** finds **special_note** cells that were left blank when nothing was typed.
+
 ### <font color='green'>Example: IN, BETWEEN, LIKE, IS NULL</font>
 
 > <font color='purple'>**Show samosa or veg muffin rows, prices from 20 to 35, names containing chai, and null notes.**</font>
+
+The first query keeps rows whose snack is samosa or veg muffin; a later count finds how many notes are blank.
 
 **Predict before running: What will happen?**
 
@@ -288,7 +294,11 @@ order_id  snack_name
 
 > <font color='purple'>**BLOCK-A chai orders with qty at least 2 must not include BLOCK-C. How do we join the tests?**</font>
 
+When every test must pass on the same row, chain them with **AND**. **OR** keeps a row if at least one test passes. **NOT** flips one comparison so the opposite rows stay—for example every block except **BLOCK-C**.
+
 ### <font color='green'>Example: AND chain on block, name pattern, and qty</font>
+
+This count query keeps only **BLOCK-A** rows whose snack name contains chai and whose **qty** is at least **2**.
 
 ```sql
 SELECT COUNT(*) AS evening_chai
@@ -359,7 +369,11 @@ order_id  block_code  snack_name
 
 > <font color='purple'>**Which BLOCK-A or BLOCK-B orders have unit price at least 30 and qty at least 3, sorted by line total?**</font>
 
+A **segment** is a slice of orders the desk cares about together—here blocks A or B, prices at least **30** rupees, and trays with qty at least **3**. You stack those tests in one **WHERE** clause, then sort by line total so the biggest lines rise to the top of the grid.
+
 ### <font color='green'>Example: segment for the kitchen preview</font>
+
+The query below applies that segment filter and lists six rows with the highest line totals first.
 
 ```sql
 SELECT order_id, snack_name, qty,

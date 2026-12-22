@@ -21,7 +21,7 @@ The lecture runs as four topics. Each topic ends with a quiz.
 
 ## <font color='blue'>Scenario</font>
 
-A **BookMyShow-style** college fest help desk mixes three streams while volunteers seat **120** invented ticket rows: a neat seating table, chat-style JSON snippets, and free-text crowd notes. The mentor must explain where each shape fits before the batch returns to SQL next week.
+A **BookMyShow-style** college fest help desk mixes three streams while volunteers seat **120** invented ticket rows: a neat seating table, chat-style JSON snippets, and free-text crowd notes. Naina must explain where each shape fits before sponsors trust her Sunday dashboard.
 
 > <font color="red">**🎯 Instructor Note**</font> BookMyShow is only the setting; do not claim it uses this data. **Google Colab** optional for the two Python sketches; whiteboard is fine.
 
@@ -39,7 +39,7 @@ Fest lead Naina stored seat counts in a spreadsheet, pasted rating blobs from a 
 
 ## <font color='blue'>What We Will Use</font>
 
-Last session you filtered snack rows with **WHERE** in SQL. Today we step back: lifecycle stages, three data shapes, the analytics ecosystem map, and why learning-from-data entered analytics.
+Row filters on a snack table trim which orders appear; this masterclass steps back to see how fest data is created, stored, shaped, and read. You will name lifecycle stages, three data shapes, who does what in analytics, and why learning-from-data matters at a high level.
 
 | Topic | Tools | In one line |
 |:-:|:--|:--|
@@ -71,11 +71,13 @@ flowchart LR
 
 > <font color='purple'>**When a ticket is scanned, what happens before a mentor sees "seats left" on a phone?**</font>
 
-In **Databases and the SQL Landscape: SELECT Basics** you queried rows already sitting in a table. The **information lifecycle** asks how those rows arrived: someone **creates** data at the gate, a system **stores** it, a job **processes** it into counts, and a screen **consumes** it for a decision.
+A scan at the gate is only the first beat. The **information lifecycle** names what happens next: a volunteer **creates** data when the ticket is read, a file **stores** the row, a small job **processes** stored rows into counts such as seats left, and a phone screen **consumes** that number so Naina can decide whether to open another gate.
 
 ### <font color='green'>Example: four lifecycle labels on fest rows</font>
 
 > <font color='purple'>**Which stage is "save 120 seat rows in a table"?**</font>
+
+The short Python sketch names the four lifecycle steps and prints the **store** label beside one sample seat row.
 
 **Predict before running: What will happen?**
 
@@ -139,7 +141,11 @@ consume 92 of 120
 
 > <font color='purple'>**Which fest artifact is structured, which is semi-structured, which is unstructured?**</font>
 
+At the help desk three kinds of files show up. **Structured** data has fixed columns like seat code and price. **Semi-structured** data looks like JSON with keys and nested lists inside one blob. **Unstructured** data is plain sentences volunteers typed from the crowd.
+
 ### <font color='green'>Example: three shapes side by side</font>
+
+The next cell builds one mini example of each shape and prints the Python types so you can compare them.
 
 ```python
 structured = [{"seat": "B-03", "price_rupees": 199}]
@@ -190,6 +196,8 @@ print(type(structured[0]), type(semi), type(unstructured))
 
 > <font color='purple'>**Between raw gate scans and a sponsor slide, where does a data analyst work?**</font>
 
+Many roles touch the same ticket data. Someone pipes scans into storage, someone turns rows into counts, and someone picks actions for Sunday staffing. The **data analyst** sits in the middle: they take plain questions from Naina and shape answers from stored fest data.
+
 ### <font color='green'>Logic Explanation: ecosystem roles</font>
 
 | Role | In one line |
@@ -199,7 +207,7 @@ print(type(structured[0]), type(semi), type(unstructured))
 | Data scientist | Builds models that predict or score |
 | Business lead | Consumes summaries and chooses action |
 
-The analyst usually sits after **store** and **process**, shaping questions that become SQL or charts in later modules.
+The analyst usually sits after **store** and **process**, shaping questions that become seat counts or sponsor slides Naina can share.
 
 <p align="center"><img src="images/03_analyst_focus.png" alt="Horizontal bar chart of invented relative focus areas for an analyst in the analytics loop" width="900"></p>
 
@@ -237,6 +245,8 @@ Early systems used fixed **rules** ("if Friday, add staff"). As logs grew, teams
 
 ### <font color='green'>Example: rules vs learned pattern (concept)</font>
 
+The sketch compares one fixed Friday staffing rule with a plain hint learned from the last eight Friday shows.
+
 ```python
 rule_staff = 20 if "Friday" else 15
 learned_hint = "past 8 Fridays averaged 22 ushers"
@@ -273,11 +283,11 @@ print(rule_staff, learned_hint)
 
 ## <font color='blue'>Closing: Outcome & Summary</font> `10 min`
 
-Naina can name the lifecycle, place each fest file in a shape bucket, point to the analyst on the map, and explain why learning-from-data joins the story before SQL returns.
+Naina can name the lifecycle, place each fest file in a shape bucket, point to the analyst on the map, and explain why learning-from-data joins the fest story alongside table-style queries.
 
 > <font color='purple'>**What shape is the 120-row seating table?**</font>
 
-> <font color='green'>**Therefore,**</font> it is **structured** data: fixed columns and typed fields, ready for SQL like **campus_snack_orders** next session.
+> <font color='green'>**Therefore,**</font> it is **structured** data: fixed columns and typed fields, the same kind of grid you query when a hostel snack desk uses **campus_snack_orders**.
 
 ### <font color='green'>Outcome</font>
 

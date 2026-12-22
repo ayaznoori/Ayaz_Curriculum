@@ -47,7 +47,7 @@ Volunteer Kavya pasted all **120** snack rows into a group chat so the block cap
 
 ## <font color='blue'>What We Will Use</font>
 
-You leave Google Colab for this session. Each query runs in **SQLite** or **MySQL Workbench** on one snack **orders** table.
+Each query runs in **SQLite** or **MySQL Workbench** on one snack **orders** table at the counter desk.
 
 | Topic | Tools | In one line |
 |:-:|:--|:--|
@@ -79,13 +79,15 @@ flowchart LR
 
 ## <font color='blue'>Topic 1: Meet the Snack Order Table</font> `26 min`
 
-> <font color='purple'>**Last session you cleaned and sliced text with string methods in Python. Where do many snack orders live so more than one person can query the same numbers?**</font>
+> <font color='purple'>**The desk keeps one shared snack order sheet. Where do all 120 orders live so Kavya and the captain query the same numbers without emailing copies?**</font>
 
-In **Core Data Structures** you held one passenger name line in a **list**. A **relational database** stores many similar lines in **tables**. Each **row** is one snack order. Each **column** is one field (`snack_name`, `qty`). The **schema** is the list of column names and types.
+The counter saves every order in one **database** the whole team can open. A **relational database** holds one **table** named **campus_snack_orders**, like a wide grid on disk. Each **row** is one snack order. Each **column** is one field, such as **snack_name** or **qty**. The **schema** is the list of column names and the kind of value each column stores.
 
 ### <font color='green'>Example: how many rows are in the table</font>
 
 > <font color='purple'>**Does the counter table really hold 120 orders?**</font>
+
+The next query counts every row in **campus_snack_orders** and prints one number in the grid.
 
 **Predict before running: What will happen?**
 
@@ -172,11 +174,13 @@ cid  name               type     notnull  dflt_value  pk
 
 > <font color='purple'>**The captain asked only for snack name and quantity. How do we avoid showing price and block on the same screen?**</font>
 
-**SELECT** builds the result grid. The column list after **SELECT** controls which fields appear. It does not delete data from the table.
+**SELECT** builds the result grid the desk sees. You list only the column names the captain asked for after the word **SELECT**. The full table still stores price and block on disk; they simply stay hidden until someone selects them again.
 
 ### <font color='green'>Example: two columns for the first six orders</font>
 
 > <font color='purple'>**What are the first six snack names and quantities in order?**</font>
+
+This query picks **snack_name** and **qty**, sorts by **order_id**, and keeps the first six rows.
 
 **Predict before running: What will happen?**
 
@@ -281,11 +285,13 @@ Error: no such column: snack_nam
 
 > <font color='purple'>**Samosa appears on many order rows. How do we list each snack name once for a menu check?**</font>
 
-**DISTINCT** removes duplicate values in the **result** for the columns you list. **Expressions** combine columns with `+` or `*` and can use **AS** for a clear header.
+Samosa can sit on many separate order rows in the same table. **DISTINCT** shows each snack name only once in the result you see, even when dozens of rows repeat it. You can also multiply **qty** by **unit_price_rupees** inside **SELECT** and name that new column with **AS** so the grid header is easy to read.
 
 ### <font color='green'>Example: each snack name once</font>
 
 > <font color='purple'>**How many different snack names show up when repeats are dropped?**</font>
+
+The next query lists every unique **snack_name** in A→Z order so you can count them in the grid.
 
 **Predict before running: What will happen?**
 
@@ -407,11 +413,13 @@ order_id  unit_price_rupees  price_with_packing
 
 > <font color='purple'>**The grid is on screen. How do you read headers and rows without confusing order 2 with order 12?**</font>
 
-A **result set** is the answer grid. The **header row** names each column. Each **data row** is one order. Read top to bottom along **order_id** when the desk sorted that way.
+A **result set** is the answer grid the tool shows after **SELECT** runs. The **header row** names each column so you know what every cell means. Each **data row** below is one snack order. Read down the screen along **order_id** when the query sorted that way, so the eight-piece muffin line stays on row 2, not mixed with order 12.
 
 ### <font color='green'>Example: first ten orders with every column</font>
 
 > <font color='purple'>**What do the first ten snack orders look like end to end?**</font>
+
+The query below returns all six stored columns for the first ten orders, sorted by **order_id**.
 
 **Predict before running: What will happen?**
 

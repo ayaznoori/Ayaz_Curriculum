@@ -46,7 +46,7 @@ Volunteer Meera sorted qty in a spreadsheet but forgot tie rows, so two eight-pi
 
 ## <font color='blue'>What We Will Use</font>
 
-Last session you filtered **campus_snack_orders** with **WHERE**. The same table now gets **ORDER BY**, aliases, string helpers, and date filters.
+The counter still works on **campus_snack_orders**, the same log volunteers filtered with **WHERE**. This desk pass adds **ORDER BY**, aliases, string helpers, and date filters.
 
 | Topic | Tools | In one line |
 |:-:|:--|:--|
@@ -80,9 +80,13 @@ flowchart LR
 
 > <font color='purple'>**Which eight orders have the highest qty, with a stable tie-break?**</font>
 
+**ORDER BY** tells the database how to line up rows—here, largest tray counts first. **DESC** means high to low. **LIMIT** caps how many rows come back, so the slip shows eight lines, not all **120**. When two orders share the same qty, a second sort key on **order_id** keeps ties in a fixed order every time Meera runs the report.
+
 ### <font color='green'>Example: top eight qty values</font>
 
 **Predict before running: What will happen?**
+
+The next query sorts every order by **qty** descending, uses **order_id** as a tie-break, and keeps only the top eight rows.
 
 > <font color="red">**🎯 Instructor Note**</font> Expect **veg muffin** order **2** first with qty **8**.
 
@@ -140,7 +144,11 @@ order_id  snack_name     qty
 
 > <font color='purple'>**Can the grid say item, pieces, and rupees without renaming the table on disk?**</font>
 
+An **alias** is a friendlier label on the report only—the real column names on the table stay the same. You write **AS** after a column to rename what prints, and you can give the table a short nickname in **FROM** so **WHERE** and **ORDER BY** are easier to read.
+
 ### <font color='green'>Example: column aliases and table alias</font>
+
+The query below renames three output columns and calls the orders table **o** for the first four **order_id** values.
 
 ```sql
 SELECT snack_name AS item, qty AS pieces,
@@ -185,7 +193,11 @@ filter coffee  4       20
 
 > <font color='purple'>**How long is each snack name, and what three-letter tag fits on a narrow slip?**</font>
 
+String functions shape text inside the grid without retyping every snack name. **UPPER** shouts names on the slip, **LENGTH** counts characters for narrow labels, and **SUBSTR** grabs the first few letters when space is tight.
+
 ### <font color='green'>Example: UPPER, LENGTH, SUBSTR</font>
+
+First, the desk prints five order ids with each snack name in all capitals.
 
 ```sql
 SELECT order_id, UPPER(snack_name) AS snack_upper
@@ -272,7 +284,11 @@ order_id  order_date  yr    mo
 
 > <font color='purple'>**How many orders landed on or after 10 November 2025, and what does the last week of the log show?**</font>
 
+Date filters on **order_date** answer “how many since …” without counting rows by hand. **WHERE order_date >= '2025-11-10'** keeps every order on or after that evening. **BETWEEN** picks a start and end date when the mentor wants the last week of the log on one screen.
+
 ### <font color='green'>Example: recent window count</font>
+
+The first query counts how many order rows have **order_date** on or after **2025-11-10**.
 
 ```sql
 SELECT COUNT(*) AS orders_since_nov_10

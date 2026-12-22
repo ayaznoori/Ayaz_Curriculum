@@ -39,7 +39,7 @@ Meera emailed one nested query to prove **BLOCK-B** spent “above average,” b
 
 ## <font color='blue'>What We Will Use</font>
 
-Last session you nested **SELECT** in **WHERE** and in the **SELECT** list on the same **120** rows. Today you keep those filters but give each intermediate result a name with **WITH** … **AS** before the final **SELECT**.
+Nested **SELECT** blocks can filter in **WHERE** and decorate the **SELECT** list on the same **120** rows. Here each intermediate result gets a clear name with **WITH** … **AS** before the final **SELECT**, like tray labels Anil can read top to bottom.
 
 | Topic | Tools | In one line |
 |:-:|:--|:--|
@@ -71,9 +71,13 @@ flowchart LR
 
 > <font color='purple'>**What rupee figure should every “big tray” line share before we filter?**</font>
 
+A **CTE** (common table expression) is a named step you declare with **WITH** … **AS** at the start of one query. Think of **line_totals** as a tray label: it lists each order’s rupees before you average or filter. The desk reads “compute lines, then take the mean” without hunting through nested brackets.
+
 ### <font color='green'>Example: average line spend from a named CTE</font>
 
 > <font color='purple'>**What is the mean of qty × unit_price_rupees when line totals live in **line_totals**?**</font>
+
+The next query builds **line_totals**, then returns the rounded average **line_rupees** in the outer **SELECT**.
 
 **Predict before running: What will happen?**
 
@@ -152,9 +156,13 @@ order_id  snack_name    line_rupees
 
 > <font color='purple'>**Can we count above-average lines without four closing parentheses?**</font>
 
-### <font color='green'>Example: nested version from last session</font>
+A nested filter in **WHERE** can be correct but hard to audit when **AVG** sits deep inside parentheses. You can move that mean into a CTE named **avg_line** and compare in plain **WHERE**. The matching row count stays the same; only the layout becomes easier for Anil to sign.
+
+### <font color='green'>Example: count above-average lines with nested AVG</font>
 
 > <font color='purple'>**How many lines beat the table mean when **AVG** stays nested?**</font>
+
+The next query counts lines whose line spend beats the mean from one nested **AVG** inside **WHERE**.
 
 **Predict before running: What will happen?**
 
@@ -234,9 +242,13 @@ above_avg_lines
 
 > <font color='purple'>**Which block clears mean block revenue when the mean is its own named step?**</font>
 
+You can **chain** CTEs in one statement by placing a comma after each **WITH** step. **per_block** holds each wing’s revenue total; **avg_block** averages those three totals. The final **SELECT** filters block rows above that named mean without retyping the **SUM**.
+
 ### <font color='green'>Example: **per_block** then **avg_block**</font>
 
 > <font color='purple'>**Who beats the average of the three block totals?**</font>
+
+The next query names block totals in **per_block**, averages them in **avg_block**, then lists blocks whose revenue is above that mean.
 
 **Predict before running: What will happen?**
 
@@ -298,7 +310,7 @@ BLOCK-B     3799       3378.0
 
 ### <font color='purple'>Quiz 3</font>
 
-**Question:** You already defined **WITH per_block AS (...)**. The next CTE **avg_block** must be separated by—
+**Question:** Once **WITH per_block AS (...)** is written, the next CTE **avg_block** must be separated by—
 
 **Options:**
 - A) A comma after the closing parenthesis of **per_block**
@@ -320,9 +332,13 @@ BLOCK-B     3799       3378.0
 
 > <font color='purple'>**Which savoury snack and block should Anil quote after three readable steps?**</font>
 
+A stepwise report uses one CTE per move: join orders to the menu, keep **savoury**, then **GROUP BY** snack or **block_code**. Each name is a checkpoint Anil can scroll through before the captain slide. Join, filter, and aggregate stay in order instead of one tangled bracket.
+
 ### <font color='green'>Example: count savoury lines after **joined** CTE</font>
 
 > <font color='purple'>**How many lines are **savoury** on the menu card join?**</font>
+
+The next query builds **joined** from orders and the menu, then counts rows where **food_group** is **savoury**.
 
 **Predict before running: What will happen?**
 

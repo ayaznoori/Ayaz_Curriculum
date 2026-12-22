@@ -41,7 +41,7 @@ Priya pasted **GROUP BY block_code** totals into chat and deleted the **120** or
 
 ## <font color='blue'>What We Will Use</font>
 
-Last session you named steps with a **WITH** CTE. Before that you joined this log to the menu card and grouped block revenue with **GROUP BY**. Today the same **120** lines stay visible while **OVER** adds totals, ranks, and running sums beside each row.
+The snack desk already uses joins, grouped block totals, and named query steps on this **120**-row log. A **window function** uses **OVER** to add totals, ranks, and running sums beside each row while every order line stays on screen. **GROUP BY** alone would collapse those lines into a short scoreboard.
 
 | Topic | Tools | In one line |
 |:-:|:--|:--|
@@ -73,9 +73,13 @@ flowchart LR
 
 > <font color='purple'>**How many rows stay on screen after a block revenue **GROUP BY** compared with a window total on the full log?**</font>
 
+**GROUP BY** squashes the log to one row per group, so individual order lines vanish from the result. A window function adds a metric beside each row using **OVER**, so Priya can still export every **order_id**. **PARTITION BY block_code** tells the window which wing a line belongs to without hiding its neighbours.
+
 ### <font color='green'>Example: count grouped rows versus detail rows</font>
 
 > <font color='purple'>**How many summary rows does **GROUP BY block_code** return on **120** lines?**</font>
+
+The next query counts how many groups appear after **GROUP BY block_code** on the full order log.
 
 **Predict before running: What will happen?**
 
@@ -196,7 +200,11 @@ order_id  block_code  line_rupees  pct_of_block
 
 > <font color='purple'>**Inside **BLOCK-A** only, which order lines are the biggest trays—and how do ties behave?**</font>
 
+**ROW_NUMBER** and **RANK** order rows inside a window. **PARTITION BY block_code** restarts the race inside each wing so **BLOCK-A** trays are not mixed with **BLOCK-B**. **ROW_NUMBER** gives every line a unique place when you add a tie-breaker like **order_id**; **RANK** lets tied line totals share the same rank.
+
 ### <font color='green'>Example: **ROW_NUMBER** versus **RANK** on **BLOCK-A**</font>
+
+The next query shows **ROW_NUMBER** and **RANK** for **BLOCK-A** lines, ordered by line rupees with **order_id** as the tie-breaker.
 
 **Predict before running: What will happen?**
 
@@ -286,7 +294,11 @@ BLOCK-C     10        180
 
 > <font color='purple'>**What rupee total has the campus sold through each **order_date** when days are sorted?**</font>
 
+A **running total** adds each day’s sales to everything sold on earlier days in date order. You use **SUM** … **OVER** with **ORDER BY order_date** so the window walks down the November calendar. That is how Priya checks “campus sales so far” without a hand-built column in the sheet.
+
 ### <font color='green'>Example: running total through the first six dates</font>
+
+The next query rolls revenue by **order_date**, then builds a running sum through the first six distinct dates.
 
 **Predict before running: What will happen?**
 
@@ -388,9 +400,13 @@ order_date  day_rev  mov3
 
 > <font color='purple'>**Which snack name wins revenue inside each menu **food_group** after an **INNER JOIN**?**</font>
 
+To crown one snack per menu category, sum revenue per snack and **food_group**, then apply **ROW_NUMBER** … **PARTITION BY food_group**. Keeping **WHERE rn = 1** leaves the top snack in each group—drinks compared to drinks, not one campus-wide list. That fixes ranking snacks on the wrong grain.
+
 ### <font color='green'>Example: top snack per category with **ROW_NUMBER**</font>
 
 > <font color='purple'>**Who leads **bakery**, **drink**, and **savoury** on matched menu lines?**</font>
+
+The next query joins to the menu, sums revenue per snack and **food_group**, ranks inside each group, and keeps rows where **rn = 1**.
 
 **Predict before running: What will happen?**
 

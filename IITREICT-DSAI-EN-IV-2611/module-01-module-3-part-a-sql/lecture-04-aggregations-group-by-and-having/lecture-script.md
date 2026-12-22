@@ -45,7 +45,7 @@ Treasurer Anil summed snack money in a notebook and typed **veg sandwich** reven
 
 ## <font color='blue'>What We Will Use</font>
 
-Last session you sorted and aliased **campus_snack_orders**. Aggregation squashes many rows into one number; **GROUP BY** keeps one summary row per category.
+The counter still uses **campus_snack_orders** for every sale line. Aggregation squashes many rows into one number; **GROUP BY** keeps one summary row per snack or block.
 
 | Topic | Tools | In one line |
 |:-:|:--|:--|
@@ -77,7 +77,11 @@ flowchart LR
 
 > <font color='purple'>**What are count, total pieces, average qty, and min/max price on the full log?**</font>
 
+Aggregate functions turn the whole snack log into one line of numbers. **COUNT** counts rows, **SUM** adds pieces, **AVG** finds the mean qty, and **MIN** and **MAX** show the cheapest and priciest single-item price on the slip.
+
 ### <font color='green'>Example: five aggregates on the whole table</font>
+
+The query below returns one row with all five stats on every order in the log.
 
 ```sql
 SELECT COUNT(*) AS orders, SUM(qty) AS pieces,
@@ -125,7 +129,11 @@ orders  pieces  avg_qty  min_price  max_price
 
 > <font color='purple'>**Which snack names moved the most pieces, and what does each block spend?**</font>
 
+**GROUP BY** splits the log into piles—one pile per snack name or per **block_code**—and runs **COUNT** or **SUM** on each pile. You get one summary row per group instead of **120** separate lines.
+
 ### <font color='green'>Example: GROUP BY snack_name</font>
+
+The next query groups by **snack_name**, counts order lines and total pieces per snack, and shows the top six by pieces.
 
 ```sql
 SELECT snack_name, COUNT(*) AS order_rows,
@@ -198,7 +206,11 @@ BLOCK-C     3021
 
 > <font color='purple'>**Which snacks crossed ₹400 total revenue?**</font>
 
+**HAVING** filters groups after **GROUP BY** has already summed revenue per snack. **WHERE** cannot test “total revenue at least **400**” on a whole group—that is a **HAVING** job once each snack has one revenue number.
+
 ### <font color='green'>Example: retailer revenue with HAVING</font>
+
+The query below sums **qty × unit_price_rupees** per snack, then keeps only groups with revenue at least **400** rupees.
 
 ```sql
 SELECT snack_name, SUM(qty * unit_price_rupees) AS revenue
@@ -252,7 +264,11 @@ vada pav       525
 
 > <font color='purple'>**If only qty ≥ 3 rows count, which blocks still have at least ten such orders?**</font>
 
+**WHERE** trims single rows before the database forms groups. **HAVING** trims groups after **GROUP BY** based on a count or sum. Row rules first, group rules second—that order keeps block captains from arguing with the wrong filter.
+
 ### <font color='green'>Example: WHERE then GROUP BY then HAVING</font>
+
+The next query keeps only orders with **qty** at least **3**, counts rows per **block_code**, and drops blocks with fewer than **10** rows left.
 
 ```sql
 SELECT block_code, COUNT(*) AS cnt

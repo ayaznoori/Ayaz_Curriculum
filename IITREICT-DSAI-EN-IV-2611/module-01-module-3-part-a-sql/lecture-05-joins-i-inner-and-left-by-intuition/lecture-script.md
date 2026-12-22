@@ -39,7 +39,7 @@ Volunteer Kiran copied snack names into the menu card by hand but left **veg muf
 
 ## <font color='blue'>What We Will Use</font>
 
-Last session you grouped **campus_snack_orders** with **SUM** and **HAVING**. Today the same snack log stays in one table, and a menu card plus block list sit beside it until a join lines up matching names and codes.
+The snack log stays in **campus_snack_orders** with **qty** and prices on each line. A menu card and block captain list sit in their own tables until a join lines up matching snack names and **block_code** values.
 
 | Topic | Tools | In one line |
 |:-:|:--|:--|
@@ -73,7 +73,11 @@ flowchart LR
 
 > <font color='purple'>**Why keep orders, menu spellings, and captain names in separate tables instead of one wide paste?**</font>
 
+Split tables give each sheet one job: orders repeat every sale, the menu holds one row per printed snack, and blocks list one captain per wing. Shared columns called **keys**—**snack_name** and **block_code**—let a later join snap the sheets together only when a report needs all three facts.
+
 ### <font color='green'>Example: row counts in each table</font>
+
+The union query below prints how many rows sit in the orders table, the menu card, and the block list.
 
 ```sql
 SELECT 'orders' AS tbl, COUNT(*) AS rows FROM campus_snack_orders
@@ -144,7 +148,11 @@ You store **masala chai** once on the menu card but **18** times in the order lo
 
 > <font color='purple'>**How do you attach **food_group** to each order line without retyping snack names?**</font>
 
+An **INNER JOIN** lines up two tables where a key matches on both sides—here **snack_name** on the order log and on the menu card. Only pairs with the same name stay in the result; order lines with no menu partner drop out quietly.
+
 ### <font color='green'>Example: first five order ids after inner match</font>
+
+The next query inner-joins orders to the menu for **order_id** up to **5** and shows **food_group** and **shelf_label** on each matched line.
 
 ```sql
 SELECT o.order_id, o.snack_name, m.food_group, m.shelf_label
@@ -219,7 +227,11 @@ matched_rows
 
 > <font color='purple'>**Which menu snacks and which blocks had zero orders this month?**</font>
 
+A **LEFT JOIN** keeps every row from the left table—the menu card or the block list—even when nothing on the right matches. Missing orders show up as empty counts instead of disappearing from the treasurer chat.
+
 ### <font color='green'>Example: every menu row with order count</font>
+
+The query below starts from the menu card, left-joins orders on **snack_name**, and counts how many order lines hit each printed snack.
 
 ```sql
 SELECT m.snack_name, m.food_group, COUNT(o.order_id) AS order_rows
@@ -301,7 +313,11 @@ BLOCK-D     Dev Joshi     0
 
 > <font color='purple'>**If one snack has two tag rows, how many joined lines do its order rows become?**</font>
 
+Before you sign a report, count how many rows a join will return—one order line can fan out to several rows when a snack has more than one tag. After the row count is clear, you can add **WHERE** and **GROUP BY** to build a food-group scoreboard.
+
 ### <font color='green'>Example: tag join row count</font>
+
+The first query counts all rows after an inner join from orders to snack tags on matching **snack_name**.
 
 ```sql
 SELECT COUNT(*) AS joined_rows

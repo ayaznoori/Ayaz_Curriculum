@@ -36,7 +36,7 @@ The **Haldiram's-style** counter still uses **campus_snack_orders** (**120** row
 
 ## <font color='blue'>Problem Statement</font>
 
-After joins last week, volunteer Meera attached the menu with **INNER JOIN** just to read **food_group** on five export rows. She pasted **27** rupees as the “average price” because she averaged only the five rows on screen, then told captains that **veg sandwich** at **45** was “barely above average.” She also flagged **BLOCK-A** as “above average spend” by comparing block revenue **3314** to the **84.45** mean **line** total, so **BLOCK-B** at **3799** looked “below average” in her slide.
+Volunteer Meera attached the menu with **INNER JOIN** just to read **food_group** on five export rows. She pasted **27** rupees as the “average price” because she averaged only the five rows on screen, then told captains that **veg sandwich** at **45** was “barely above average.” She also flagged **BLOCK-A** as “above average spend” by comparing block revenue **3314** to the **84.45** mean **line** total, so **BLOCK-B** at **3799** looked “below average” in her slide.
 
 > <font color='purple'>**When the snack desk disagrees, is the nested SELECT wrong, the correlation wrong, or the average computed on the wrong grain?**</font>
 
@@ -46,7 +46,7 @@ After joins last week, volunteer Meera attached the menu with **INNER JOIN** jus
 
 ## <font color='blue'>What We Will Use</font>
 
-Last session you lined up **campus_snack_orders** with **INNER JOIN** and **LEFT JOIN** on **snack_name** and **block_code**. Today the same **120** rows stay in one fact table; a nested **SELECT** returns one value or one column for **WHERE** and the **SELECT** list.
+The desk can line up **campus_snack_orders** with menu and block tables using **INNER JOIN** and **LEFT JOIN** on **snack_name** and **block_code**. On the same **120** rows in one fact table, a nested **SELECT** returns one value or one column for **WHERE** and the **SELECT** list.
 
 | Topic | Tools | In one line |
 |:-:|:--|:--|
@@ -78,9 +78,13 @@ flowchart LR
 
 > <font color='purple'>**What single rupee figure should every “above average price” filter share?**</font>
 
+A **nested SELECT** is a small query placed inside a bigger one. It can return one number the whole desk shares, such as an average unit price across all order lines. That number is an **intermediate result**: you compute it once, then use it in the next step. You do not need to re-type the average on every clipboard row.
+
 ### <font color='green'>Example: table-wide average unit price</font>
 
 > <font color='purple'>**What is AVG(unit_price_rupees) on the full order log?**</font>
+
+The next query asks for the average **unit_price_rupees** on the full **campus_snack_orders** log in a single result row.
 
 **Predict before running: What will happen?**
 
@@ -159,7 +163,11 @@ avg_block_rev
 
 > <font color='purple'>**Which order lines cost more than the table mean unit price, and what food_group sits on the first four ids?**</font>
 
+You can tuck a nested **SELECT** inside **WHERE** so each row compares to one table-wide average. You can also put a nested **SELECT** in the **SELECT** list to fetch **food_group** for that row’s **snack_name** only. That decorates the export without adding extra join columns across the whole sheet.
+
 ### <font color='green'>Example: pricey lines via WHERE subquery</font>
+
+The next query lists order lines whose **unit_price_rupees** is greater than the average unit price from one nested **AVG**.
 
 **Predict before running: What will happen?**
 
@@ -220,7 +228,7 @@ order_id  snack_name     food_group
 #### <font color='#c2410c'>Code Explanation</font>
 
 - Each outer row runs the scalar subquery with its own **snack_name**.
-- **veg muffin** has no menu row, so **food_group** is empty—same gap joins exposed last session.
+- **veg muffin** has no menu row, so **food_group** is empty—the same blank you would see if the muffin were missing from the menu card on a join.
 
 > <font color='green'>**Result**</font> Four early lines show **food_group**; the muffin row stays blank without a menu partner.
 
@@ -250,7 +258,11 @@ order_id  snack_name     food_group
 
 > <font color='purple'>**Which orders beat the average qty inside their own block only?**</font>
 
+An **uncorrelated** nested **SELECT** runs once and returns the same value for every outer row. A **correlated** nested **SELECT** looks at the outer row—here **block_code**—and recomputes the average for that wing only. “Above average qty” then means above the mean inside **BLOCK-A**, **BLOCK-B**, or **BLOCK-C**, not one campus-wide number.
+
 ### <font color='green'>Example: correlated filter on qty</font>
+
+The next query keeps lines whose **qty** is above the average **qty** among orders in the same **block_code** as that line.
 
 **Predict before running: What will happen?**
 
@@ -342,7 +354,11 @@ BLOCK-B     3799
 
 > <font color='purple'>**How many customers—here, order lines—spend above the average line total?**</font>
 
+To find “big spend” lines, compare each row’s rupees—**qty** times **unit_price_rupees**—to one mean line total from a nested **AVG**. The inner query finds that mean; the outer query **COUNT**s how many lines beat it. The grain stays one order line per customer basket on this log.
+
 ### <font color='green'>Example: mean line rupees then count above it</font>
+
+The next query first computes the mean line total in rupees on all **120** rows, then counts lines strictly above that mean.
 
 **Predict before running: What will happen?**
 
