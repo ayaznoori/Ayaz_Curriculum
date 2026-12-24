@@ -6,7 +6,7 @@
 The lecture runs as four topics. Each topic ends with a quiz.
 
 | Topic | What we do | Learning objectives covered | Minutes |
-|:-:|:-|:-|:-:|
+|:-:|:-|:-:|
 | 1 | Build line totals | Write a formula that computes a derived column from other cells in a row<br>Apply absolute and relative references so a formula copies correctly across a range | 30 |
 | 2 | Column summaries | Compute summary values for a column using SUM, AVERAGE, COUNT, MIN and MAX | 28 |
 | 3 | Clean messy titles | Clean a text column using TRIM, PROPER and SUBSTITUTE | 28 |
@@ -19,11 +19,15 @@ The lecture runs as four topics. Each topic ends with a quiz.
 ---
 ## <font color='blue'>Scenario</font>
 
-| Desk | Seller A **SHOP-A** on a **BigBasket-style** grocery sheet |
+Meera supports Seller A on a **BigBasket-style** grocery order sheet. Each evening the owner runs a stock call from one shared **Google Sheets** file. This week Meera imported **120** order lines from `data/shop_a_sheet_orders.csv`. The file lists price, quantity, tax, titles, and a duplicate key column meant to identify one row per order.
+
+Meera's desk goal is simple: every row should show the right line total, column summaries should match what is in the cells, titles should read cleanly for the owner, and no duplicate key should inflate how many kurtas look sold.
+
+| Desk | Seller A order sheet (teaching story) |
 |:--|:--|
-| Rows | **120** order lines in `data/shop_a_sheet_orders.csv` |
+| Rows | **120** order lines in `shop_a_sheet_orders.csv` |
 | Goal | Upload the file to **Google Sheets** and fix totals before the evening stock call |
-| Risk | Messy titles, text prices, and double-counted keys
+| Risk | Messy titles, text prices, and double-counted keys |
 
 > <font color="red">**🎯 Instructor Note**</font> BigBasket is only the setting; do not claim it uses this file. Open the CSV in **Google Sheets**. Treat **today** in chat as **15 March 2026**.
 
@@ -31,7 +35,7 @@ The lecture runs as four topics. Each topic ends with a quiz.
 
 ## <font color='blue'>Problem Statement</font>
 
-Seller A's analyst copied March orders into a shared sheet. Line totals used a fixed tax cell once, then she dragged the formula down without locking the rate row. Category averages treated text prices as words, and two duplicate keys inflated kurta counts. The owner almost reordered bags that were already in stock.
+Meera copied March orders into the shared sheet on **15 March 2026**. On the first pass she typed a tax rate once and dragged a formula down **120** rows without locking the rate cell. By row 3 the sheet pointed at the wrong row for tax, so line totals drifted. She ran **AVERAGE** on a price column that still held text from the upload; the average looked tiny because the sheet treated words as zero. Two rows shared the same duplicate key for a red kurta, so quantity summaries counted that item twice. Seller A's owner almost reordered grocery bags that were already in stock because the sheet said demand was higher than truth.
 
 > <font color='purple'>**How do you write row formulas, lock the right cells, summarise a column, clean text, fix number types, and drop duplicate keys?**</font>
 
@@ -41,7 +45,7 @@ Seller A's analyst copied March orders into a shared sheet. Line totals used a f
 
 ## <font color='blue'>What We Will Use</font>
 
-In Window Functions and Ranking you kept every order row in SQL. The same rows now live in **Google Sheets**; these Python cells mirror what the sheet shows so the numbers stay checkable.
+The same **120** order rows Meera imported now live in **Google Sheets**. The Python cells in this script mirror what the sheet should show after each fix, so you can check numbers without guessing.
 
 | Topic | Tools | In one line |
 |:-:|:-|:-:|
@@ -71,11 +75,25 @@ flowchart LR
 
 ## <font color='blue'>Topic 1: Build Line Totals</font> `30 min`
 
-> <font color='purple'>**Last week you summed orders in SQL. How do you multiply price and quantity on each sheet row without retyping?**</font>
+> <font color='purple'>**On each order row, how do you multiply price and quantity without retyping the math 120 times?**</font>
+
+A **derived column** is a new cell built from other cells on the **same row**. In Seller A's sheet, **line total** should equal price times quantity, then tax if the owner adds a rate. You write the rule once in row 2. When you **fill down**, the sheet copies the pattern. **Relative references** (like `B2` and `C2`) move to `B3` and `C3` on the next row so each order uses its own price and quantity. **Absolute references** (like `$B$1`) stay pinned on the tax rate row so every line uses the same **5%**.
+
+Why Meera's desk needs this: she retyped nothing but the fill still broke tax, because `B1` moved when she wanted the rate locked. Line totals are the numbers the owner reads on the stock call — wrong references reorder bags that were never short.
+
+Tiny walkthrough before tax:
+
+| Row | Price | Qty | Rule | Line total |
+|:--|--:|--:|:--|--:|
+| 2 | 499 | 2 | price × qty | **998** |
+
+That matches the first Python cell below: **499 × 2 = 998** rupees with no tax yet.
 
 ### <font color='green'>Example: first line total</font>
 
 > <font color='purple'>**What is the line total for price 499 and quantity 2 with no tax?**</font>
+
+The next cell multiplies **499** and **2** the same way `=B2*C2` would on row 2. Watch for the printed whole number before you add tax in the extending section.
 
 **Predict before running: What will happen?**
 
@@ -100,13 +118,17 @@ print(line_total)
 - **Line 1–3** mirror those two cells on the first row.
 - **Line 4** prints the same number Sheets would show.
 
-> <font color='green'>**Result**</font> The first row total is 998 rupees.
+On the sheet, **B2** holds price and **C2** holds quantity; the formula lives in **D2** so the total stays in one column you can sum later. The Python lines use the same two inputs so the class can verify the first row before copying the formula down **120** rows.
 
-<p align="center"><img src="images/01_line_totals_bar.png" alt="01 line totals bar.png" width="900"></p>
+> <font color='green'>**Result**</font> The first row total is **998** rupees. The bar chart beside this example compares two row totals after similar row math: **Row1** reaches **1000** rupees and **Row2** reaches **900** rupees on the vertical axis — handy when you check that fill-down changed row references but kept the same formula shape.
+
+<p align="center"><img src="images/01_line_totals_bar.png" alt="Bar chart of line totals in rupees showing Row1 at 1000 and Row2 at 900" width="900"></p>
 
 ### <font color='green'>Extending it: lock tax rate with absolute reference</font>
 
 > <font color='purple'>**If tax is 5% in cell B1, what total appears on two rows?**</font>
+
+Now multiply each row by **(1 + tax rate)**. On the sheet you might write `=B2*C2*(1+$B$1)` when **B1** holds **0.05**; the quiz uses `=B2*C2*$B$1` to teach which references move. The cell below applies **5%** tax to two price-qty pairs and rounds the totals.
 
 ```python
 tax_rate = 0.05
@@ -123,9 +145,9 @@ print(round(t1), round(t2))
 1048 314
 ```
 
-> <font color='green'>**Result**</font> With `$B$1` locked, every row uses the same 5% rate; with `B1` only, row 2 would shift to the wrong cell.
+> <font color='green'>**Result**</font> With `$B$1` locked, every row uses the same **5%** rate; with `B1` only, row 2 would shift to the wrong cell. The tax chart shows **5pct** at about **1050** rupees versus **Flat** at **1000** rupees — the extra height is the tax layer sitting on top of the pre-tax line.
 
-<p align="center"><img src="images/02_tax_fill_bar.png" alt="02 tax fill bar.png" width="900"></p>
+<p align="center"><img src="images/02_tax_fill_bar.png" alt="Bar chart comparing line totals with 5 percent tax at about 1050 rupees versus flat 1000 rupees" width="900"></p>
 
 ### <font color='purple'>Quiz 1</font>
 
@@ -140,17 +162,33 @@ print(round(t1), round(t2))
 **Correct Answer:** B
 
 **Explanation:**
-- **A)** Relative `B2` becomes `B3` and `C2` becomes `C3`; the dollar-pinned rate stays on row 1.
-- **B)** `$B$1` is fixed by design.
-- **C)** The tax cell should not move.
-- **D)** Row-relative cells must move when you fill down.
+- **A)** Wrong: `$B$1` is dollar-pinned, so it does **not** move when you fill down; only the row-relative parts shift.
+- **B)** Correct: `B2` becomes `B3` and `C2` becomes `C3` so each row keeps its own price and quantity; `$B$1` stays on the tax rate.
+- **C)** Wrong: the tax cell should not move; if all three changed, every row would point at a different rate row.
+- **D)** Wrong: if nothing changed, row 3 would still multiply row 2's price and quantity.
+
+---
 ## <font color='blue'>Topic 2: Column Summaries</font> `28 min`
 
-> <font color='purple'>**The owner asks for total quantity and average price across SHOP-A rows. Which functions answer in one block?**</font>
+> <font color='purple'>**The owner asks for total quantity and average price across Seller A rows. Which functions answer in one block?**</font>
+
+Row formulas answer **this line**. **Column summaries** answer **the whole column** in one or two cells at the bottom. **SUM** adds numeric cells; **AVERAGE** divides the sum by how many numeric cells counted; **COUNT** counts numeric cells and skips blanks; **MIN** and **MAX** find the smallest and largest value after the column truly holds numbers.
+
+Why Meera's desk needs summaries: the owner does not read **120** lines aloud on a call. He wants **total quantity** and **average price** in one glance. When Meera averaged text prices, the sheet silently treated words as zero and the average lied.
+
+Five-quantity walkthrough (teaching sample):
+
+| Quantity values | SUM | AVERAGE |
+|:--|--:|--:|
+| 2, 1, 3, 1, 2 | **9** | **9 ÷ 5 = 1.8** |
+
+That matches `=SUM(D2:D6)` and `=AVERAGE(D2:D6)` on a tiny range before you point at **D2:D121** on the full file.
 
 ### <font color='green'>Example: SUM and AVERAGE on a sample column</font>
 
 > <font color='purple'>**What are the sum and average of these five quantities?**</font>
+
+The list `[2, 1, 3, 1, 2]` is five order quantities from Seller A's sheet. The next print line adds them and divides by **5** the way **SUM** and **AVERAGE** would.
 
 **Predict before running: What will happen?**
 
@@ -173,13 +211,17 @@ print(sum(qtys), round(sum(qtys)/len(qtys), 2))
 - **Line 1** holds five sample order quantities.
 - **Line 2** mirrors SUM and AVERAGE.
 
-> <font color='green'>**Result**</font> Sum is 9 and average is 1.8 units.
+On a full sheet, put **SUM** under the quantity column and **AVERAGE** under price only after prices are numeric — Topic 4 fixes text prices first if needed.
 
-<p align="center"><img src="images/03_qty_summary_bar.png" alt="03 qty summary bar.png" width="900"></p>
+> <font color='green'>**Result**</font> Sum is **9** and average is **1.8** units. The chart shows a tall **Sum** bar at **9** and a shorter **Avg** bar at **1.8** on the quantity scale.
+
+<p align="center"><img src="images/03_qty_summary_bar.png" alt="Bar chart of quantity sum 9 and average 1.8" width="900"></p>
 
 ### <font color='green'>Extending it: MIN and MAX price after VALUE</font>
 
 > <font color='purple'>**What are the lowest and highest numeric prices in this tiny list?**</font>
+
+**MIN** and **MAX** need real numbers. The teaching strings `'499'`, `' 650 '`, and `'799'` look like prices but arrived as text from the upload. Stripping spaces and converting — like **VALUE** on the sheet — lets **MIN** see **499** and **MAX** see **799**.
 
 ```python
 prices = [int('499'), int(' 650 '), int('799')]
@@ -192,7 +234,7 @@ print(min(prices), max(prices))
 499 799
 ```
 
-> <font color='green'>**Result**</font> MIN and MAX run after text values become true numbers.
+> <font color='green'>**Result**</font> After text becomes numbers, **MIN** returns **499** and **MAX** returns **799**, so the owner knows the cheapest and costliest lines in the cleaned sample.
 
 ### <font color='purple'>Quiz 2</font>
 
@@ -207,17 +249,32 @@ print(min(prices), max(prices))
 **Correct Answer:** B
 
 **Explanation:**
-- **A)** COUNT skips blanks in a numeric column.
-- **B)** 120 is COUNT(*) on rows, not COUNT(column).
-- **C)** Text cells are not counted as numbers.
-- **D)** Blanks are not treated as zero in COUNT.
+- **A)** Wrong: **COUNT** does not count blank cells; counting every row line is a different function such as **COUNTA** or a row count, not **COUNT** on numeric cells.
+- **B)** Correct: **COUNT** includes only numeric cells, so **120** entries minus **4** blanks often yields **116** when every non-blank cell is numeric.
+- **C)** Wrong: text labels are skipped by **COUNT** unless they are numbers stored as text that the sheet still treats as numeric.
+- **D)** Wrong: blanks are not coerced to zero inside **COUNT**; they are skipped.
+
+---
 ## <font color='blue'>Topic 3: Clean Messy Titles</font> `28 min`
 
 > <font color='purple'>**Why does the same kurta title look three different ways in the upload file?**</font>
 
+Imports often break titles: extra spaces at the ends, double spaces in the middle, and ALL CAPS or all lower case. The item is the same red kurta, but filters and pivot tables treat messy strings as different products. **TRIM** removes leading and trailing spaces. **PROPER** title-cases words for human-readable shelf labels. **SUBSTITUTE** replaces double spaces with single spaces before **PROPER** runs.
+
+Why Meera's desk needs cleaning: the owner searches "Cotton Kurta Red" on the call. A row with `  cotton kurta red  ` will not group with a clean row until text functions match them.
+
+Walkthrough on one raw title:
+
+| Step | Text |
+|:--|:--|
+| Raw upload | `  cotton kurta red  ` |
+| After TRIM + collapse spaces + title case | **Cotton Kurta Red** |
+
 ### <font color='green'>Example: TRIM and PROPER</font>
 
 > <font color='purple'>**What is the cleaned title for a padded, shouty row?**</font>
+
+The Python below strips ends, collapses spaces, and title-cases — the same story as `=PROPER(TRIM(A2))` when inner doubles are already gone.
 
 **Predict before running: What will happen?**
 
@@ -241,13 +298,17 @@ Cotton Kurta Red
 - **Line 1** is messy on purpose.
 - **Line 2** collapses double spaces then title-cases.
 
-> <font color='green'>**Result**</font> The readable title is Cotton Kurta Red.
+**TRIM** alone would still leave double gaps in the middle; **SUBSTITUTE** in the extending section fixes those before **PROPER**.
 
-<p align="center"><img src="images/04_title_clean_bar.png" alt="04 title clean bar.png" width="900"></p>
+> <font color='green'>**Result**</font> The readable title is **Cotton Kurta Red**. The chart compares **title length** before and after cleaning: **Raw** is **22** characters and **Clean** is **18** characters — four characters of junk spaces removed.
+
+<p align="center"><img src="images/04_title_clean_bar.png" alt="Bar chart of title character length raw 22 versus clean 18 after TRIM and PROPER" width="900"></p>
 
 ### <font color='green'>Extending it: SUBSTITUTE fixes double spaces inside</font>
 
 > <font color='purple'>**How do you replace two spaces with one before PROPER?**</font>
+
+`Cotton  Kurta Red` has a hidden double gap. The loop below shrinks doubles the same way repeated **SUBSTITUTE** would on the sheet.
 
 ```python
 t = 'Cotton  Kurta Red'
@@ -262,7 +323,7 @@ print(t)
 Cotton Kurta Red
 ```
 
-> <font color='green'>**Result**</font> SUBSTITUTE (or repeated replace) shrinks hidden gaps importers miss.
+> <font color='green'>**Result**</font> **SUBSTITUTE** (or repeated replace) shrinks hidden gaps importers miss, so **PROPER** does not leave odd holes in the middle of the title.
 
 ### <font color='purple'>Quiz 3</font>
 
@@ -277,17 +338,30 @@ Cotton Kurta Red
 **Correct Answer:** B
 
 **Explanation:**
-- **A)** TRIM targets leading and trailing spaces; inner gaps need SUBSTITUTE.
-- **B)** Middle double spaces remain after TRIM alone.
-- **C)** TRIM does not delete every space.
-- **D)** TRIM works on text, not numbers only.
+- **A)** Wrong: **TRIM** does not target only middle spaces; inner doubles need **SUBSTITUTE** or a similar replace.
+- **B)** Correct: **TRIM** clears leading and trailing spaces while leaving the middle content unless you add more steps.
+- **C)** Wrong: **TRIM** does not delete every space — words still need a single space between them.
+- **D)** Wrong: **TRIM** works on text; it is not limited to numbers only.
+
+---
 ## <font color='blue'>Topic 4: Types and Dedupe</font> `24 min`
 
 > <font color='purple'>**The average price looked tiny because ten cells were still text. How do you fix types and one row per key?**</font>
 
+Spreadsheets store two truths: what you **see** and what the cell **type** is. A price can look like **499** but stay text from CSV import, so **AVERAGE** and **SUM** skip or misread it. **VALUE** (after **TRIM**) turns display text into a real number. **Dates** need the same care when they arrive as text. **Remove duplicates** on a stated **key** column keeps the first row for each key and drops later copies so Seller A does not double-count kurtas.
+
+Why Meera's desk needs this: ten text prices pulled the average down. Two rows with the same duplicate key made **SUM** on quantity count the kurta twice. Cleaning types and keys is the last gate before the evening call.
+
+| Problem Meera saw | Fix |
+|:--|:--|
+| `' 499 '` stored as text | `=VALUE(TRIM(E2))` |
+| Two rows, same dup key | Data → Remove duplicates on **dup_key**, keep first |
+
 ### <font color='green'>Example: VALUE on padded price text</font>
 
 > <font color='purple'>**What number does Sheets read from a padded price string?**</font>
+
+The padded string `' 499 '` is what the upload looked like in the formula bar. The next line strips spaces, then converts — the mirror of **VALUE** after **TRIM**.
 
 ```python
 print(int(' 499 '.strip()))
@@ -304,11 +378,15 @@ print(int(' 499 '.strip()))
 - **Sheet:** `=VALUE(TRIM(E2))` or Data cleanup for text-to-columns.
 - **Line 1** strips spaces then converts to integer.
 
-> <font color='green'>**Result**</font> The numeric price is 499.
+Once the column is numeric, return to **AVERAGE** and **MIN** / **MAX** from Topic 2 so the owner hears the true mean price.
+
+> <font color='green'>**Result**</font> The numeric price is **499**, ready for column math.
 
 ### <font color='green'>Extending it: drop duplicate keys</font>
 
 > <font color='purple'>**How many unique keys stay after dedupe on a tiny sample?**</font>
+
+Three keys arrive but `SHOP-A-1` repeats. Keeping the first sight of each key matches **Remove duplicates** on the sheet when **dup_key** is the column.
 
 ```python
 keys = ['SHOP-A-1', 'SHOP-A-1', 'SHOP-A-2']
@@ -327,9 +405,9 @@ print(len(uniq))
 2
 ```
 
-> <font color='green'>**Result**</font> Data → Remove duplicates with column dup_key matches Sheets cleanup on the full 120-row file.
+> <font color='green'>**Result**</font> Data → Remove duplicates with column **dup_key** matches Sheets cleanup on the full **120**-row file. The chart shows **Before** at **3** keys and **After** at **2** unique keys — one duplicate pair collapsed.
 
-<p align="center"><img src="images/05_dedupe_bar.png" alt="05 dedupe bar.png" width="900"></p>
+<p align="center"><img src="images/05_dedupe_bar.png" alt="Bar chart of unique duplicate keys before 3 and after dedupe 2" width="900"></p>
 
 ### <font color='purple'>Quiz 4</font>
 
@@ -344,15 +422,17 @@ print(len(uniq))
 **Correct Answer:** B
 
 **Explanation:**
-- **A)** Sheets keeps the first instance of each key in the selection.
-- **B)** Later duplicates drop when the key matches.
-- **C)** The tool is deterministic, not random.
-- **D)** Only duplicate rows within the range are removed.
+- **A)** Wrong: when two rows share a key, Sheets does not keep both — one is treated as a duplicate.
+- **B)** Correct: **Remove duplicates** keeps the **first** row for each key in the selected range and drops later rows that repeat the same key.
+- **C)** Wrong: the tool is deterministic; it does not pick a random survivor.
+- **D)** Wrong: only duplicate rows within the chosen range are removed, not the entire sheet.
+
+---
 ## <font color='blue'>Closing: Outcome & Summary</font> `10 min`
 
 > <font color='purple'>**Did locking `$B$1`, cleaning titles, and deduping keys fix the sheet?**</font>
 
-Yes. Topic 1 locked the tax rate; Topic 2 summarised qty; Topic 3 cleaned titles; Topic 4 turned text prices into numbers and removed duplicate keys.
+Yes. Topic 1 locked the tax rate; Topic 2 summarised qty; Topic 3 cleaned titles; Topic 4 turned text prices into numbers and removed duplicate keys. Meera can hand the owner a sheet whose line totals, summaries, and counts line up with the **120** imported rows.
 
 > <font color="red">**🎯 Instructor Note**</font> Poll answer: `$B$1`.
 
