@@ -6,9 +6,9 @@
 %%{init: {'flowchart': {'nodeSpacing': 45, 'rankSpacing': 55, 'padding': 20}}}%%
 flowchart TB
 CUR["<b>Current Session</b><br/>Analytics Workflow with Metrics and KPIs"]
-Q["<b>The Big Question</b><br/><i>How do you turn "fix returns" into one number investors can audit?</i>"]
+Q["<b>The Big Question</b><br/><i>How do you turn a vague fix-returns request into one number investors can audit?</i>"]
 CV["<b>Course use case</b><br/>Define return rate on 120 SHOP-A orders for weeks 9–12 before the investor slide"]
-RL["<b>Real-world example</b><br/>A school publishes "85% pass rate" but forgets whether that means Class 10 or the whole school"]
+RL["<b>Real-world example</b><br/>A school publishes an 85 percent pass rate but forgets whether that means Class 10 or the whole school"]
 
 CUR ==> Q
 Q ==>|&nbsp;Used in the course&nbsp;| CV
